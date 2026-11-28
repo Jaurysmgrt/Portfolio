@@ -120,10 +120,11 @@ export async function demarrer(opts = {}) {
   let composer = null, bloom = null, pellicule = null, passeAO = null;
   if (!PETIT) {
     // un rendu anticrenele, et l'occlusion ambiante : les ombres de contact des angles et des objets
-    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: (devicePixelRatio || 1) > 1.25 ? 2 : 4 }));
     composer.addPass(new RenderPass(monde, cam));
     const ao = new GTAOPass(monde, cam, innerWidth, innerHeight);
-    ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 });
+    ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 });
+    const aoTaille = ao.setSize.bind(ao); ao.setSize = (w, h) => aoTaille(Math.ceil(w / 2), Math.ceil(h / 2));   // l'occlusion en demi-resolution : invisible, deux fois moins chere
     ao.blendIntensity = 0.9; composer.addPass(ao); passeAO = ao;
     bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.28, 0.5, 0.95);
     composer.addPass(bloom);
@@ -995,7 +996,7 @@ export async function demarrer(opts = {}) {
   let doigt = null;
   cv.addEventListener('pointerdown', e => { doigt = { x: e.clientX, y: e.clientY, t: performance.now(), glisse: false }; arreterVisite(); });
   addEventListener('pointermove', e => {
-    souris.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1));
+    souris.set((e.clientX / innerWidth) * 2 - 1, -((e.clientY / innerHeight) * 2 - 1)); sourisBouge = true;
     if (!doigt || e.pointerType === 'mouse') return;
     const dx = e.clientX - doigt.x, dy = e.clientY - doigt.y;
     if (!doigt.glisse && Math.hypot(dx, dy) > 10) doigt.glisse = true;
@@ -1026,7 +1027,7 @@ export async function demarrer(opts = {}) {
 
   // ═══════════ la boucle ═══════════
   const rayon = new THREE.Raycaster(), souris = new THREE.Vector2(), sourisL = new THREE.Vector2(), pointeur = new THREE.Vector2();
-  let survole = null;
+  let survole = null, sourisBouge = false, tourSurvol = 0;
   function dimensionner() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); if (composer) { composer.setSize(w, h); bloom.setSize(w, h); }
@@ -1099,7 +1100,8 @@ export async function demarrer(opts = {}) {
     animer(dt, t);
 
     // ce que la souris designe (au doigt, on tape directement : pas de survol)
-    if (!doigt && !TACTILE) {
+    if (!doigt && !TACTILE && (sourisBouge || trajet) && (++tourSurvol % 3 === 0)) {
+      sourisBouge = false;
       rayon.setFromCamera(souris, cam);
       const touche = rayon.intersectObjects(cliquables, false);
       const n = touche.length && touche[0].distance < 14 ? touche[0].object : null;
