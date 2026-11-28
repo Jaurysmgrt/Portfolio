@@ -133,6 +133,33 @@ body.tactile .mire{opacity:.35}
   background:none;border:none;cursor:pointer;opacity:0;transition:opacity .6s ease .9s,color .2s}
 #intro.allume .in-passer{opacity:1}
 .in-passer:hover{color:var(--cream)}
+/* ─────────── le chargement ─────────── */
+.in-nom{top:38%}
+.in-charge{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:min(86vw,520px);
+  font-family:'IBM Plex Mono',ui-monospace,monospace;color:var(--chrome);opacity:0;transition:opacity .6s ease .7s}
+#intro.allume .in-charge{opacity:1}
+.ch-tete{display:flex;justify-content:space-between;align-items:baseline;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase}
+.ch-tete b{font-weight:500;color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.ch-barre{position:relative;height:2px;margin:.7rem 0 1.1rem;background:rgba(236,232,225,.12);overflow:hidden}
+.ch-barre i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--red);
+  box-shadow:0 0 12px rgba(212,42,27,.7);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.ch-etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1.4rem;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase}
+.ch-etapes li{display:flex;align-items:center;gap:.55rem;color:rgba(236,232,225,.42);transition:color .4s}
+.ch-etapes li::before{content:'';flex:none;width:.5rem;height:.5rem;border:1px solid currentColor;border-radius:50%}
+.ch-etapes li.fait{color:var(--cream)}
+.ch-etapes li.fait::before{background:var(--red);border-color:var(--red)}
+.ch-etapes li.encours::before{animation:chPouls 1s ease-in-out infinite}
+.ch-etapes small{margin-left:auto;font-size:.5rem;letter-spacing:.08em;color:rgba(236,232,225,.42);font-variant-numeric:tabular-nums}
+@keyframes chPouls{50%{opacity:.25}}
+.ch-conseils{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid rgba(236,232,225,.1)}
+.ch-conseils div{font-family:'IBM Plex Sans',sans-serif;font-size:.72rem;line-height:1.45;color:rgba(236,232,225,.7)}
+.ch-conseils b{display:block;margin-bottom:.3rem;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.in-entrer{bottom:9%}
+.in-entrer[disabled]{background:rgba(236,232,225,.08);color:rgba(236,232,225,.55);cursor:wait}
+.in-entrer.pret{animation:chPret 1.6s ease-in-out infinite}
+@keyframes chPret{50%{box-shadow:0 0 0 8px rgba(212,42,27,.18)}}
+@media (max-width:640px){.in-nom{top:30%}.in-charge{top:47%}.ch-etapes{grid-template-columns:1fr}.ch-conseils{grid-template-columns:1fr;gap:.55rem;margin-top:1.1rem}.in-entrer{bottom:11%}}
+@media (max-height:640px){.ch-conseils{display:none}}
 
 /* ─────────── repli ─────────── */
 #repli{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;
@@ -412,7 +439,22 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
     <span class="in-hud in-br mono">Ouvert la nuit</span>
     <div class="in-trait"></div>
     <div class="in-nom"><span>JAURYS</span><span>MAIGRET</span></div>
-    <button class="in-entrer mono" id="entrer">Entrer dans l'appartement</button>
+    <div class="in-charge" id="charge" aria-live="polite">
+      <div class="ch-tete"><span id="chTitre">Pr&eacute;paration de la visite</span><b id="chPct">0&nbsp;%</b></div>
+      <div class="ch-barre" role="progressbar" aria-label="Chargement de l'appartement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="chBarreR"><i id="chBarre"></i></div>
+      <ul class="ch-etapes">
+        <li data-e="lieu" class="encours">Le lieu</li>
+        <li data-e="oeuvres">Les &oelig;uvres <small id="chOeuvres"></small></li>
+        <li data-e="meubles">Le mobilier <small id="chMeubles"></small></li>
+        <li data-e="image">La lumi&egrave;re</li>
+      </ul>
+      <div class="ch-conseils">
+        <div><b>Avancer</b><span class="ch-c1">Un cran de molette, une fl&egrave;che : un arr&ecirc;t.</span></div>
+        <div><b>Regarder</b><span class="ch-c2">Cliquez sur une &oelig;uvre encadr&eacute;e pour l'ouvrir.</span></div>
+        <div><b>&Eacute;couter</b>Activez le son, puis cliquez sur la 991 de la chemin&eacute;e.</div>
+      </div>
+    </div>
+    <button class="in-entrer mono" id="entrer" disabled>Pr&eacute;paration&hellip;</button>
     <button class="in-passer mono" id="passer">Passer &rarr; version classique</button>
   </div>
 </div>
@@ -437,19 +479,45 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
   var intro=document.getElementById('intro');
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ intro.classList.add('allume'); }); });
 
-  var parti=false;
+  if(document.body.classList.contains('tactile')){
+    document.querySelector('.ch-c1').textContent='Glissez du doigt : un geste, un arr\u00eat.';
+    document.querySelector('.ch-c2').textContent='Touchez une \u0153uvre encadr\u00e9e pour l\u2019ouvrir.';
+  }
+  // l'appartement se prepare des l'ouverture de la page, derriere l'intro :
+  // on n'y entre que lorsque tout est pret, pour une premiere image parfaite
+  var parti=false, pret=false, voulu=false;
+  var btn=document.getElementById('entrer'), pct=document.getElementById('chPct'), barre=document.getElementById('chBarre'),
+      barreR=document.getElementById('chBarreR'), titre=document.getElementById('chTitre');
+  var vu=0;
+  function progres(p, e){
+    p=Math.max(vu, p); vu=p;
+    var n=Math.round(p*100); pct.textContent=n+'\u00a0%'; barre.style.transform='scaleX('+p.toFixed(3)+')'; barreR.setAttribute('aria-valuenow', n);
+    var ordre=['lieu','oeuvres','meubles','image'], courant=false;
+    ordre.forEach(function(k){ var li=document.querySelector('.ch-etapes [data-e="'+k+'"]');
+      li.classList.toggle('fait', !!e[k]); li.classList.toggle('encours', !e[k] && !courant); if(!e[k]) courant=true; });
+    if(e.oeuvresN && e.oeuvresN[1]) document.getElementById('chOeuvres').textContent=e.oeuvresN[0]+'/'+e.oeuvresN[1];
+    if(e.meublesN && e.meublesN[1]) document.getElementById('chMeubles').textContent=e.meublesN[0]+'/'+e.meublesN[1];
+    if(!pret) btn.textContent='Pr\u00e9paration\u2026 '+n+'\u00a0%';
+  }
+  function estPret(){
+    pret=true; progres(1,{lieu:1,oeuvres:1,meubles:1,image:1});
+    titre.textContent='Tout est pr\u00eat'; btn.disabled=false; btn.classList.add('pret'); btn.textContent="Entrer dans l'appartement";
+    if(voulu || sobre) entrer();
+  }
   function entrer(){
-    if(parti) return; parti=true;
+    if(parti) return;
+    if(!pret){ voulu=true; return; }
+    parti=true;
     intro.classList.add('parti');
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
-    import('./js/monde.js?v=28').then(function(m){ m.demarrer(); })
-      .catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   }
+  import('./js/monde.js?v=31').then(function(m){
+    return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
+  }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);
   document.getElementById('passer').addEventListener('click', function(){ location.href='index.html'; });
   addEventListener('keydown', function(e){ if(!parti && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); entrer(); } });
-  if(sobre) setTimeout(entrer, 400);
 })();
 </script>
 </body>

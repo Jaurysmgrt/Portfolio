@@ -5,9 +5,10 @@
 
 ## La DA
 
-Celle du portfolio : bandeau noir avec le nom en Anton et un filet rouge,
-numéros de section en mono rouge, titres de section en Anton. Le corps est
-sur fond blanc, pour rester lisible à l'écran comme à l'impression.
+Claire et éditoriale : papier crème, encre noire, un seul rouge. Le nom en
+Anton, les intitulés de section en mono rouge numérotés (01 à 04), le corps
+en IBM Plex Sans. En pied de page, seulement le QR code et le lien vers le
+portfolio. Il se lit aussi bien à l'écran qu'à l'impression.
 
 ## Pourquoi il passe les ATS
 

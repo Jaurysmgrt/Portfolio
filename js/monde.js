@@ -30,8 +30,27 @@ const TEL = '06 09 97 74 01';
 let SON = null;
 function bruitage(nom) { if (SON && SON.estActif() && SON.son[nom]) SON.son[nom](); }
 
-export async function demarrer() {
+export async function demarrer(opts = {}) {
   const cv = document.getElementById('veine');
+  // ── le chargement : on suit chaque etape, et on ne montre rien tant que
+  // tout n'est pas pret (polices, images, mobilier, materiaux compiles) ──
+  const signaler = opts.progres || (() => {});
+  const suivi = { polices: 0, lieu: 0, oeuvres: [0, 0], meubles: [0, 0], image: 0 };
+  const attentes = [];
+  function maj() {
+    const fr = ([a, b]) => b ? a / b : 0;
+    const p = suivi.polices * 0.08 + suivi.lieu * 0.12 + fr(suivi.oeuvres) * 0.3 + fr(suivi.meubles) * 0.35 + suivi.image * 0.15;
+    signaler(Math.min(1, p), {
+      lieu: suivi.polices && suivi.lieu ? 1 : 0,
+      oeuvres: suivi.oeuvres[1] && suivi.oeuvres[0] >= suivi.oeuvres[1] ? 1 : 0, oeuvresN: suivi.oeuvres,
+      meubles: suivi.meubles[1] && suivi.meubles[0] >= suivi.meubles[1] ? 1 : 0, meublesN: suivi.meubles,
+      image: suivi.image >= 1 ? 1 : 0 });
+  }
+  const delai = ms => new Promise(r => setTimeout(r, ms));
+  // les textes peints dans la scene (cartels, ecrans, affiche) attendent leurs polices
+  await Promise.race([Promise.all(['400 40px Anton', '500 20px "IBM Plex Mono"', '400 20px "IBM Plex Sans"', '600 20px "IBM Plex Sans"']
+    .map(f => document.fonts.load(f).catch(() => {}))), delai(5000)]);
+  suivi.polices = 1; maj();
   const PETIT = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
   const TACTILE = matchMedia('(pointer:coarse)').matches;
 
@@ -273,6 +292,7 @@ export async function demarrer() {
   texParquet.wrapS = texParquet.wrapT = THREE.RepeatWrapping; texParquet.anisotropy = 8;
   const texParquetB = new THREE.CanvasTexture(cvParquet); texParquetB.wrapS = texParquetB.wrapT = THREE.RepeatWrapping;
   const imgChene = new Image();
+  attentes.push(new Promise(ok => { imgChene.addEventListener('load', () => ok()); imgChene.addEventListener('error', () => ok()); }));
   imgChene.onload = () => {
     const g = cvParquet.getContext('2d'), C = 256, H = 256;         // 2048 px = 2 m : colonnes de 25 cm
     let n = 0;
@@ -466,7 +486,11 @@ export async function demarrer() {
   function cliquable(mesh, nom, cat, faire) { mesh.userData.clic = { nom, cat, faire }; cliquables.push(mesh); }
   const chargeur = new THREE.TextureLoader();
   const aniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
-  function texture(src) { const t = chargeur.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; }
+  function texture(src) {
+    suivi.oeuvres[1]++; maj();
+    let fin; attentes.push(new Promise(ok => { fin = ok; }));
+    const t = chargeur.load(src, () => { suivi.oeuvres[0]++; maj(); fin(); }, undefined, () => { suivi.oeuvres[0]++; maj(); fin(); });
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; return t; }
   const oeuvres = [];   // tout ce qui compte pour la chasse
   function oeuvre(p, mesh) { const id = oeuvres.length; oeuvres.push({ p, mesh }); mesh.userData.oeuvre = id;
     cliquable(mesh, p.titre, p.cat, () => ouvrirFiche(id)); return id; }
@@ -658,6 +682,7 @@ export async function demarrer() {
   function poser(nom, x, y, z, ry, ech, apres) {
     const pr = modele(nom).then(sc => { const o = sc.clone(true); o.position.set(x, y, z); o.rotation.y = ry || 0; o.scale.setScalar(ech || 1);
       monde.add(o); if (apres) apres(o); majOmbres(); return o; }).catch(e => { console.warn('modele', nom, e && e.message); return null; });
+    suivi.meubles[1]++; maj(); pr.then(() => { suivi.meubles[0]++; maj(); });
     chargements.push(pr); return pr;
   }
   // un tapis de laine : motif tisse, franges, fibres
@@ -833,8 +858,10 @@ export async function demarrer() {
   const N = arrets.length;
   // quand tout est la, on prepare tous les materiaux d'un coup : plus d'a-coups
   // pendant le travelling quand un meuble entre dans le champ
-  setTimeout(() => Promise.all(chargements).then(() => {
-    const fin = () => majOmbres();
+  suivi.lieu = 1; maj();
+  let echauffe = -1, tPret = 0, repos = 0;                        // images calculees en coulisse avant d'ouvrir
+  setTimeout(() => Promise.race([Promise.all(attentes.concat(chargements)), delai(30000)]).then(() => {
+    const fin = () => { majOmbres(); suivi.image = 0.5; maj(); echauffe = 0; };
     if (renderer.compileAsync) renderer.compileAsync(monde, cam).then(fin, fin); else { renderer.compile(monde, cam); fin(); }
   }), 0);
 
@@ -938,6 +965,7 @@ export async function demarrer() {
   function compris() { if (aBouge) return; aBouge = true; if (elGuide) { elGuide.classList.add('parti'); setTimeout(() => elGuide.remove(), 800); } }
   let trajet = null;
   function allerA(i) {
+    if (opts.visible && !opts.visible()) return;           // pas de visite tant que l'on n'est pas entre
     const c = Math.max(0, Math.min(N - 1, i)); if (c === sCible && trajet) return;
     sCible = c; dernierGeste = 0; compris(); fermerFiche(); bruitage('balai');
     const d = Math.abs(sCible - s); trajet = { de: s, vers: sCible, t0: performance.now(), duree: 1000 * (1.9 + Math.min(2.2, (d - 1) * 0.6)) };
@@ -1025,6 +1053,10 @@ export async function demarrer() {
   function boucle(t) {
     requestAnimationFrame(boucle);
     const dt = Math.min((t - dernier) / 1000, 0.05); dernier = t;
+    // pendant le chargement, rien ne se dessine : tout le temps va au chargement
+    const dedans = opts.visible ? opts.visible() : true;
+    if (echauffe < 0 && !dedans) return;
+    if (tPret && !dedans && (++repos % 20)) return;          // pret : on attend l'entree sans rien depenser
 
     // quand on ne fait plus defiler, la camera se pose sur l'arret le plus proche
     // un travelling de cinema : une seule courbe douce, qui demarre et se pose lentement
@@ -1081,9 +1113,12 @@ export async function demarrer() {
     // la qualite s'adapte a la machine : si les images tardent, on allege
     mesure.n++; mesure.t += dt;
     if (mesure.t > 2.5) { const fps = mesure.n / mesure.t; mesure.n = 0; mesure.t = 0;
-      if (performance.now() > 6000 && fps < 45 && niveau < 4) { niveau++; alleger(niveau); } }
+      if (tPret && opts.visible && opts.visible() && performance.now() - tPret > 4000 && fps < 45 && niveau < 4) { niveau++; alleger(niveau); } }
     if (pellicule) pellicule.uniforms.t.value = performance.now() * 0.001;
     if (composer) composer.render(); else renderer.render(monde, cam);
+    // quelques images tournent en coulisse : a l'ouverture, tout est deja la
+    if (echauffe >= 0 && !tPret) { echauffe++; suivi.image = 0.5 + Math.min(0.5, echauffe / 20); maj();
+      if (echauffe >= 10) { tPret = performance.now(); suivi.image = 1; maj(); if (opts.pret) opts.pret(); } }
   }
   placerProjecteurs(s);
   requestAnimationFrame(boucle);
