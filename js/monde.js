@@ -504,7 +504,7 @@ export async function demarrer(opts = {}) {
   // au-dessus, et un cartel a droite, comme chez un collectionneur
   const matChene = mat(0xc7a57c, 0.5, 0, { map: texBois });
   const matPP = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.95 });
-  const matVerre = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, transparent: true, opacity: 0.1, depthWrite: false });
+  const matVerre = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0c, roughness: 0.04, transparent: true, opacity: 0.08, depthWrite: false });   // une vitre neutre : des reflets, sans delaver les noirs
   const matLavis = additif(texHalo, 0xffd9a8, 0.07);
   const cadres = [];
   function cadre(G, u, v, p, hMax, wMax) {
@@ -584,7 +584,10 @@ export async function demarrer(opts = {}) {
   if (!PETIT) {
     miroir = new Reflector(new THREE.PlaneGeometry(1.36, 1.5), { textureWidth: 768, textureHeight: 768, color: 0xa8a49c, clipBias: 0.003 });
     miroir.position.set(0, 1.92, 0.012); ch.add(miroir);
-  } else { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.5), mat(0x30343a, 0.05, 1)); m.position.set(0, 1.92, 0.012); ch.add(m); }
+  } else {
+    // sur telephone, pas de vrai reflet : un miroir argente qui renvoie l'ambiance de la piece (avant : un trou noir)
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.5), mat(0xa8a49c, 0.14, 1, { envMap: monde.environment, envMapIntensity: 0.85 }));
+    m.position.set(0, 1.92, 0.012); ch.add(m); }
   for (const [cu, cv, ww, hh] of [[0, 2.7, 1.52, 0.08], [0, 1.14, 1.52, 0.08], [-0.72, 1.92, 0.08, 1.64], [0.72, 1.92, 0.08, 1.64]]) boite(ww, hh, 0.05, matOr, cu, cv, 0.03, ch);
   const fronton = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 24, Math.PI), matOr); fronton.position.set(0, 2.74, 0.04); ch.add(fronton);
   ombreSol(XG + 0.35, zCh, 0.9, 2.2, 0.5);
@@ -754,6 +757,8 @@ export async function demarrer(opts = {}) {
   poser('ArmChair_01', -1.3, 0, zCh + 1.3, -2.78, 1.0);                               // deux fauteuils medaillon
   poser('ArmChair_01', -1.3, 0, zCh - 1.3, -0.36, 1.0);
   poser('antique_ceramic_vase_01', XG + 0.32, 0, zCh + 1.2, 0.4, 1.6);
+  poser('gothic_coffee_table', -1.38, 0, zCh, 0, 0.72);                              // table basse sculptee, un service a the
+  poser('tea_set_01', -1.38, 0.405, zCh, Math.PI / 2, 0.85);
   poser('Chandelier_01', 0, HAUT - 0.02, zCh, 0, 1.2, () => lampeChaude(0, HAUT - 0.9, zCh, 2.2, 7));
   poser('LightsPunctualLamp', 2.45, 0, -6.35, -0.7, 1.0, () => lampeChaude(2.0, 1.75, -6.0, 3.2, 6));
   poser('DiffuseTransmissionPlant', -2.45, 0, -0.45, 0.6, 1.5);
@@ -786,18 +791,16 @@ export async function demarrer(opts = {}) {
   });
   poser('DiffuseTransmissionPlant', -2.45, 0, -12.0, 1.1, 1.3);
   // une suspension de verre opalin dans chaque piece
-  const matOpalin = new THREE.MeshStandardMaterial({ color: 0xfff4e2, emissive: 0xffd9a0, emissiveIntensity: 1.6, roughness: 0.4 });
   poser('Chandelier_02', 0, HAUT - 0.98, -9.75, 0, 1.08, () => lampeChaude(0, HAUT - 0.75, -9.75, 2.6, 7));
   poser('ClassicConsole_01', XD - 0.3, 0, -9.75, -Math.PI / 2, 1.0);
   poser('marble_bust_01', XD - 0.3, 0.95, -10.25, -Math.PI / 2 - 0.35, 1.0);
   poser('Camera_01', XD - 0.32, 0.95, -9.45, -Math.PI / 2 + 0.5, 1.15);
-  poser('potted_plant_04', XD - 0.3, 0.95, -9.05, 0, 1.0);
+  poser('vintage_oil_lamp', XD - 0.3, 0.95, -9.0, 0.4, 1.0);
   poser('vintage_grandfather_clock_01', -2.35, 0, Z2 - EP / 2 - 0.26, Math.PI, 1.0);
-  for (const zc of [-15.25]) {
-    const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.9, 6), matLaiton); fil.position.set(0, HAUT - 0.45, zc); monde.add(fil);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 20), matOpalin); globe.position.set(0, HAUT - 1.05, zc); monde.add(globe);
-    lampeChaude(0, HAUT - 1.25, zc, 2.6, 7);
-  }
+  poser('Chandelier_03', 0, HAUT - 0.02, -15.25, 0, 1.05, () => lampeChaude(0, HAUT - 0.95, -15.25, 2.6, 7));
+  // deux tableaux anciens dans leurs cadres dores, de part et d'autre de la fenetre du bureau
+  poser('fancy_picture_frame_02', XD - 0.02, 1.72, -13.55, -Math.PI / 2, 1.25);
+  poser('fancy_picture_frame_01', XD - 0.02, 1.72, -17.05, -Math.PI / 2, 1.35);
   // le bureau : le fauteuil, la tasse, le vase, les bibliotheques, le lampadaire
   poser('GreenChair_01', xD, 0, zD - 0.72, 0, 1.0);
   poser('DiffuseTransmissionTeacup', xD + 0.02, 0.787, zD - 0.22, 0.8, 1.15);
@@ -855,6 +858,12 @@ export async function demarrer(opts = {}) {
   ];
   const STATIONS = [];
   arrets.forEach((a, i) => { if (!STATIONS.length || STATIONS[STATIONS.length - 1].nom !== a.nom) STATIONS.push({ nom: a.nom, i }); });
+  // en portrait, l'image est etroite : la camera recule un peu a chaque arret
+  if (innerHeight > innerWidth) arrets.forEach(a => {
+    const d = a.cam.clone().sub(a.vise).setY(0), l = d.length(); if (l < 0.1) return;
+    a.cam.addScaledVector(d.normalize(), Math.min(0.9, l * 0.35));
+    a.cam.x = Math.max(XG + 0.35, Math.min(XD - 0.35, a.cam.x));
+  });
   const rail = new THREE.CatmullRomCurve3(arrets.map(a => a.cam), false, 'centripetal', 0.5);
   const N = arrets.length;
   // quand tout est la, on prepare tous les materiaux d'un coup : plus d'a-coups
@@ -1049,8 +1058,8 @@ export async function demarrer(opts = {}) {
     else if (ouverte !== null) fermerFiche();
   });
 
-  const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3();
-  let dernier = performance.now(), arretPrec = -1, lieuPrec = '';
+  const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3(), vLat = new THREE.Vector3();
+  let dernier = performance.now(), arretPrec = -1, lieuPrec = '', arretProj = -1;
   const mesure = { n: 0, t: 0 }; let niveau = 0;
   function alleger(n) {
     if (n === 1 && passeAO) passeAO.enabled = false;                                   // l'occlusion ambiante
@@ -1077,7 +1086,7 @@ export async function demarrer(opts = {}) {
     // un leger mouvement de tete : la camera respire, et suit un peu la souris
     pCam.x += Math.sin(t * 0.00031) * 0.03; pCam.y += Math.sin(t * 0.00047) * 0.02;
     vTmp.copy(pVise).sub(pCam).normalize();
-    const lat = new THREE.Vector3(-vTmp.z, 0, vTmp.x);
+    const lat = vLat.set(-vTmp.z, 0, vTmp.x);
     sourisL.lerp(souris, 1 - Math.exp(-dt * 3));
     pVise.addScaledVector(lat, sourisL.x * 0.3).y += sourisL.y * 0.18;
     cam.position.copy(pCam); cam.lookAt(pVise);
@@ -1091,12 +1100,12 @@ export async function demarrer(opts = {}) {
       if (a.voiture) setTimeout(devoiler, 300);
       if (a.fin) setTimeout(montrerBillet, 1500);
     }
-    placerProjecteurs(s);
+    if (trajet || arretProj !== Math.round(s)) { placerProjecteurs(s); arretProj = Math.round(s); }
     // le lieu ou l'on est
     if (a.nom !== lieuPrec) {
       lieuPrec = a.nom;
       const k = STATIONS.findIndex(st => st.nom === a.nom);
-      elZN.textContent = 'Station ' + String(k + 1).padStart(2, '0'); elZT.textContent = a.nom;
+      elZN.textContent = k === 0 ? 'Bienvenue' : 'Pi\u00e8ce ' + k + ' sur ' + (STATIONS.length - 1); elZT.textContent = a.nom;
       elZT.animate && elZT.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
       document.querySelectorAll('[data-zone]').forEach(b => b.classList.toggle('ici', +b.dataset.zone === k));
       if (ia > 0) bruitage('page');

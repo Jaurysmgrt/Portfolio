@@ -17,7 +17,8 @@ Modèles Poly Haven (polyhaven.com), licence CC0, recompressés de la même faç
 Sofa_01, ArmChair_01, Chandelier_01, Chandelier_02, ClassicConsole_01, GreenChair_01,
 mantel_clock_01, marble_bust_01, Camera_01, vintage_grandfather_clock_01, vintage_video_camera,
 filmstrip_projector_8mm, round_spectacles, standing_picture_frame_01, book_encyclopedia_set_01,
-antique_ceramic_vase_01, potted_plant_04.
+antique_ceramic_vase_01, gothic_coffee_table, tea_set_01, Chandelier_03,
+fancy_picture_frame_01, fancy_picture_frame_02, vintage_oil_lamp.
 
 Texture (dossier `textures/`) : lames de chêne « hardwood2 » des exemples de three.js (github.com/mrdoob/three.js, examples/textures), recoupées en point de Hongrie.
 

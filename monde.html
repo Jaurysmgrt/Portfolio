@@ -328,6 +328,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
 .billet-act{display:flex;gap:.6rem;flex-wrap:wrap}
 .billet-act a,.billet-act button{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;padding:.7rem 1rem;border:1px solid #121214;background:none;color:#121214;cursor:pointer;text-decoration:none}
 .billet-act a.fort{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:560px){.billet-in{padding-top:2.6rem}.billet-in .tampon{top:.5rem;right:.8rem;font-size:.85rem}}
 @media(max-width:760px){.chasse{top:3.3rem}.cases i{width:8px;height:8px}.bulle{bottom:30%}}
 .manette{display:none!important}
 /* l'appartement est clair (murs creme, lustres) : le HUD garde une ombre portee pour rester lisible */
@@ -523,7 +524,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
   }
-  import('./js/monde.js?v=33').then(function(m){
+  import('./js/monde.js?v=36').then(function(m){
     return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
   }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);
