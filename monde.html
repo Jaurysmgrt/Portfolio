@@ -330,6 +330,13 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
 .billet-act a.fort{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:760px){.chasse{top:3.3rem}.cases i{width:8px;height:8px}.bulle{bottom:30%}}
 .manette{display:none!important}
+/* l'appartement est clair (murs creme, lustres) : le HUD garde une ombre portee pour rester lisible */
+.coord,.zone,.compte,.cmd,.rail-pt,.cartel{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
+.compte{color:#d9dde2}
+.cmd{color:#c4cad1}
+.cmd b,.visite{background:rgba(6,7,10,.55)}
+.guide-t{color:var(--cream);background:rgba(6,7,10,.62);padding:.6rem 1rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rail-ligne{background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -512,7 +519,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
   }
-  import('./js/monde.js?v=32').then(function(m){
+  import('./js/monde.js?v=33').then(function(m){
     return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
   }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);

@@ -1004,7 +1004,8 @@ export async function demarrer(opts = {}) {
   }, { passive: true });
   addEventListener('pointerup', e => {
     const d = doigt; doigt = null;
-    if (!d || d.glisse || performance.now() - d.t > 600 || e.target !== cv) return;
+    // a la souris, c'est l'evenement click qui ouvre : sinon chaque clic agissait deux fois (CV ouvert deux fois...)
+    if (!d || e.pointerType === 'mouse' || d.glisse || performance.now() - d.t > 600 || e.target !== cv) return;
     const r = cv.getBoundingClientRect();
     pointeur.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
     rayon.setFromCamera(pointeur, cam);
@@ -1038,7 +1039,13 @@ export async function demarrer(opts = {}) {
   // le clic de souris
   cv.addEventListener('click', e => {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    if (survole && survole.userData.clic) survole.userData.clic.faire();
+    // on vise la ou l'on a clique (le survol n'est recalcule que toutes les trois images)
+    const r = cv.getBoundingClientRect();
+    pointeur.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+    rayon.setFromCamera(pointeur, cam);
+    const t = rayon.intersectObjects(cliquables, false);
+    const n = t.length && t[0].distance < 14 ? t[0].object : null;
+    if (n && n.userData.clic) n.userData.clic.faire();
     else if (ouverte !== null) fermerFiche();
   });
 

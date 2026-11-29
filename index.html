@@ -2254,7 +2254,10 @@ body.avec-3d #ouverture .hero{pointer-events:auto}
 .recit.vivant .ch[data-i="5"].on .ct-bulle{transition-delay:1.6s!important}
 /* l'aide de l'arc dit comment s'en servir ; les familles ne passent plus a la ligne */
 .rc-rail button{font-size:.72rem}
-@media(min-width:861px) and (max-width:1400px){.sel-fams{flex-wrap:nowrap}.sel-fams button{padding:.5rem .6rem}}
+@media(min-width:861px) and (max-width:1400px){.sel-fams button{padding:.5rem .6rem}}
+/* au-dela de 860px, les quatre familles tiennent sur une ligne (sinon la 4e passait sous les images) */
+@media(min-width:861px){.sel-fams{flex-wrap:nowrap}.sel-fams button{white-space:nowrap}.sel-aide{min-width:10rem;max-width:26rem}}
+@media(min-width:861px) and (max-width:1199px){.sel-aide{display:none}}
 
 /* ═══ Audit general : accessibilite et lisibilite ═══ */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
