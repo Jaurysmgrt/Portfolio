@@ -540,7 +540,7 @@ export async function demarrer(opts = {}) {
   [[2, 0.95], [4, 0.3], [5, -0.35]].forEach(([k, u]) => { if (!idsAuto[k] && autos[k]) idsAuto[k] = oeuvre(autos[k], cadre(mur(0, -3.655 + 0.002, 0), u - 0.0, 1.62, autos[k], 0.42, 0.42, { sansCartel: true })); });
   // le trepied et le Pentax, tournes vers la fenetre
   poser('Trepied', -0.75, 0, -2.95, 2.4, 1, o => { const b = aTaille(o, { h: 1.32 });
-    poser('Pentax', -0.75, b.max.y - 0.035, -2.95, -0.6, 1, p => { aTaille(p, { w: 0.19 });
+    poser('Pentax', -0.75, b.max.y - 0.062, -2.95, -0.6, 1, p => { aTaille(p, { w: 0.22 });
       [o, p].forEach(x => x.traverse(m => { if (m.isMesh) cliquable(m, 'Mon Pentax', 'Clic · déclencher', () => { declencher(); ouvrirFiche(idsNuit[0]); }); })); }); });
   lampeChaude(-1.9, 2.1, -1.9, 1.5, 5);
 
@@ -554,7 +554,7 @@ export async function demarrer(opts = {}) {
     g.fillText('Bonjour Jaurys,', 40, 270); g.fillText('nous aimerions vous rencontrer…', 40, 315);
     g.fillStyle = '#d42a1b'; g.fillRect(40, 380, 220, 64); g.fillStyle = '#fff'; g.font = '600 26px "IBM Plex Mono", monospace'; g.fillText('Envoyer ↗', 70, 422); });
   const alu = mat(0xb9bcc2, 0.3, 0.9);
-  const portable = new THREE.Group(); portable.position.set(xT + 0.15, yT, zT - 0.12); portable.rotation.y = Math.PI + 0.15; monde.add(portable);
+  const portable = new THREE.Group(); portable.position.set(xT + 0.15, yT, zT - 0.12); portable.rotation.y = -0.15; monde.add(portable);
   boite(0.42, 0.014, 0.29, alu, 0, 0.007, 0, portable);
   const capot = new THREE.Group(); capot.position.set(0, 0.014, -0.145); capot.rotation.x = -0.3; portable.add(capot);
   boite(0.42, 0.28, 0.008, alu, 0, 0.14, 0, capot);
@@ -563,7 +563,7 @@ export async function demarrer(opts = {}) {
   cliquable(ecranMail, MAIL, 'Clic · écrire', () => { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Alternance en direction artistique'); });
   // le CV, le telephone
   const cvPapier = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.297), new THREE.MeshStandardMaterial({ map: texture('images/cv-apercu.jpg'), roughness: 0.85 }));
-  cvPapier.rotation.x = -Math.PI / 2; cvPapier.rotation.z = Math.PI - 0.12; cvPapier.position.set(xT - 0.32, yT + 0.002, zT + 0.12); monde.add(cvPapier);
+  cvPapier.rotation.x = -Math.PI / 2; cvPapier.rotation.z = -0.12; cvPapier.position.set(xT - 0.32, yT + 0.002, zT + 0.12); monde.add(cvPapier);
   cliquable(cvPapier, 'Mon CV', 'Clic · ouvrir le PDF', () => window.open('CV-Jaurys-Maigret.pdf', '_blank'));
   const texTel = toile(256, 512, (g, w, h) => { g.fillStyle = '#05070a'; g.fillRect(0, 0, w, h); g.fillStyle = '#d42a1b'; g.beginPath(); g.arc(w / 2, 200, 46, 0, 7); g.fill();
     g.font = '600 30px "IBM Plex Mono", monospace'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('Jaurys', w / 2, 300); g.font = '500 22px "IBM Plex Mono", monospace'; g.fillStyle = '#a9b7c6'; g.fillText(TEL, w / 2, 340); g.fillText('Appeler', w / 2, 420); });
