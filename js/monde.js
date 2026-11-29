@@ -266,15 +266,15 @@ export async function demarrer(opts = {}) {
   const OEIL = 1.55;
   const matLaiton = mat(0xc9a36a, 0.3, 1);
 
-  // ── la lumiere des objets ajoutes : chaude, douce, comme les corniches de l'appartement ──
-  monde.add(new THREE.AmbientLight(0xfff1df, 0.35));
-  monde.add(new THREE.HemisphereLight(0xfff4e6, 0x3a2a1c, 0.55));
+  // ── la lumiere : le soir. Une penombre bleutee, et des flaques chaudes la ou sont les lampes ──
+  monde.add(new THREE.AmbientLight(0x7a86a8, 0.42));
+  monde.add(new THREE.HemisphereLight(0x8d9bc0, 0x2a1c12, 0.18));
   const lumieres = [];
-  function lampeChaude(x, y, z, i, d) { const l = new THREE.PointLight(0xffd2a0, i, d || 5, 2); l.position.set(x, y, z); monde.add(l); lumieres.push({ l, i }); return l; }
-  const soleil = new THREE.DirectionalLight(0xffe6cc, PETIT ? 0.6 : 1.1); soleil.position.set(-2, 6, 5); soleil.target.position.set(-3, 0, 0);
-  if (!PETIT) { soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 20 }); soleil.shadow.bias = -0.0004; soleil.shadow.normalBias = 0.02; }
-  monde.add(soleil); monde.add(soleil.target);
-  monde.environmentIntensity = 0.55;
+  function lampeChaude(x, y, z, i, d, c) { const l = new THREE.PointLight(c || 0xffbf80, i, d || 5, 2); l.position.set(x, y, z); monde.add(l); lumieres.push({ l, i }); return l; }
+  // les spots de tableau : un cone chaud sur chaque oeuvre
+  function spotTableau(x, y, z, cx, cy, cz, i) { if (PETIT) return null; const sp = new THREE.SpotLight(0xffd6a6, i || 5, 3.2, 0.55, 0.85, 1.6); sp.position.set(x, y, z); sp.target.position.set(cx, cy, cz); monde.add(sp); monde.add(sp.target); return sp; }
+  monde.environmentIntensity = 0.22;
+  renderer.toneMappingExposure = 1.05;
 
   // ═══════════ les objets cliquables ═══════════
   const cliquables = [];
@@ -315,12 +315,12 @@ export async function demarrer(opts = {}) {
     o.scale.setScalar(h ? h / t.y : w / Math.max(t.x, t.z)); o.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(o); o.position.y += o.position.y - b.min.y; o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o); };
 
-  // ── l'appartement lui-meme : sa lumiere est peinte dans ses textures, on l'affiche telle quelle ──
+  // ── l'appartement lui-meme : sa lumiere peinte sert de matiere, et nos lampes l'eclairent le soir ──
   suivi.meubles[1]++; maj();
   const appart = await modele('Appart');
   suivi.meubles[0]++; maj();
   appart.traverse(o => { if (!o.isMesh) return; const m = o.material;
-    o.material = new THREE.MeshBasicMaterial({ map: m.map || null, color: m.map ? 0xffffff : m.color, toneMapped: false, side: THREE.FrontSide });
+    o.material = new THREE.MeshLambertMaterial({ map: m.map || null, color: m.map ? 0xffffff : m.color, side: THREE.FrontSide });
     o.castShadow = false; o.receiveShadow = false; });
   monde.add(appart); appart.updateMatrixWorld(true);
   // on sonde l'appartement pour poser chaque chose au bon endroit
@@ -354,6 +354,13 @@ export async function demarrer(opts = {}) {
       const cartel = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.065), new THREE.MeshStandardMaterial({ map: tc, roughness: 0.8 }));
       cartel.position.set(W / 2 + bord + 0.12, -H / 2 + 0.1, 0.002); F.add(cartel);
     }
+    if (opts.lampe !== false) {
+      const barre = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, Math.min(W * 0.6, 0.42), 16), matLaiton); barre.rotation.z = Math.PI / 2; barre.position.set(0, H / 2 + bord + 0.07, 0.11); F.add(barre);
+      const bras = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 8), matLaiton); bras.rotation.x = Math.PI / 2 - 0.45; bras.position.set(0, H / 2 + bord + 0.045, 0.055); F.add(bras);
+      const lueur = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.6, H * 1.15), additif(texHalo, 0xffcf96, 0.13)); lueur.position.set(0, H * 0.18, 0.0015); F.add(lueur);
+      G.updateMatrixWorld(true); const o = new THREE.Vector3(0, H / 2 + 0.12, 0.32).applyMatrix4(F.matrixWorld), c = new THREE.Vector3(0, -H * 0.1, 0).applyMatrix4(F.matrixWorld);
+      spotTableau(o.x, o.y, o.z, c.x, c.y, c.z, opts.lampe || 4.5);
+    }
     cadres.push({ F, img });
     return img;
   }
@@ -366,10 +373,11 @@ export async function demarrer(opts = {}) {
   // ═══════════ le couloir : ses campagnes, accrochees comme dans une galerie ═══════════
   const murCD = mur(-3.795 - 0.002, 0, -Math.PI / 2);         // mur droit du couloir (u = z)
   const murCG = mur(-4.992 + 0.002, 0, Math.PI / 2);          // mur gauche (u = -z)
-  const idHermes = oeuvre(prim('hermes'), cadre(murCD, -1.55, OEIL, prim('hermes'), 0.78, 0.6));
-  const idAtol = oeuvre(prim('atol'), cadre(murCD, -0.42, OEIL, prim('atol'), 0.78, 0.6));
-  const idFive = oeuvre(prim('fiveguys'), cadre(murCG, 1.5, OEIL, prim('fiveguys'), 0.78, 0.6));
-  const idHall = oeuvre(prim('halloween'), cadre(murCG, -0.22, OEIL, prim('halloween'), 0.78, 0.6));
+  // a droite, trois affiches alignees a la meme hauteur ; a gauche, Five Guys entre les deux portes
+  const idHermes = oeuvre(prim('hermes'), cadre(murCD, -1.78, OEIL, prim('hermes'), 0.7, 0.5));
+  const idAtol = oeuvre(prim('atol'), cadre(murCD, -0.82, OEIL, prim('atol'), 0.7, 0.5));
+  const idHall = oeuvre(prim('halloween'), cadre(murCD, 0.14, OEIL, prim('halloween'), 0.7, 0.5));
+  const idFive = oeuvre(prim('fiveguys'), cadre(murCG, 1.36, OEIL, prim('fiveguys'), 0.7, 0.5));
   // le neon rouge de l'entree : ses initiales, son rouge
   const texNeon = toile(1024, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.font = '300px Anton, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.shadowColor = '#ff2a17'; for (const [b, a] of [[60, 0.9], [30, 1], [12, 1]]) { g.shadowBlur = b; g.fillStyle = `rgba(255,80,60,${a})`; g.fillText('J.M', w / 2, h / 2 + 10); }
@@ -382,7 +390,7 @@ export async function demarrer(opts = {}) {
   cliquable(neon, 'J.M', 'Bienvenue chez moi', () => bruitage('tension'));
   // ses baskets, posees a l'entree
   poser('Jordan', -4.25, 0, -4.35, 2.6, 1, o => aTaille(o, { w: 0.34 }));
-  lampeChaude(-4.4, 2.2, -3.6, 0.8, 4); lampeChaude(-4.4, 2.2, -0.8, 0.8, 4);
+  lampeChaude(-4.4, 2.28, -4.2, 0.9, 3.2); lampeChaude(-4.4, 2.28, -1.6, 0.45, 3); lampeChaude(-4.4, 2.28, 0.2, 0.45, 3);
 
   // ═══════════ le salon : le foot, le jeu, les voitures ═══════════
   const xTV = -6.662, zTV = 2.44;
@@ -397,10 +405,17 @@ export async function demarrer(opts = {}) {
   const halS = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.8), additif(texHalo, 0x7fa8ff, 0.08)); halS.position.z = -0.012; tvS.add(halS);
   // l'image du jeu : une de ses photos de voiture, la nuit, avec une interface de jeu en monde ouvert
   const missions = ['Mission : décrocher l’alternance', 'Objectif : rejoindre l’agence', 'Nouveau contact : un directeur de création'];
-  let nMission = 0, imJeu = null;
+  let nMission = 0, imJeu = null, imCouv = null;
   function peindreJeu() {
     const c = ecranJeu.image, g = c.getContext('2d'), W = c.width, H = c.height;
     g.fillStyle = '#05070a'; g.fillRect(0, 0, W, H);
+    if (nMission % 4 === 0 && imCouv) {
+      // l'ecran titre : la jaquette en grand, floutee derriere, nette au centre
+      g.filter = 'blur(26px) saturate(1.3) brightness(.55)'; g.drawImage(imCouv, -60, -H * 0.55, W + 120, (W + 120) * imCouv.height / imCouv.width); g.filter = 'none';
+      const hh = H * 0.86, ww = hh * imCouv.width / imCouv.height; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 40; g.drawImage(imCouv, (W - ww) / 2, H * 0.05, ww, hh); g.shadowBlur = 0;
+      g.textAlign = 'center'; g.font = '600 30px "IBM Plex Sans", sans-serif'; g.fillStyle = 'rgba(255,255,255,' + (0.85) + ')'; g.fillText('Appuyez sur ✕', W / 2, H - 26);
+      ecranJeu.needsUpdate = true; return;
+    }
     if (imJeu) { const r = Math.max(W / imJeu.width, H / imJeu.height); g.filter = 'saturate(1.25) contrast(1.1) brightness(.8)';
       g.drawImage(imJeu, (W - imJeu.width * r) / 2, (H - imJeu.height * r) / 2, imJeu.width * r, imJeu.height * r); g.filter = 'none'; }
     const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(255,90,170,.18)'); v.addColorStop(0.55, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
@@ -419,16 +434,18 @@ export async function demarrer(opts = {}) {
     const m = missions[nMission % missions.length]; g.strokeText(m, W / 2, H - 70); g.fillStyle = '#ffd04a'; g.fillText(m, W / 2, H - 70);
     ecranJeu.needsUpdate = true;
   }
-  { const im = new Image(); im.onload = () => { imJeu = im; peindreJeu(); }; im.src = 'images/bmw-m4cs-drive-select.jpg'; peindreJeu(); }
-  cliquable(ecranS, 'La partie en cours', 'Clic · mission suivante', () => { nMission++; peindreJeu(); bruitage('touche'); });
-  // la console, la manette, les jeux (des boitiers sans visuel officiel : juste le titre)
+  { const im = new Image(); im.onload = () => { imJeu = im; peindreJeu(); }; im.src = 'images/bmw-m4cs-drive-select.jpg';
+    const ic = new Image(); ic.onload = () => { imCouv = ic; peindreJeu(); }; ic.src = 'images/appart/gta-vi.webp'; peindreJeu(); }
+  cliquable(ecranS, 'GTA VI', 'Clic · jouer', () => { nMission++; peindreJeu(); bruitage('touche'); });
+  // la console, la manette, les jeux
   poser('PS5', -6.5, yMeuble, zTV - 1.05, Math.PI / 2, 1, o => aTaille(o, { h: 0.39 }));
-  const boitier = (titre, couleur, x, z, ry) => { const t = toile(256, 320, (g, w, h) => { const d = g.createLinearGradient(0, 0, w, h); d.addColorStop(0, couleur[0]); d.addColorStop(1, couleur[1]); g.fillStyle = d; g.fillRect(0, 0, w, h);
+  const boitier = (titre, couleur, x, z, ry, src) => { const t = toile(256, 320, (g, w, h) => { const d = g.createLinearGradient(0, 0, w, h); d.addColorStop(0, couleur[0]); d.addColorStop(1, couleur[1]); g.fillStyle = d; g.fillRect(0, 0, w, h);
       g.fillStyle = '#1b3fae'; g.fillRect(0, 0, w, 34); g.fillStyle = '#fff'; g.font = '600 18px "IBM Plex Sans", sans-serif'; g.fillText('PS5', 14, 24);
       g.font = '96px Anton, sans-serif'; g.textAlign = 'center'; g.fillText(titre, w / 2, h * 0.62); });
+    if (src) { const im = new Image(); im.onload = () => { const g = t.image.getContext('2d'); g.drawImage(im, 0, 34, 256, 286); g.fillStyle = '#1b3fae'; g.fillRect(0, 0, 256, 34); g.fillStyle = '#fff'; g.font = '600 18px "IBM Plex Sans", sans-serif'; g.textAlign = 'left'; g.fillText('PS5', 14, 24); t.needsUpdate = true; }; im.src = src; }
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.17, 0.014), [mat(0x1b3fae, 0.4), mat(0x1b3fae, 0.4), mat(0xffffff, 0.4), mat(0xffffff, 0.4), new THREE.MeshStandardMaterial({ map: t, roughness: 0.35 }), mat(0x111111, 0.5)]);
     b.position.set(x, yMeuble + 0.086, z); b.rotation.y = ry; b.castShadow = true; monde.add(b); return b; };
-  const gta = boitier('GTA VI', ['#ff6aa8', '#3b1b5a'], -6.56, zTV + 0.95, Math.PI / 2 - 0.12);
+  const gta = boitier('GTA VI', ['#ff6aa8', '#3b1b5a'], -6.56, zTV + 0.95, Math.PI / 2 - 0.12, 'images/appart/gta-vi.webp');
   boitier('FC 26', ['#0d1f4a', '#d42a1b'], -6.58, zTV + 1.12, Math.PI / 2 + 0.05);
   cliquable(gta, 'GTA VI', 'Le jeu du moment', () => { nMission++; peindreJeu(); bruitage('touche'); });
   // les etageres : on les trouve en sondant les niches de part et d'autre
@@ -441,6 +458,9 @@ export async function demarrer(opts = {}) {
   const yEt = k => (etD[k] !== undefined ? etD[k] : 1.2);
   poser('Porsche991', -6.5, yEt(1), zTV + 1.42, Math.PI / 2 - 0.5, 1, o => { aTaille(o, { w: 0.25 });
     o.traverse(m => { if (m.isMesh) cliquable(m, 'La 991 de Talon Pointe', 'Clic · démarrer le moteur', () => { demarrage(); ouvrirFiche(idVoiture); }); }); });
+  poser('Platine', -6.47, yMeuble, zTV + 0.42, Math.PI / 2, 1, o => aTaille(o, { w: 0.44 }));
+  lampeChaude(-6.5, (etG[0] || 1.9) + 0.25, zTV - 1.42, 0.35, 1.3); lampeChaude(-6.5, (etD[0] || 1.9) + 0.25, zTV + 1.42, 0.35, 1.3);
+  const lueurTV = new THREE.PointLight(0x7ea0ff, 1.1, 3.4, 2); lueurTV.position.set(-6.1, 1.55, zTV); monde.add(lueurTV);
   poser('Casque2', -6.5, (etG[1] !== undefined ? etG[1] : 1.2), zTV - 1.42, Math.PI / 2 + 0.4, 1, o => aTaille(o, { h: 0.2 }));
   // l'echarpe de Paris, accrochee a l'etagere : bleu nuit, le rouge au milieu, le liseré blanc
   const texEcharpe = toile(128, 1024, (g, w, h) => { g.fillStyle = '#0c1a3d'; g.fillRect(0, 0, w, h); g.fillStyle = '#da291c'; g.fillRect(w * 0.33, 0, w * 0.34, h);
@@ -448,6 +468,8 @@ export async function demarrer(opts = {}) {
     g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2); g.font = '70px Anton, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('PARIS  ·  PARIS  ·  PARIS', 0, 0); g.restore();
     for (let y = 0; y < h; y += 3) { g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, y, w, 1); }
     g.clearRect(0, h - 40, w, 40); g.fillStyle = '#e9e9e9'; for (let x = 4; x < w; x += 8) g.fillRect(x, h - 40, 3, 36); });
+  const ecusson = new Image(); ecusson.src = 'images/appart/psg.webp';
+  ecusson.onload = () => { { const g = texEcharpe.image.getContext('2d'); g.drawImage(ecusson, 14, 780, 100, 100); g.drawImage(ecusson, 14, 140, 100, 100); texEcharpe.needsUpdate = true; } };
   const echarpe = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.95, 1, 12), new THREE.MeshStandardMaterial({ map: texEcharpe, roughness: 0.95, side: THREE.DoubleSide, transparent: true, alphaTest: 0.5 }));
   { const p = echarpe.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getY(i) + 0.47) * 3.2) * 0.012); echarpe.geometry.computeVertexNormals(); }
   echarpe.position.set(-6.43, (etG[0] !== undefined ? etG[0] : 1.5) - 0.47, zTV - 1.18); echarpe.rotation.y = Math.PI / 2; monde.add(echarpe);
@@ -481,9 +503,11 @@ export async function demarrer(opts = {}) {
   cliquable(billetM, 'Un soir au Parc', 'Le foot, ma grande passion', () => bruitage('feuille'));
   // le ballon, au pied de la table basse
   let ballon = null;
-  poser('Ballon', -4.85, 0, 3.35, 0.7, 1, o => { aTaille(o, { h: 0.22 }); ballon = { o, y: o.position.y, t: 9 };
+  poser('Monstera', -4.85, 0, 3.95, 0.4, 1, o => aTaille(o, { h: 1.15 }));
+  poser('Lampadaire', -3.75, 0, 0.95, 0, 0.9, () => lampeChaude(-3.75, 1.55, 0.95, 2.4, 4.5, 0xffb46a));
+  poser('Ballon', -5.05, 0, 3.15, 0.7, 1, o => { aTaille(o, { h: 0.22 }); ballon = { o, y: o.position.y, t: 9 };
     o.traverse(m => { if (m.isMesh) cliquable(m, 'Le ballon', 'Clic · jongler', () => { ballon.t = 0; bruitage('tampon'); }); }); });
-  // le maillot aux couleurs de Paris, encadre au mur (sans ecusson : juste les couleurs et son nom)
+  // le maillot de Paris, encadre au mur
   const murSN = mur(0, 0.595 + 0.002, 0);
   const texMaillot = toile(800, 900, (g, w, h) => { g.fillStyle = '#f2f0eb'; g.fillRect(0, 0, w, h);
     const corps = () => { g.beginPath(); g.moveTo(250, 120); g.lineTo(340, 90); g.quadraticCurveTo(400, 140, 460, 90); g.lineTo(550, 120); g.lineTo(720, 240); g.lineTo(650, 360); g.lineTo(580, 320);
@@ -493,7 +517,10 @@ export async function demarrer(opts = {}) {
     for (let y = 0; y < h; y += 4) { g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(0, y, w, 2); }
     const pl = g.createLinearGradient(0, 0, w, 0); pl.addColorStop(0, 'rgba(0,0,0,.25)'); pl.addColorStop(0.5, 'rgba(255,255,255,.06)'); pl.addColorStop(1, 'rgba(0,0,0,.25)'); g.fillStyle = pl; g.fillRect(0, 0, w, h); g.restore();
     g.fillStyle = '#fff'; g.beginPath(); g.moveTo(340, 90); g.quadraticCurveTo(400, 150, 460, 90); g.quadraticCurveTo(400, 125, 340, 90); g.fill();
-    g.font = '64px Anton, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText('PARIS', 400, 300); });
+  });
+  ecusson.addEventListener('load', () => { const g = texMaillot.image.getContext('2d'); g.drawImage(ecusson, 470, 190, 80, 80);
+    g.font = '600 26px "IBM Plex Sans", sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('MAIGRET', 300, 760); texMaillot.needsUpdate = true;
+    const b = texBillet.image.getContext('2d'); b.drawImage(ecusson, 30, 60, 100, 100); texBillet.needsUpdate = true; });
   const pMaillot = { titre: 'Le maillot de Paris', cat: 'Passion · le foot', w: 800, h: 900, src: '' };
   const imgMaillot = cadre(murSN, -5.85, 1.5, pMaillot, 0.95, 0.9, { sansCartel: true, bord: 0.035 }); imgMaillot.material.map = texMaillot;
   cliquable(imgMaillot, 'Le maillot de Paris', 'Le foot, ma grande passion', () => bruitage('feuille'));
@@ -502,12 +529,28 @@ export async function demarrer(opts = {}) {
   murSS.add(neon); murSS.add(halNeon);
   const idVoss = oeuvre(prim('voss'), cadre(murSS, 6.25, OEIL, prim('voss'), 0.5, 0.58));
   const idUber = oeuvre(prim('uber'), cadre(murSS, 5.3, OEIL, prim('uber'), 0.5, 0.58));
-  lampeChaude(-5.3, 2.1, 2.4, 1.6, 5);
+  lampeChaude(-5.3, 2.3, 2.4, 0.35, 4);
 
-  // la nuit de Paris derriere les fenetres : ses propres photos de nuit
-  for (const [x, z, ry, k] of [[-1.4, 4.6, Math.PI, 1], [-4.1, 5.2, Math.PI, 3], [1.2, -3.0, -Math.PI / 2, 0]]) {
-    const n = nuits[k % nuits.length]; const f = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshBasicMaterial({ map: texture(n.src), toneMapped: false }));
-    f.material.color.setScalar(0.75); f.position.set(x, 1.4, z); f.rotation.y = ry; monde.add(f); }
+  // Paris la nuit derriere les vitres : la ville floue, et la tour Eiffel qui scintille au loin
+  const texVille = toile(1600, 1000, (g, w, h) => {
+    const ciel = g.createLinearGradient(0, 0, 0, h); ciel.addColorStop(0, '#05070f'); ciel.addColorStop(0.55, '#0d1430'); ciel.addColorStop(0.75, '#2a1f33'); ciel.addColorStop(1, '#120d14');
+    g.fillStyle = ciel; g.fillRect(0, 0, w, h);
+    // les toits, en silhouette
+    g.fillStyle = '#06070b'; g.beginPath(); g.moveTo(0, h); let x = 0; while (x < w) { const hh = h * (0.62 + Math.random() * 0.12); g.lineTo(x, hh); x += 40 + Math.random() * 120; g.lineTo(x, hh); } g.lineTo(w, h); g.fill();
+    // la tour Eiffel, doree
+    const tx = w * 0.68, ty = h * 0.18; g.strokeStyle = '#d8a54a'; g.lineWidth = 3; g.shadowColor = '#ffc35a'; g.shadowBlur = 18;
+    g.beginPath(); g.moveTo(tx - 70, h * 0.66); g.quadraticCurveTo(tx - 22, h * 0.42, tx, ty); g.quadraticCurveTo(tx + 22, h * 0.42, tx + 70, h * 0.66); g.stroke();
+    for (const k of [0.36, 0.5, 0.58]) { g.beginPath(); const yy = h * k, d = (yy - ty) / (h * 0.66 - ty) * 66; g.moveTo(tx - d, yy); g.lineTo(tx + d, yy); g.stroke(); }
+    g.shadowBlur = 0;
+    // les fenetres et les lampadaires de la ville : un bokeh chaud
+    for (let k = 0; k < 340; k++) { const bx = Math.random() * w, by = h * (0.6 + Math.random() * 0.4), r = 3 + Math.random() * 22, chaud = Math.random() < 0.8;
+      const gr = g.createRadialGradient(bx, by, 0, bx, by, r); gr.addColorStop(0, chaud ? 'rgba(255,190,110,.55)' : 'rgba(170,200,255,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(bx - r, by - r, r * 2, r * 2); }
+  });
+  for (const [x, z, ry] of [[-1.4, 4.4, Math.PI], [-4.1, 4.9, Math.PI], [0.75, -2.9, -Math.PI / 2]]) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(5, 3.1), new THREE.MeshBasicMaterial({ map: texVille, toneMapped: false })); f.material.color.setScalar(0.9);
+    f.position.set(x, 1.35, z); f.rotation.y = ry; monde.add(f); }
+  // la ville eclaire un peu les vitres de l'interieur
+  lampeChaude(-1.4, 1.4, 3.0, 0.5, 3, 0x8fa6e0);
 
   // ═══════════ la chambre : ses photos, ses videos ═══════════
   // l'ecran des videos sur le mur sombre
@@ -536,13 +579,16 @@ export async function demarrer(opts = {}) {
   // le mur blanc : la serie de nuit, en grille
   const murNuit = mur(-3.735 + 0.002, 0, Math.PI / 2);         // u = -z
   const idsNuit = nuits.map((p, k) => oeuvre(p, cadre(murNuit, 1.75 + (k % 2) * 0.72 - 0.36, 1.85 - Math.floor(k / 2) * 0.52, p, 0.36, 0.55)));
-  // et deux tirages de plus, pres de la fenetre
-  [[2, 0.95], [4, 0.3], [5, -0.35]].forEach(([k, u]) => { if (!idsAuto[k] && autos[k]) idsAuto[k] = oeuvre(autos[k], cadre(mur(0, -3.655 + 0.002, 0), u - 0.0, 1.62, autos[k], 0.42, 0.42, { sansCartel: true })); });
+  // un tirage de plus, a gauche de l'ecran
+  if (autos[2]) idsAuto[2] = oeuvre(autos[2], cadre(mur(0, -3.655 + 0.002, 0), -3.18, 1.55, autos[2], 0.5, 0.4));
   // le trepied et le Pentax, tournes vers la fenetre
   poser('Trepied', -0.75, 0, -2.95, 2.4, 1, o => { const b = aTaille(o, { h: 1.32 });
     poser('Pentax', -0.75, b.max.y - 0.062, -2.95, -0.6, 1, p => { aTaille(p, { w: 0.22 });
       [o, p].forEach(x => x.traverse(m => { if (m.isMesh) cliquable(m, 'Mon Pentax', 'Clic · déclencher', () => { declencher(); ouvrirFiche(idsNuit[0]); }); })); }); });
-  lampeChaude(-1.9, 2.1, -1.9, 1.5, 5);
+  // les deux suspensions de chevet, et la lueur de l'ecran
+  lampeChaude(-3.0, 1.08, -0.72, 1.3, 3.2, 0xffb062); lampeChaude(-0.85, 1.08, -0.72, 1.3, 3.2, 0xffb062);
+  lampeChaude(-1.9, 2.3, -1.9, 0.3, 4);
+  const lueurTVc = new THREE.PointLight(0x9fb8ff, 0.9, 3.2, 2); lueurTVc.position.set(-2.05, 1.5, -3.2); monde.add(lueurTVc);
 
   // ═══════════ le studio : la table ou il cree, et ou la visite se termine ═══════════
   const yT = solA(-2.25, 2.1, 1.5), xT = -2.25, zT = 2.1;
@@ -553,23 +599,19 @@ export async function demarrer(opts = {}) {
     g.fillText('Objet : Alternance en direction artistique', 40, 195); g.fillStyle = '#121214'; g.font = '400 28px "IBM Plex Sans", sans-serif';
     g.fillText('Bonjour Jaurys,', 40, 270); g.fillText('nous aimerions vous rencontrer…', 40, 315);
     g.fillStyle = '#d42a1b'; g.fillRect(40, 380, 220, 64); g.fillStyle = '#fff'; g.font = '600 26px "IBM Plex Mono", monospace'; g.fillText('Envoyer ↗', 70, 422); });
-  const alu = mat(0xb9bcc2, 0.3, 0.9);
-  const portable = new THREE.Group(); portable.position.set(xT + 0.15, yT, zT - 0.12); portable.rotation.y = -0.15; monde.add(portable);
-  boite(0.42, 0.014, 0.29, alu, 0, 0.007, 0, portable);
-  const capot = new THREE.Group(); capot.position.set(0, 0.014, -0.145); capot.rotation.x = -0.3; portable.add(capot);
-  boite(0.42, 0.28, 0.008, alu, 0, 0.14, 0, capot);
-  const ecranMail = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.245), new THREE.MeshBasicMaterial({ map: texMail, toneMapped: false })); ecranMail.position.set(0, 0.14, 0.005); capot.add(ecranMail);
-  ecranMail.material.color.setScalar(0.85);
-  cliquable(ecranMail, MAIL, 'Clic · écrire', () => { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Alternance en direction artistique'); });
+  texMail.flipY = false;                                  // les textures d'un glTF ne sont pas retournees
+  poser('Macbook16', xT + 0.15, yT, zT - 0.12, -0.15, 1, o => { aTaille(o, { w: 0.36 });
+    o.traverse(m => { if (!m.isMesh) return; const mm = m.material;
+      if (mm && mm.emissiveMap) { m.material = mm.clone(); m.material.emissiveMap = texMail; m.material.map = texMail; m.material.emissive = new THREE.Color(0.85, 0.85, 0.85); m.material.color = new THREE.Color(0, 0, 0); }
+      cliquable(m, MAIL, 'Clic · écrire', () => { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Alternance en direction artistique'); }); }); });
   // le CV, le telephone
   const cvPapier = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.297), new THREE.MeshStandardMaterial({ map: texture('images/cv-apercu.jpg'), roughness: 0.85 }));
   cvPapier.rotation.x = -Math.PI / 2; cvPapier.rotation.z = -0.12; cvPapier.position.set(xT - 0.32, yT + 0.002, zT + 0.12); monde.add(cvPapier);
   cliquable(cvPapier, 'Mon CV', 'Clic · ouvrir le PDF', () => window.open('CV-Jaurys-Maigret.pdf', '_blank'));
-  const texTel = toile(256, 512, (g, w, h) => { g.fillStyle = '#05070a'; g.fillRect(0, 0, w, h); g.fillStyle = '#d42a1b'; g.beginPath(); g.arc(w / 2, 200, 46, 0, 7); g.fill();
-    g.font = '600 30px "IBM Plex Mono", monospace'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('Jaurys', w / 2, 300); g.font = '500 22px "IBM Plex Mono", monospace'; g.fillStyle = '#a9b7c6'; g.fillText(TEL, w / 2, 340); g.fillText('Appeler', w / 2, 420); });
-  const tel = boite(0.075, 0.009, 0.155, mat(0x0d0e10, 0.3, 0.5), xT + 0.55, yT + 0.0045, zT + 0.08); tel.rotation.y = 0.35;
-  const telEcran = new THREE.Mesh(new THREE.PlaneGeometry(0.068, 0.145), new THREE.MeshBasicMaterial({ map: texTel, toneMapped: false })); telEcran.rotation.x = -Math.PI / 2; telEcran.position.y = 0.005; tel.add(telEcran);
-  for (const m of [tel, telEcran]) cliquable(m, TEL, 'Clic · appeler', () => { location.href = 'tel:+33609977401'; });
+  poser('Iphone', xT + 0.55, yT, zT + 0.1, 0.35, 1, o => { o.rotation.x = -Math.PI / 2; aTaille(o, { w: 0.165 });
+    o.traverse(m => { if (m.isMesh) cliquable(m, TEL, 'Clic · appeler', () => { location.href = 'tel:+33609977401'; }); }); });
+  poser('Tasse', xT + 0.62, yT, zT - 0.32, 0.4, 1, o => aTaille(o, { h: 0.095 }));
+  poser('Pothos', -0.45, 0, 2.95, 0.6, 1, o => aTaille(o, { h: 0.95 }));
   // ses tirages etales, comme apres une seance de selection
   [[autos[0], -0.75, 0.05, 0.3], [nuits[1], -0.6, -0.18, -0.2], [autos[3], 0.6, 0.18, 0.15], [prim('voss'), -0.9, -0.12, -0.35]].forEach(([p, dx, dz, r], k) => {
     if (!p) return; const w = 0.2, h = w * p.h / p.w;
@@ -589,7 +631,7 @@ export async function demarrer(opts = {}) {
   const pTitre = { titre: 'Parlons de votre projet.', cat: 'Contact', w: 1000, h: 1300, src: '' };
   const imgTitre = cadre(murSam, -2.95, 1.5, pTitre, 0.85, 0.65, { sansCartel: true, sansPP: true, bord: 0.03 }); imgTitre.material.map = texTitre;
   cliquable(imgTitre, 'Parlons de votre projet.', 'Clic · écrire à Jaurys', () => { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Alternance en direction artistique'); });
-  lampeChaude(-2.25, 2.0, 2.1, 1.8, 4.5);
+  lampeChaude(-2.25, 1.75, 2.1, 2.2, 3.6, 0xffbd78);                  // la suspension au-dessus de la table
 
   // ═══════════ les sons et les gestes ═══════════
   const flashs = [{ lum: new THREE.PointLight(0xf4f6ff, 0, 7, 2), k: 0 }];
@@ -607,20 +649,25 @@ export async function demarrer(opts = {}) {
 
   // ═══════════ le rail : les arrets de la camera ═══════════
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  // le plan de circulation : la camera passe par le couloir et par les portes, jamais a travers un mur
+  const NOEUDS = { E: V(-4.4, 1.6, -4.2), Cb: V(-4.38, 1.6, -2.9), Cm: V(-4.38, 1.6, -1.2), Cs: V(-4.3, 1.6, 0.85), S: V(-4.6, 1.58, 2.3),
+    D: V(-2.6, 1.65, 2.75), Bp: V(-3.45, 1.6, -2.9), B: V(-2.2, 1.6, -2.1) };
+  const LIENS = { E: ['Cb'], Cb: ['E', 'Cm', 'Bp'], Cm: ['Cb', 'Cs'], Cs: ['Cm', 'S', 'D'], S: ['Cs', 'D'], D: ['Cs', 'S'], Bp: ['Cb', 'B'], B: ['Bp'] };
+  function chemin(a, b) { if (a === b) return [a]; const prec = { [a]: null }, file = [a];
+    while (file.length) { const n = file.shift(); for (const v of LIENS[n]) if (!(v in prec)) { prec[v] = n; file.push(v); } }
+    const c = []; for (let n = b; n; n = prec[n]) c.unshift(n); return c; }
   const arrets = [
-    { cam: V(-4.4, 1.62, -4.55), vise: V(-4.35, 1.35, 1.5), ids: [], nom: "L'entrée" },
-    { cam: V(-4.86, 1.58, -0.98), vise: V(-3.795, 1.5, -0.98), ids: [idHermes, idAtol], nom: 'Le couloir' },
-    { cam: V(-3.93, 1.58, -0.64), vise: V(-4.992, 1.5, -0.64), ids: [idFive, idHall], nom: 'Le couloir' },
-    { cam: V(-4.05, 1.5, zTV), vise: V(-6.66, 1.3, zTV), ids: [idVoiture], nom: 'Le salon' },
-    { cam: V(-4.4, 1.32, 3.75), vise: V(-5.45, 0.45, 2.55), ids: [], nom: 'Le salon' },
-    { cam: V(-5.8, 1.58, 3.55), vise: V(-5.8, 1.45, 0.595), ids: [], nom: 'Le salon' },
-    { cam: V(-5.75, 1.58, 1.35), vise: V(-5.75, 1.5, 4.285), ids: [idVoss, idUber], nom: 'Le salon' },
-    { cam: V(-1.95, 1.6, -0.8), vise: V(-2.0, 1.45, -3.655), ids: idsVideos, nom: 'La chambre',
-      via: [V(-4.4, 1.6, 0.4), V(-4.4, 1.6, -2.8), V(-3.3, 1.6, -2.8)] },
-    { cam: V(-1.95, 1.62, -3.15), vise: V(-2.25, 1.55, -0.388), ids: [idsAuto[0], idsAuto[3], idsAuto[1]].filter(x => x !== undefined), nom: 'La chambre' },
-    { cam: V(-1.05, 1.6, -1.45), vise: V(-3.735, 1.5, -1.45), ids: idsNuit, nom: 'La chambre' },
-    { cam: V(-2.25, 1.72, 3.05), vise: V(-2.4, 0.95, 1.25), ids: [], nom: 'Le studio', fin: true,
-      via: [V(-3.3, 1.6, -2.8), V(-4.4, 1.6, -2.8), V(-4.4, 1.6, 0.3), V(-3.4, 1.65, 1.6)] },
+    { cam: V(-4.4, 1.62, -4.55), vise: V(-4.3, 1.4, 1.5), ids: [], nom: "L'entrée", n: 'E' },
+    { cam: V(-4.62, 1.58, -2.55), vise: V(-3.795, 1.45, -0.85), ids: [idHermes, idAtol, idHall], nom: 'Le couloir', n: 'Cm' },
+    { cam: V(-4.15, 1.58, -2.4), vise: V(-4.992, 1.45, -1.36), ids: [idFive], nom: 'Le couloir', n: 'Cm' },
+    { cam: V(-4.05, 1.5, zTV), vise: V(-6.66, 1.3, zTV), ids: [idVoiture], nom: 'Le salon', n: 'S' },
+    { cam: V(-4.45, 1.32, 3.7), vise: V(-5.45, 0.45, 2.55), ids: [], nom: 'Le salon', n: 'S' },
+    { cam: V(-5.8, 1.58, 3.55), vise: V(-5.8, 1.45, 0.595), ids: [], nom: 'Le salon', n: 'S' },
+    { cam: V(-5.75, 1.58, 1.35), vise: V(-5.75, 1.6, 4.285), ids: [idVoss, idUber], nom: 'Le salon', n: 'S' },
+    { cam: V(-1.95, 1.6, -0.85), vise: V(-2.0, 1.45, -3.655), ids: idsVideos.concat(idsAuto[2] !== undefined ? [idsAuto[2]] : []), nom: 'La chambre', n: 'B' },
+    { cam: V(-1.95, 1.62, -3.15), vise: V(-2.25, 1.55, -0.388), ids: [idsAuto[0], idsAuto[3], idsAuto[1]].filter(x => x !== undefined), nom: 'La chambre', n: 'B' },
+    { cam: V(-1.05, 1.6, -1.45), vise: V(-3.735, 1.5, -1.45), ids: idsNuit, nom: 'La chambre', n: 'B' },
+    { cam: V(-2.25, 1.72, 3.05), vise: V(-2.4, 0.95, 1.25), ids: [], nom: 'Le studio', fin: true, n: 'D' },
   ];
   const STATIONS = [];
   arrets.forEach((a, i) => { if (!STATIONS.length || STATIONS[STATIONS.length - 1].nom !== a.nom) STATIONS.push({ nom: a.nom, i }); });
@@ -630,10 +677,17 @@ export async function demarrer(opts = {}) {
     const p = surface(a.cam.x, a.cam.y, a.cam.z, d.x, 0, d.z); const libre = p ? p.distanceTo(a.cam) - 0.25 : 0.9;
     a.cam.addScaledVector(d, Math.max(0, Math.min(0.9, l * 0.35, libre)));
   });
-  // un trajet par troncon : les portes sont franchies par des points de passage
-  const troncons = arrets.slice(1).map((a, i) => { const pts = [arrets[i].cam].concat(a.via || [], [a.cam]);
-    return pts.length > 2 ? new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5) : new THREE.LineCurve3(pts[0], pts[1]); });
-  const rail = { getPoint(u, cible) { const x = u * (arrets.length - 1), i = Math.min(arrets.length - 2, Math.floor(x)); return troncons[i].getPoint(x - i, cible); } };
+  // un trajet par troncon : d'un arret a l'autre en passant par les noeuds du plan
+  const troncons = arrets.slice(1).map((a, i) => { const p = arrets[i];
+    let pts = [p.cam];
+    if (p.n !== a.n) chemin(p.n, a.n).forEach(k => pts.push(NOEUDS[k].clone()));
+    pts.push(a.cam);
+    pts = pts.filter((q, k) => k === 0 || q.distanceTo(pts[k - 1]) > 0.35);
+    const c = pts.length > 2 ? new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5) : new THREE.LineCurve3(pts[0], pts[pts.length - 1]);
+    c.long = pts.length > 2; return c; });
+  const rail = { getPoint(u, cible) { const x = u * (arrets.length - 1), i = Math.min(arrets.length - 2, Math.floor(x)); return troncons[i].getPoint(x - i, cible); },
+    tangente(u, cible) { const x = u * (arrets.length - 1), i = Math.min(arrets.length - 2, Math.floor(x)); return troncons[i].getTangent(Math.min(0.999, Math.max(0.001, x - i)), cible); },
+    long(u) { const i = Math.min(arrets.length - 2, Math.floor(u * (arrets.length - 1))); return troncons[i].long; } };
   const N = arrets.length;
   suivi.lieu = 1; maj();
   let echauffe = -1, tPret = 0, repos = 0;
@@ -749,7 +803,8 @@ export async function demarrer(opts = {}) {
     if (opts.visible && !opts.visible()) return;           // pas de visite tant que l'on n'est pas entre
     const c = Math.max(0, Math.min(N - 1, i)); if (c === sCible && trajet) return;
     sCible = c; dernierGeste = 0; compris(); fermerFiche(); bruitage('balai');
-    const d = Math.abs(sCible - s); trajet = { de: s, vers: sCible, t0: performance.now(), duree: 1000 * (1.9 + Math.min(2.2, (d - 1) * 0.6)) };
+    const d = Math.abs(sCible - s); let L = 0; for (let k = Math.min(Math.floor(s), sCible); k < Math.max(Math.ceil(s), sCible); k++) L += troncons[k] ? troncons[k].getLength() : 0;
+    trajet = { de: s, vers: sCible, t0: performance.now(), duree: 1000 * Math.min(6.5, Math.max(1.9 + Math.min(2.2, (d - 1) * 0.6), 1.2 + Math.sqrt(L) * 1.05)) };
   }
   // un geste = un arret : on cumule la molette, on avance d'un cran, puis on
   // ignore l'elan du geste (pave tactile, molette libre) tant qu'il dure
@@ -829,6 +884,7 @@ export async function demarrer(opts = {}) {
     else if (ouverte !== null) fermerFiche();
   });
 
+  const vTan = new THREE.Vector3(), vDev = new THREE.Vector3();
   const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3(), vLat = new THREE.Vector3();
   let dernier = performance.now(), arretPrec = -1, lieuPrec = '', arretProj = -1;
   const mesure = { n: 0, t: 0 }; let niveau = 0;
@@ -854,6 +910,10 @@ export async function demarrer(opts = {}) {
     const i0 = Math.min(N - 2, Math.floor(s)), e = s - i0;
     rail.getPoint((i0 + e) / (N - 1), pCam);
     pVise.copy(arrets[i0].vise).lerp(arrets[i0 + 1].vise, e);
+    if (e > 0.001 && e < 0.999 && rail.long((i0 + e) / (N - 1))) {
+      const w = Math.pow(Math.sin(Math.PI * e), 1.5); rail.tangente((i0 + e) / (N - 1), vTan); vTan.y = 0; vTan.normalize();
+      vDev.copy(pCam).addScaledVector(vTan, 2.5); vDev.y = 1.45; pVise.lerp(vDev, w);
+    }
     // un leger mouvement de tete : la camera respire, et suit un peu la souris
     pCam.x += Math.sin(t * 0.00031) * 0.03; pCam.y += Math.sin(t * 0.00047) * 0.02;
     vTmp.copy(pVise).sub(pCam).normalize();
