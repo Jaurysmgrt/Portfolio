@@ -2416,6 +2416,13 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .recit.vivant .ch[data-i="5"] .ct-stylo{opacity:0;transform:translate3d(-40px,40px,0) rotate(-8deg);transition:opacity .5s,transform .9s cubic-bezier(.16,1,.3,1)}
 .recit.vivant .ch[data-i="5"].on .ct-stylo{opacity:1;transform:none;transition-delay:1s}
 @media(max-width:860px){.ct-stylo{display:none}}
+/* la signature : l'encre suit la plume */
+.ct-sign em{position:relative}
+.ct-sig{position:absolute;left:0;bottom:2px;width:62%;height:2.4rem;overflow:visible}
+.ct-sig path{fill:none;stroke:#b9cdf5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .5px rgba(185,205,245,.6))}
+.recit.vivant .ch[data-i="5"] .ct-sig path{stroke-dasharray:var(--L,600);stroke-dashoffset:var(--L,600)}
+.recit:not(.vivant) .ct-sig path{stroke-dashoffset:0}
+.ct-stylo.ecrit{transition:none!important}
 </style>
 </head>
 <body>
@@ -2724,7 +2731,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
         <div class="ct-l"><span>Formation</span><em>Master Direction Artistique &middot; ESP Paris</em></div>
         <div class="ct-l"><span>Domaine</span><em>Publicit&eacute;, graphisme, cr&eacute;ation visuelle</em></div>
         <div class="ct-l ct-vide"><span>Entreprise</span><em><button type="button" class="ct-ici" onclick="openContact(event)" aria-label="Me contacter"><i class="ct-curseur"></i><span class="ct-bulle">Votre nom ici ?</span></button></em></div>
-        <div class="ct-l ct-sign"><span>Signature</span><em></em></div>
+        <div class="ct-l ct-sign"><span>Signature</span><em><svg class="ct-sig" viewBox="0 0 220 44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M6 33 C9 22 15 8 21 7 C26 6 24 20 19 30 C15 38 7 40 6 34 C5 29 14 25 22 27 C27 28 27 21 31 20 C35 19 34 29 37 29 C40 29 41 17 44 17 C47 17 45 29 48 29 C51 29 53 18 56 18 C59 18 57 30 61 29 C66 28 64 19 69 19 C74 19 72 29 67 28 C63 27 66 21 72 23 C76 25 74 31 79 30 C83 29 84 20 88 20 C91 20 89 29 93 28 C97 27 99 12 101 11 C103 10 100 26 103 29 C106 32 110 22 115 22 C119 22 116 30 121 30 C127 30 128 24 133 24 C140 24 145 27 160 25 C172 23 182 20 196 19"/></svg></em></div>
         <div class="ct-tampon">&Agrave; compl&eacute;ter</div>
       </div></div>
   </article>
@@ -2787,8 +2794,8 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 <div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Monaco F1" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Nice Airport — Monaco F1."><img src="https://i.ibb.co/TBW7srL5/Campagne-Monaco-uber.jpg" alt="Uber Monaco F1"></div>
 <div class="gal-item" data-c="affiche" data-href="monde.html"
      data-title="L'Appartement" data-cat="Exp&eacute;rience 3D &middot; Direction artistique &amp; d&eacute;veloppement"
-     data-desc="Mon appartement parisien, la nuit, en 3D : le salon et sa chemin&eacute;e, la galerie de photos, le bureau. Mes affiches et mes tirages encadr&eacute;s, mes vid&eacute;os, la 991 de Talon Pointe en miniature. Con&ccedil;u et d&eacute;velopp&eacute; en WebGL : espace, lumi&egrave;re, son, navigation.">
-  <img src="images/soufflerie.jpg" alt="L'Appartement, exp&eacute;rience 3D" width="1200" height="750" loading="lazy" decoding="async">
+     data-desc="Un duplex en bois, en plein jour, en 3D : mes campagnes au mur, le bureau de montage et ses trois &eacute;crans, le studio photo sous la double hauteur, mes tirages devant la baie, la 991 de Talon Pointe en miniature. Con&ccedil;u et d&eacute;velopp&eacute; en WebGL : espace, lumi&egrave;re, son, navigation.">
+  <img src="images/appartement-duplex.jpg" alt="L'Appartement, exp&eacute;rience 3D" width="1200" height="750" loading="lazy" decoding="async">
   <div class="gal-ov"><div class="gal-paper"><div class="gal-title">L'Appartement</div><span class="gal-cat">Exp&eacute;rience 3D</span></div></div>
 </div>
 <div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, silhouette" data-cat="Campagne &middot; Eau premium" data-desc="Packshot &agrave; contre-jour : le verre et le geste, rien d'autre."><img src="images/voss-silhouette.jpg" alt="VOSS, silhouette" width="1600" height="1067" loading="lazy" decoding="async"><div class="brand-card" style="background:#e9ebec"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE2IiBmaWxsPSIjMjMyNzJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="voss logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzMiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="VOSS logo" class="brand-logo"></div><div class="brand-count"><span>10</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">VOSS</div><span class="gal-cat">Campagne &middot; Eau premium</span></div></div><span class="gal-num">V</span></div>
@@ -4695,5 +4702,46 @@ if(window.__jmSon) window.__jmSon('avion');
 })();
 </script>
 <script type="module" src="js/experiences.js?v=36" onerror="window.__pret3d&&window.__pret3d()"></script>
+<script>
+/* le stylo signe : quand le chapitre Master s'ouvre, la plume vient sur la ligne,
+   trace la signature (l'encre suit exactement la pointe), se leve, puis se repose */
+(function(){
+  var ch=document.querySelector('.ch[data-i="5"]'); if(!ch) return;
+  var ct=ch.querySelector('.contrat'), stylo=ch.querySelector('.ct-stylo'), svg=ch.querySelector('.ct-sig'), path=svg&&svg.querySelector('path');
+  if(!ct||!stylo||!path) return;
+  var L=path.getTotalLength(); path.style.setProperty('--L',L);
+  var sobre=matchMedia('(prefers-reduced-motion:reduce)').matches, anim=null, attente=null, fait=false;
+  function encre(v){ path.style.strokeDashoffset=v; }
+  function remise(){ cancelAnimationFrame(anim); clearTimeout(attente); fait=false; stylo.classList.remove('ecrit'); stylo.style.transform=''; stylo.style.transition=''; encre(''); }
+  function signer(){
+    if(fait) return; fait=true;
+    if(sobre||getComputedStyle(stylo).display==='none'){ encre(0); return; }
+    var rc=ct.getBoundingClientRect(), echelle=rc.width/ct.offsetWidth||1;
+    // la pointe de la plume : le coin haut-droit de l'image, au repos
+    var nibX=stylo.offsetLeft+stylo.offsetWidth*0.985, nibY=stylo.offsetTop+stylo.offsetHeight*0.03;
+    var m=svg.getScreenCTM(); if(!m){ encre(0); return; }
+    function versContrat(p){ var x=(m.a*p.x+m.c*p.y+m.e-rc.left)/echelle, y=(m.b*p.x+m.d*p.y+m.f-rc.top)/echelle; return {x:x,y:y}; }
+    var dep=versContrat(path.getPointAtLength(0));
+    var t0=null, approche=650, trace=2100, retour=900;
+    stylo.classList.add('ecrit');
+    function pose(dx,dy,rot,lev){ stylo.style.transform='translate3d('+dx.toFixed(1)+'px,'+(dy-lev).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg)'; }
+    function pas(t){
+      if(t0===null) t0=t; var e=t-t0, lisse=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+      if(e<approche){ var k=lisse(e/approche); pose((dep.x-nibX)*k,(dep.y-nibY)*k,-2*k,6*(1-k)); }
+      else if(e<approche+trace){ var u=(e-approche)/trace, uu=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2, l=uu*L, p=versContrat(path.getPointAtLength(l));
+        pose(p.x-nibX,p.y-nibY,-2+Math.sin(e/90)*1.2,0); encre(L-l); }
+      else if(e<approche+trace+retour){ var k2=lisse((e-approche-trace)/retour), fin=versContrat(path.getPointAtLength(L));
+        encre(0); pose((fin.x-nibX)*(1-k2),(fin.y-nibY)*(1-k2),-2*(1-k2),10*Math.sin(Math.PI*k2)); }
+      else { stylo.classList.remove('ecrit'); stylo.style.transform=''; return; }
+      anim=requestAnimationFrame(pas);
+    }
+    anim=requestAnimationFrame(pas);
+  }
+  new MutationObserver(function(){
+    if(ch.classList.contains('on')){ if(!fait&&!attente) attente=setTimeout(function(){ attente=null; signer(); },1900); }
+    else remise();
+  }).observe(ch,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
