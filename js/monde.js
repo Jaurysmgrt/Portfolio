@@ -614,7 +614,7 @@ export async function demarrer(opts = {}) {
     const carte = toile(960, 540, (g, W, H) => { g.fillStyle = '#0b0d11'; g.fillRect(0, 0, W, H); g.fillStyle = '#d42a1b'; g.fillRect(0, 0, W, 10);
       g.font = '64px Anton, sans-serif'; g.fillStyle = '#fff'; g.fillText(v.titre.slice(0, 26), 50, 300); g.font = '500 24px "IBM Plex Mono", monospace'; g.fillStyle = '#a9b7c6'; g.fillText(v.cat.toUpperCase().slice(0, 48), 50, 350);
       g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.moveTo(W - 140, H - 130); g.lineTo(W - 140, H - 60); g.lineTo(W - 80, H - 95); g.fill(); });
-    const src = v.poster || (id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '');
+    const src = v.poster || (id ? 'images/videos/' + id + '.webp' : '');
     const t = { map: carte };
     if (src) chargeur.load(src, tx => { tx.colorSpace = THREE.SRGBColorSpace; t.map = tx; }, undefined, () => {});
     return t;

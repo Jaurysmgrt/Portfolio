@@ -246,8 +246,9 @@ function selection() {
       const video = t.classList.contains('gal-video');
       if (video) {
         const id = ytId(t.dataset.vsrc);
-        src = t.dataset.poster || (id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '');
-        w = 16; h = 9;
+        // la vignette HD, hebergee dans le site (jamais la petite version 480x360 de YouTube)
+        src = t.dataset.poster || (id ? 'images/videos/' + id + '.webp' : '');
+        w = +t.dataset.pw || 16; h = +t.dataset.ph || 9;
       } else {
         const im = t.querySelector('img');
         src = im && im.getAttribute('src') || '';
