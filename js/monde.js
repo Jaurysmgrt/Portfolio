@@ -398,10 +398,8 @@ export async function demarrer(opts = {}) {
     const t = peint(512, 512, '#0b0b0c'); avecImage(t, p.src, 0, 0, 512, 512);
     const b = appuye(0.26, 0.26, 0.006, couverture(t, 0x111111), x, Y[1]); b.rotation.z = (k % 2 ? 1 : -1) * 0.02;
     idsPochettes.push(oeuvre(Object.assign({}, p), b)); });
-  // tout en bas : une rangee de livres, debout
-  { const cols = [0x1d1d1f, 0xe9e4da, 0xd42a1b, 0x2b2f36, 0xc9b79c, 0x111111, 0x8a6e52, 0xf2efe8, 0x3a3f46, 0xb23a2a];
-    let x = 29.6; cols.forEach((c, k) => { const e = 0.022 + hasard(k * 3.3) * 0.018, h = 0.2 + hasard(k * 1.9) * 0.07, p = 0.11 + hasard(k) * 0.02;
-      const b = boite(e, h, p, matB(c, 0.7), x + e / 2, Y[0] + h / 2, FOND + p / 2 + 0.003); x += e + 0.003; }); }
+  // tout en bas : une collection de livres, debout
+  poser('book_encyclopedia_set_01', 29.95, Y[0], FOND, 0, 1, o => surEtagere(o, 29.95, Y[0], { h: 0.2 }));
   poser('Pentax', 30.6, Y[0], FOND, 0, 1, o => { aTaille(o, { w: 0.17 }); const t = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
     if (t.z > t.x) o.rotation.y = Math.PI / 2; surEtagere(o, 30.6, Y[0], { w: 0.17 }); });
   lampeChaude(30.15, 1.5, -17.3, 0.4, 2.0, 0xffc890);
@@ -445,9 +443,8 @@ export async function demarrer(opts = {}) {
     poserEcran(eG, xB - 0.72, zE + 0.1, 0.45, 0.58, 'Halloween chez Talon Pointe', 'Clic · voir l’affiche', () => ouvrirFiche(idHall));
     poserEcran(eD, xB + 0.72, zE + 0.1, -0.45, 0.58, 'Mes photos', 'Clic · la série de nuit', () => ouvrirFiche(idsNuit[0]));
     poser('desk_lamp_arm_01', xB - 0.7, yD, zE + 0.35, 0.6, 1, l => aTaille(l, { h: 0.5 }));
-    poser('Casque2', xB + 0.5, yD, zE + 0.42, -0.5, 1, l => aTaille(l, { h: 0.17 }));
-    const clavier = boite(0.42, 0.018, 0.13, mat(0x1a1a1c, 0.5), xB, yD + 0.009, zE + 0.42); clavier.rotation.y = 0.04;
-    const tapisS = boite(0.8, 0.003, 0.36, mat(0x232325, 0.95), xB + 0.05, yD + 0.0015, zE + 0.42);
+    poser('Casque2', xB - 0.32, yD, zE + 0.45, 0.5, 1, l => aTaille(l, { h: 0.17 }));
+    poser('Macbook16', xB + 0.56, yD, zE + 0.42, -0.4, 1, l => aTaille(l, { w: 0.32 }));
   });
   poser('ChaiseEames', xB + 0.1, 0, -16.45, Math.PI - 0.25, 1, o => aTaille(o, { h: 0.86 }));
   ombreSol(xB + 0.1, -16.45, 0.75, 0.75, 0.4);
@@ -485,8 +482,10 @@ export async function demarrer(opts = {}) {
     ombreSol(xS + 0.9, zS, 1.4, 2.7, 0.22); }
   // le socle et la bouteille VOSS (verre, bouchon argent, etiquette grise)
   const xV = 32.15;
-  boite(0.4, 0.6, 0.4, mat(0xf6f4f0, 0.7), xV, 0.3, zS); ombreSol(xV, zS, 0.7, 0.7, 0.5);
-  const voss = new THREE.Group(); voss.position.set(xV, 0.6, zS); monde.add(voss);
+  // la bouteille sur un vrai gueridon, au milieu du fond papier
+  const voss = new THREE.Group(); voss.position.set(xV, 0.55, zS); monde.add(voss);
+  poser('side_table_01', xV, 0, zS, 0.3, 1, o => { const b = aTaille(o, { h: 0.55 }); voss.position.y = b.max.y; });
+  ombreSol(xV, zS, 0.8, 0.8, 0.45);
   const prof = [[0, 0], [0.034, 0], [0.036, 0.004], [0.036, 0.2], [0.033, 0.215], [0.033, 0.225], [0, 0.225]].map(a => new THREE.Vector2(a[0], a[1]));
   voss.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 64), new THREE.MeshPhysicalMaterial({ color: 0xeef4f8, roughness: 0.02, transparent: true, opacity: 0.4, clearcoat: 1, side: THREE.DoubleSide })));
   const eau = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.18, 48), new THREE.MeshPhysicalMaterial({ color: 0xcfe6f3, roughness: 0.1, transparent: true, opacity: 0.3 })); eau.position.y = 0.094; voss.add(eau);
@@ -522,14 +521,20 @@ export async function demarrer(opts = {}) {
   // ═══════════ le comptoir : le contact ═══════════
   // l'ilot de la cuisine (dessus a y = 0.893) : le CV, le telephone, un cafe, le caisson ALTERNANCE
   const yI = 0.893, zI = -14.25;
-  const texCaisson = toile(1600, 400, (g, w, h) => { g.fillStyle = '#fff6ea'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#d42a1b'; g.font = '230px Anton, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ALTERNANCE', w / 2, h * 0.47);
-    g.font = '500 40px "IBM Plex Mono", monospace'; g.fillStyle = '#8b1a10'; g.fillText('D I S P O N I B L E', w / 2, h * 0.88); });
-  const caisson = new THREE.Group(); caisson.position.set(32.75, yI + 0.17, zI + 0.12); caisson.rotation.set(-0.08, Math.PI, 0); monde.add(caisson);
-  boite(1.0, 0.27, 0.08, mat(0xe9e4db, 0.5), 0, 0, 0, caisson);
-  const faceC = new THREE.Mesh(new THREE.PlaneGeometry(0.97, 0.25), new THREE.MeshBasicMaterial({ map: texCaisson, toneMapped: false })); faceC.material.color.setScalar(0.95); faceC.position.z = 0.041; caisson.add(faceC);
-  cliquable(faceC, 'Alternance · disponible', 'Clic · m’écrire', MAILTO);
-  ombreSol(32.75, zI + 0.1, 1.2, 0.3, 0.4, yI);
+  // une carte imprimee, glissee dans un vrai cadre pose sur l'ilot
+  const texCarte = toile(800, 1000, (g, w, h) => { g.fillStyle = '#f3eee5'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 6000; k++) { g.fillStyle = `rgba(120,100,80,${0.04 + hasard(k) * 0.05})`; g.fillRect(hasard(k * 1.3) * w, hasard(k * 2.7) * h, 2, 2); }
+    g.textAlign = 'center'; const cx = w * 0.53;
+    g.fillStyle = '#141414'; g.font = '500 26px "IBM Plex Mono", monospace'; g.fillText('JAURYS MAIGRET', cx, 200); g.fillStyle = '#6b6259'; g.fillText('direction artistique', cx, 238);
+    g.fillStyle = '#d42a1b'; g.fillRect(cx - 40, 290, 80, 6);
+    g.font = '118px Anton, sans-serif'; g.fillText('EN', cx, 450); g.fillText('ALTER-', cx, 580); g.fillText('NANCE', cx, 710);
+    g.fillStyle = '#141414'; g.font = '500 24px "IBM Plex Mono", monospace'; g.fillText('disponible · Paris', cx, 800); });
+  poser('standing_picture_frame_01', 32.95, yI, zI + 0.02, Math.PI / 2, 1, o => { aTaille(o, { h: 0.36 });
+    o.traverse(m => { if (!m.isMesh) return; const n = m.material && m.material.name || '';
+      if (/glass/.test(n)) { m.visible = false; return; }
+      if (/artwork/.test(n)) { m.material = new THREE.MeshStandardMaterial({ map: texCarte, roughness: 0.8 }); if (m.material.map) { m.material.map.flipY = false; m.material.map.needsUpdate = true; } }
+      cliquable(m, 'Alternance · disponible', 'Clic · m’écrire', MAILTO); }); });
+  ombreSol(32.95, zI + 0.02, 0.4, 0.2, 0.4, yI);
   const cvPapier = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.297), new THREE.MeshStandardMaterial({ map: texture('images/cv-apercu.jpg'), roughness: 0.85 }));
   cvPapier.rotation.x = -Math.PI / 2; cvPapier.rotation.z = Math.PI + 0.12; cvPapier.position.set(32.05, yI + 0.002, zI - 0.08); monde.add(cvPapier);
   ombreSol(32.05, zI - 0.08, 0.3, 0.38, 0.25, yI);
@@ -555,18 +560,19 @@ export async function demarrer(opts = {}) {
   // ═══════════ le rail ═══════════
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const COULOIR = [V(30.35, 1.6, -15.05), V(31.9, 1.6, -15.0), V(33.3, 1.62, -15.7)];      // du salon au studio, par le passage devant l'ilot
+  // six arrets, dans l'ordre de la maison : on entre, on regarde, on avance
   const arrets = [
-    { cam: V(30.5, 1.62, -13.75), vise: V(28.5, 1.3, -17.5), ids: [], nom: 'Le salon' },
-    { cam: V(29.75, 1.55, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHermes, idAtol, idHall, idFive], nom: 'Le salon' },
-    { cam: V(30.05, 1.48, -15.75), vise: V(30.15, 1.28, -17.9), ids: [idVoiture].concat(idsPochettes), nom: 'Le salon' },
-    { cam: V(28.45, 1.5, -15.15), vise: V(28.35, 1.28, -17.9), ids: idsVideos, nom: 'Le bureau de montage' },
-    { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.1, -17.6), ids: [idVossP], nom: 'Le studio photo', via: COULOIR },
-    { cam: V(34.4, 1.5, -16.6), vise: V(31.3, 3.15, -17.2), ids: [idUber], nom: 'Le studio photo' },
-    { cam: V(32.9, 1.62, -16.2), vise: V(33.0, 1.95, -19.1), ids: idsFil, nom: 'Le studio photo' },
-    { cam: V(32.55, 1.62, -15.95), vise: V(32.65, 0.92, -14.15), ids: [], nom: 'Le comptoir', fin: true },
+    { cam: V(30.5, 1.62, -13.75), vise: V(28.6, 1.3, -17.5), ids: [], nom: 'Bienvenue', sous: 'Le salon · faites défiler pour avancer' },
+    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHermes, idAtol, idHall, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur une affiche pour l’ouvrir' },
+    { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
+    { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.15, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
+    { cam: V(32.9, 1.62, -16.2), vise: V(33.0, 1.9, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
+    { cam: V(32.6, 1.62, -16.0), vise: V(32.65, 0.95, -14.15), ids: [], nom: 'Me contacter', sous: 'Le CV, le téléphone, et un mail en un clic', fin: true },
   ];
   const STATIONS = [];
-  arrets.forEach((a, i) => { if (!STATIONS.length || STATIONS[STATIONS.length - 1].nom !== a.nom) STATIONS.push({ nom: a.nom, i }); });
+  arrets.forEach((a, i) => STATIONS.push({ nom: a.nom, i }));
+  // l'orientation de la camera a chaque arret : entre deux, on tourne la tete en douceur
+  const mTmp = new THREE.Matrix4(); arrets.forEach(a => { a.q = new THREE.Quaternion().setFromRotationMatrix(mTmp.lookAt(a.cam, a.vise, new THREE.Vector3(0, 1, 0))); });
   const troncons = arrets.slice(1).map((a, i) => { const p = arrets[i].cam; let pts = [p].concat((a.via || []).map(v => v.clone()), [a.cam]);
     pts = pts.filter((q, k) => k === 0 || q.distanceTo(pts[k - 1]) > 0.3);
     if (pts.length === 2) { const m = pts[0].clone().lerp(pts[1], 0.5); m.y = Math.max(m.y, 1.5); pts.splice(1, 0, m); }
@@ -676,8 +682,9 @@ export async function demarrer(opts = {}) {
 
   // ═══════════ le defilement pilote la camera ═══════════
   let s = 0, sCible = 0, dernierGeste = 0, aBouge = false;
+  const qBase = new THREE.Quaternion();
   const zoneDepart = location.hash === '#fin' || location.hash === '#contact' ? N - 1 : 0;
-  s = sCible = zoneDepart;
+  s = sCible = zoneDepart; qBase.copy(arrets[zoneDepart].q);
   function compris() { if (aBouge) return; aBouge = true; if (elGuide) { elGuide.classList.add('parti'); setTimeout(() => elGuide.remove(), 800); } }
   let trajet = null;
   function allerA(i) {
@@ -685,7 +692,9 @@ export async function demarrer(opts = {}) {
     const c = Math.max(0, Math.min(N - 1, i)); if (c === sCible && trajet) return;
     sCible = c; dernierGeste = 0; compris(); fermerFiche(); bruitage('balai');
     const d = Math.abs(sCible - s); let L = 0; for (let k = Math.min(Math.floor(s), sCible); k < Math.max(Math.ceil(s), sCible); k++) L += troncons[k] ? troncons[k].getLength() : 0;
-    trajet = { de: s, vers: sCible, t0: performance.now(), duree: 1000 * Math.min(6.5, Math.max(1.9 + Math.min(2.2, (d - 1) * 0.6), 1.2 + Math.sqrt(L) * 1.05)) };
+    let long = false; for (let k = Math.min(Math.floor(s), sCible); k < Math.max(Math.ceil(s), sCible); k++) if (troncons[k] && troncons[k].long) long = true;
+    trajet = { de: s, vers: sCible, t0: performance.now(), qDe: qBase.clone(), qVers: arrets[sCible].q, long,
+      duree: 1000 * Math.min(4.6, 1.5 + Math.sqrt(L) * 0.95) };
   }
   // un geste = un arret : on cumule la molette, on avance d'un cran, puis on
   // ignore l'elan du geste (pave tactile, molette libre) tant qu'il dure
@@ -767,6 +776,7 @@ export async function demarrer(opts = {}) {
 
   // pour verifier une vue precise : monde.html?vue=x,y,z,cx,cy,cz
   const VUE = (new URLSearchParams(location.search).get('vue') || '').split(',').map(Number).filter(n => !isNaN(n)).length === 6 ? new URLSearchParams(location.search).get('vue').split(',').map(Number) : null;
+  const qRoute = new THREE.Quaternion(), qVue = new THREE.Quaternion(), mRoute = new THREE.Matrix4(), haut = new THREE.Vector3(0, 1, 0);
   const vTan = new THREE.Vector3(), vDev = new THREE.Vector3();
   const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3(), vLat = new THREE.Vector3();
   let dernier = performance.now(), arretPrec = -1, lieuPrec = '', arretProj = -1;
@@ -792,18 +802,26 @@ export async function demarrer(opts = {}) {
       s = trajet.de + (trajet.vers - trajet.de) * k; if (u >= 1) { s = trajet.vers; trajet = null; } }
     const i0 = Math.min(N - 2, Math.floor(s)), e = s - i0;
     rail.getPoint((i0 + e) / (N - 1), pCam);
-    pVise.copy(arrets[i0].vise).lerp(arrets[i0 + 1].vise, e);
-    if (e > 0.001 && e < 0.999 && rail.long((i0 + e) / (N - 1))) {
-      const w = Math.pow(Math.sin(Math.PI * e), 1.5); rail.tangente((i0 + e) / (N - 1), vTan); vTan.y = 0; vTan.normalize();
-      vDev.copy(pCam).addScaledVector(vTan, 2.5); vDev.y = 1.45; pVise.lerp(vDev, w);
-    }
-    // un leger mouvement de tete : la camera respire, et suit un peu la souris
-    pCam.x += Math.sin(t * 0.00031) * 0.03; pCam.y += Math.sin(t * 0.00047) * 0.02;
-    vTmp.copy(pVise).sub(pCam).normalize();
-    const lat = vLat.set(-vTmp.z, 0, vTmp.x);
+    // la tete : d'une vue a l'autre, une seule rotation douce ; sur un long trajet
+    // (le couloir), on regarde d'abord ou l'on va, puis on se tourne vers ce qu'il y a a voir
+    if (trajet) {
+      const u = Math.min(1, (performance.now() - trajet.t0) / trajet.duree), k = u * u * (3 - 2 * u);
+      qBase.slerpQuaternions(trajet.qDe, trajet.qVers, k);
+      if (trajet.long && u < 0.999) {
+        // on regarde devant soi pour passer le couloir, puis vers ce qu'il y a a voir
+        rail.tangente((i0 + e) / (N - 1), vTan); vTan.y = 0;
+        if (vTan.lengthSq() > 1e-6) { vTan.normalize(); vDev.copy(pCam).addScaledVector(vTan, 1.5); vDev.y = pCam.y - 0.15;
+          qRoute.setFromRotationMatrix(mRoute.lookAt(pCam, vDev, haut));
+          qVue.setFromRotationMatrix(mRoute.lookAt(pCam, arrets[trajet.vers].vise, haut));
+          const lisse = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+          if (u < 0.3) qBase.slerpQuaternions(trajet.qDe, qRoute, lisse(u / 0.3));
+          else qBase.slerpQuaternions(qRoute, qVue, lisse((u - 0.3) / 0.4)); }
+      }
+    } else qBase.copy(arrets[Math.round(s)].q);
+    cam.position.copy(pCam); cam.quaternion.copy(qBase);
+    // un soupcon de parallaxe a la souris, rien de plus
     sourisL.lerp(souris, 1 - Math.exp(-dt * 3));
-    pVise.addScaledVector(lat, sourisL.x * 0.3).y += sourisL.y * 0.18;
-    cam.position.copy(pCam); cam.lookAt(pVise);
+    cam.rotateY(-sourisL.x * 0.035); cam.rotateX(sourisL.y * 0.025);
     if (VUE) { cam.position.set(VUE[0], VUE[1], VUE[2]); cam.lookAt(VUE[3], VUE[4], VUE[5]); }
 
     // l'arret courant : la chasse, le studio, la voiture, le bureau
@@ -820,7 +838,7 @@ export async function demarrer(opts = {}) {
     if (a.nom !== lieuPrec) {
       lieuPrec = a.nom;
       const k = STATIONS.findIndex(st => st.nom === a.nom);
-      elZN.textContent = k === 0 ? 'Bienvenue' : 'Pi\u00e8ce ' + k + ' sur ' + (STATIONS.length - 1); elZT.textContent = a.nom;
+      elZN.textContent = String(ia + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0') + ' \u00b7 ' + (a.sous || ''); elZT.textContent = a.nom;
       elZT.animate && elZT.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
       document.querySelectorAll('[data-zone]').forEach(b => b.classList.toggle('ici', +b.dataset.zone === k));
       if (ia > 0) bruitage('page');
