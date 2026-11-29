@@ -469,14 +469,20 @@ export async function demarrer(opts = {}) {
   poser('Ottoman_01', 1.75, 0, -0.25, 0.3, 1, o => aTaille(o, { h: 0.42 }));
   // la lampe Arco qui se penche au-dessus de la table, son abat-jour orange
   poser('Arco', 2.55, 0, 1.55, Math.PI * 0.86, 1, o => { aTaille(o, { h: 2.35 });
-    o.traverse(m => { if (m.isMesh && /lamp|head/i.test(m.name + (m.material && m.material.name))) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xff6a1a); m.material.emissive = new THREE.Color(0xff7a2a); m.material.emissiveIntensity = 0.6; } }); });
+    // la tete de la lampe : le point le plus loin du pied, en haut ; on y met un abat-jour orange
+    o.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(o); let tete = null, dmax = -1;
+    for (const x of [bb.min.x, bb.max.x]) for (const z of [bb.min.z, bb.max.z]) { const d = Math.hypot(x - 2.55, z - 1.55); if (d > dmax) { dmax = d; tete = new THREE.Vector3(x, bb.max.y, z); } }
+    const dir = tete.clone().sub(new THREE.Vector3(2.55, bb.max.y, 1.55)).normalize(); tete.addScaledVector(dir, -0.16).y = bb.max.y - 0.42;
+    const abat = new THREE.Mesh(new THREE.SphereGeometry(0.24, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff6a1a, emissiveIntensity: 1.1, roughness: 0.35, side: THREE.DoubleSide }));
+    abat.position.copy(tete); monde.add(abat);
+    o.traverse(m => { if (m.isMesh) { const p2 = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); if (p2.distanceTo(tete) < 0.45 && p2.y > 1.2) m.visible = false; } }); });
   lampeChaude(0.6, 1.95, 0.85, 3.2, 5, 0xff8a3a);
   // la boule de papier au-dessus de la table
-  const lanterne = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 32), new THREE.MeshStandardMaterial({ color: 0xfff1d8, emissive: 0xffc98a, emissiveIntensity: 1.25, roughness: 0.9 }));
+  const lanterne = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 32), new THREE.MeshStandardMaterial({ color: 0xfff1d8, emissive: 0xffc98a, emissiveIntensity: 0.55, roughness: 0.9 }));
   { const p = lanterne.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); const k = 1 + Math.sin(y * 70) * 0.008; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } lanterne.geometry.computeVertexNormals(); }
-  lanterne.position.set(-0.1, 2.75, 0.45); monde.add(lanterne);
-  const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, HAUT - 3.1, 6), matNoir); fil.position.set(-0.1, (HAUT + 3.1) / 2, 0.45); monde.add(fil);
-  lampeChaude(-0.1, 2.55, 0.45, 2.6, 6, 0xffb36a);
+  lanterne.position.set(-0.1, 3.05, 0.45); lanterne.scale.setScalar(0.85); monde.add(lanterne);
+  const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, HAUT - 3.33, 6), matNoir); fil.position.set(-0.1, (HAUT + 3.33) / 2, 0.45); monde.add(fil);
+  lampeChaude(-0.1, 2.8, 0.45, 2.4, 6, 0xffb36a);
   // les lampes champignon, en verre opalin orange, sur les tables d'appoint
   function champignon(x, z, yb, coul) {
     const g = new THREE.Group(); g.position.set(x, yb, z); monde.add(g);
@@ -612,7 +618,7 @@ export async function demarrer(opts = {}) {
   // ═══════════ le rail : un seul volume, des travellings sans obstacle ═══════════
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const arrets = [
-    { cam: V(0.4, 1.75, 3.55), vise: V(-0.3, 1.45, -4), ids: [], nom: "L'entrée" },
+    { cam: V(0.5, 1.72, 3.6), vise: V(-0.3, 0.95, -4), ids: [], nom: "L'entrée" },
     { cam: V(-0.2, 1.45, 2.85), vise: V(-0.2, 1.55, -4), ids: idsVideos, nom: 'Le salon' },
     { cam: V(2.2, 1.6, -1.35), vise: V(2.35, 1.55, -4), ids: idsPochettes, nom: 'Les vinyles' },
     { cam: V(1.35, 1.35, 2.75), vise: V(-0.25, 0.42, 0.45), ids: [], nom: 'Le salon' },
