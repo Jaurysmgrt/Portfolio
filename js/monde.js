@@ -449,12 +449,12 @@ export async function demarrer(opts = {}) {
   ombreSol(-1.9, -2.15, 1.3, 1.3, 0.55);
   const yTable = 0.42;
   poser('mid_century_lounge_chair', -4.15, 0, -1.9, Math.PI / 2 + 0.35, 1, o => aTaille(o, { h: 1.0 }));
-  { const bx = -0.35, bz = -0.4, dx = -1.6 - bx, dz = -1.95 - bz, ry = Math.atan2(-dz, dx);
+  { const bx = -0.35, bz = -0.4, dx = -1.6 - bx, dz = -1.95 - bz, ry = Math.atan2(-dz, dx) + Math.PI;
     poser('Arco', bx, 0, bz, ry, 1, o => { aTaille(o, { h: 2.25 }); o.updateMatrixWorld(true);
       // la tete : le point le plus eloigne du pied, a l'extremite de l'arc
       let tete = null, dmax = -1; const v = new THREE.Vector3();
       o.traverse(m => { if (!m.isMesh) return; const pp = m.geometry.attributes.position; for (let i = 0; i < pp.count; i += 7) { v.fromBufferAttribute(pp, i).applyMatrix4(m.matrixWorld); const d = Math.hypot(v.x - bx, v.z - bz); if (d > dmax && v.y > 1.0) { dmax = d; tete = v.clone(); } } });
-      o.traverse(m => { if (!m.isMesh) return; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); if (c.distanceTo(tete) < 0.32) m.visible = false; });
+      o.traverse(m => { if (!m.isMesh) return; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); if (c.distanceTo(tete) < 0.6 && c.y > 1.1) m.visible = false; });
       const abat = new THREE.Mesh(new THREE.SphereGeometry(0.22, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff6a1a, emissiveIntensity: 1.1, roughness: 0.35, side: THREE.DoubleSide }));
       abat.position.set(tete.x, tete.y - 0.12, tete.z); monde.add(abat); lampeChaude(tete.x, tete.y - 0.3, tete.z, 2.6, 4.5, 0xff8a3a); }); }
   function champignon(x, z, yb, coul) {
@@ -542,7 +542,7 @@ export async function demarrer(opts = {}) {
   // au mur du studio : la serie de nuit
   const murS = mur(LX - 0.06, 0, -Math.PI / 2);            // u = z
   const idsNuit = nuits.map((p, k) => oeuvre(p, cadre(murS, -1.55 + (k % 2) * 0.8 - 0.4, 1.95 - Math.floor(k / 2) * 0.58, p, 0.4, 0.62, { spot: k === 0 ? 5 : false })));
-  lampeChaude(3.1, HAUT - 0.2, -1.8, 0.6, 5, 0xfff2e2);
+  lampeChaude(3.1, HAUT - 0.2, -1.8, 2.4, 6.5, 0xfff4ea); lampeChaude(2.2, 1.6, -0.6, 0.8, 4, 0xfff4ea);
 
   // ═══════════ l'alcove de montage : trois ecrans, le mood board, le neon ═══════════
   const xD = -LX + 0.45, zD = 2.25, yD = 0.75;
