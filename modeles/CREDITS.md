@@ -43,3 +43,11 @@ Modèles recentrés, textures en WebP et géométrie compressée (meshopt) .
 
 ## Sons de l'appartement
 - Le feu de cheminée et le déclencheur sont synthétisés dans `js/son.js` (aucun enregistrement externe).
+
+## Le nouvel appartement (Sketchfab, CC BY 4.0)
+- `Appart.glb` : « Appartement » par crispimrafael — https://sketchfab.com/3d-models/appartement-6a7a5fe208344b2e8123a88923dbd5b3 (lumière précalculée conservée, textures en WebP)
+- `PS5.glb` : « PS5 » par rtql8d — https://sketchfab.com/3d-models/ps5-d788de3735964151a3e24fd59c0f1956
+- `Manette.glb` : « Dualsense » par Chizuko V — https://sketchfab.com/3d-models/dualsense-98bcc300aba0450a83f7a044f616b544
+- `Jordan.glb` : « Air Jordan 1 » par makoto — https://sketchfab.com/3d-models/air-jordan-1-a4b434181fbb48008ad460722fd53725
+- `Casque2.glb` : « Headphones Free Model by Oscar Creative » par OSCAR CREATIVO — https://sketchfab.com/3d-models/headphones-free-model-by-oscar-creative-db92168ca39541939d0110e64a37f92e
+Le maillot, l'écharpe, le billet, les boîtiers de jeux, les livres, le magazine, le néon et l'écran de jeu sont dessinés pour le site (aucun logo officiel).
