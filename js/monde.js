@@ -627,8 +627,7 @@ export async function demarrer(opts = {}) {
   let vCourante = 0;
   cliquable(ecran, 'Mes vidéos', 'Clic · ouvrir celle-ci', () => ouvrirFiche(idsVideos[vCourante]));
   // le buffet sous l'ecran
-  boite(1.7, 0.55, 0.42, mat(0xb08c68, 0.45, 0, { map: texBois }), XG + 0.22, 0.42, zTV).rotation.y = Math.PI / 2;
-  for (const dz of [-0.75, 0.75]) for (const dx of [0.06, 0.38]) boite(0.03, 0.15, 0.03, matLaiton, XG + dx, 0.075, zTV + dz);
+  // (l'enfilade en teck est posee avec le mobilier, plus bas)
 
   // ═══════════ le bureau de Jaurys ═══════════
   const zD = -16.55, xD = 0.35;
@@ -752,7 +751,7 @@ export async function demarrer(opts = {}) {
   }
 
   // le salon : canape de velours face a la cheminee, poufs, lampadaire, plantes
-  tapis(-0.6, zCh, 2.3, 3.1, 0, ['#7c3a2c', '#d8c7a4', '#283247', '#a9763f']);
+  poser('TapisTabriz', -0.6, 0.004, zCh, Math.PI / 2, 0.85);                       // de vrais tapis persans
   poser('Sofa_01', 1.25, 0, zCh, -Math.PI / 2, 1.18);                               // canape Louis XV
   poser('ArmChair_01', -1.3, 0, zCh + 1.3, -2.78, 1.0);                               // deux fauteuils medaillon
   poser('ArmChair_01', -1.3, 0, zCh - 1.3, -0.36, 1.0);
@@ -760,7 +759,7 @@ export async function demarrer(opts = {}) {
   poser('gothic_coffee_table', -1.38, 0, zCh, 0, 0.72);                              // table basse sculptee, un service a the
   poser('tea_set_01', -1.38, 0.405, zCh, Math.PI / 2, 0.85);
   poser('Chandelier_01', 0, HAUT - 0.02, zCh, 0, 1.2, () => lampeChaude(0, HAUT - 0.9, zCh, 2.2, 7));
-  poser('LightsPunctualLamp', 2.45, 0, -6.35, -0.7, 1.0, () => lampeChaude(2.0, 1.75, -6.0, 3.2, 6));
+  poser('Lampadaire', 2.45, 0, -6.35, 0, 0.9, () => lampeChaude(2.45, 1.6, -6.35, 3.2, 6));
   poser('DiffuseTransmissionPlant', -2.45, 0, -0.45, 0.6, 1.5);
   poser('DiffuseTransmissionPlant', 2.45, 0, -6.45, 2.0, 1.4);
   // sur la cheminee : la miniature de la 991, un vase, des bougies
@@ -780,7 +779,7 @@ export async function demarrer(opts = {}) {
   // la galerie : une banquette au centre, un gueridon, la chambre photographique
   poser('SpecularSilkPouf', -0.1, 0, -9.35, 0.2, 1.05);
   poser('SpecularSilkPouf', -0.1, 0, -10.15, -0.4, 1.05);
-  tapis(-0.1, -9.75, 1.7, 2.6, 0, ['#2c3547', '#d6c6a2', '#7b3328', '#a9803f']);
+  poser('TapisTabriz', -0.1, 0.004, -9.75, Math.PI / 2, 0.66);
   const gueridon = new THREE.Group(); gueridon.position.set(2.35, 0, -12.0); monde.add(gueridon);
   const plateauG = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 40), matMarbre); plateauG.position.y = 0.72; plateauG.castShadow = true; gueridon.add(plateauG);
   const pied = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.7, 16), matLaiton); pied.position.y = 0.36; gueridon.add(pied);
@@ -807,16 +806,16 @@ export async function demarrer(opts = {}) {
   poser('GlassVaseFlowers', xD - 0.72, 0.787, zD - 0.28, -0.5, 1.5);
   poser('standing_picture_frame_01', xD - 0.45, 0.787, zD - 0.26, 0.35, 1.0);
   poser('round_spectacles', xD - 0.02, 0.795, zD + 0.3, 0.5, 1.0);
-  poser('vintage_video_camera', XG + 0.24, 0.695, zTV - 0.55, Math.PI / 2 - 0.3, 1.7);
-  poser('filmstrip_projector_8mm', XG + 0.26, 0.695, zTV + 0.5, Math.PI / 2 + 0.4, 0.9);
-  poser('book_encyclopedia_set_01', -2.85, 2.78, Z4 + 0.2, 0, 1.0);
-  poser('book_encyclopedia_set_01', -1.75, 2.78, Z4 + 0.2, 0, 1.0);
-  bibliotheque(-1.95, Z4 + 0.2, 0, 1.9, 2.75);
+  poser('vintage_video_camera', XG + 0.24, 0.637, zTV - 0.55, Math.PI / 2 - 0.3, 1.7);
+  poser('filmstrip_projector_8mm', XG + 0.26, 0.637, zTV + 0.5, Math.PI / 2 + 0.4, 0.9);
+  poser('book_encyclopedia_set_01', 1.85, 2.78, Z4 + 0.2, 0, 1.0);
+  poser('Bibliotheque', -2.47, 0, Z4 + 0.19, 0, 1.0);                               // bibliotheques victoriennes
   bibliotheque(2.3, Z4 + 0.2, 0, 1.3, 2.75);
-  poser('LightsPunctualLamp', 1.55, 0, zD - 0.5, Math.PI - 0.25, 1.0, () => lampeChaude(1.0, 1.65, zD - 0.2, 3.4, 6));
+  poser('Lampadaire', 1.55, 0, zD - 0.5, 0, 0.9, () => lampeChaude(1.55, 1.6, zD - 0.5, 3.4, 6));
   poser('ArmChair_01', 2.25, 0, -13.55, -2.4, 1.0);
   poser('DiffuseTransmissionPlant', 2.45, 0, -16.4, 2.6, 1.4);
-  tapis(xD, zD + 0.25, 2.0, 2.8, Math.PI / 2, ['#6b3a2a', '#dccaa6', '#2a2f3c', '#9c7840']);
+  poser('TapisTabriz', xD, 0.004, zD + 0.25, 0, 0.62);
+  poser('Enfilade', XG + 0.2, 0, zTV, 0, 0.001);                                   // enfilade en teck sous l'ecran
 
   // la chambre photographique declenche un flash
   const flashs = [{ lum: new THREE.PointLight(0xf4f6ff, 0, 9, 2), k: 0 }];

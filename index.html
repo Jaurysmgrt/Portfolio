@@ -1783,6 +1783,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 /* la 991 : on peut lui faire un appel de phares */
 .ch-voiture .caisse{cursor:pointer}
 .recit.vivant .ch[data-i="4"] .ch-vis,.recit.vivant .ch[data-i="4"] .ch-route{pointer-events:auto}
+.ch-voiture .v-faisceau{mix-blend-mode:screen}.ch-voiture .v-feu{mix-blend-mode:screen}
 .ch-voiture.phares .v-faisceau{animation:phares .7s steps(1) both}
 @keyframes phares{0%{opacity:1}15%{opacity:0}30%{opacity:1;filter:brightness(2.2)}45%{opacity:0}60%{opacity:1;filter:brightness(2.2)}100%{opacity:1}}
 /* le hero : une invitation si on reste immobile */
@@ -2644,46 +2645,28 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   <linearGradient id="vBas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient>
   <radialGradient id="vPneu" cx=".5" cy=".5" r=".5"><stop offset=".74" stop-color="#0a0b0d"/><stop offset=".9" stop-color="#1b1e23"/><stop offset="1" stop-color="#050607"/></radialGradient>
   <radialGradient id="vJante" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".5" stop-color="#aab5c1"/><stop offset="1" stop-color="#5d6773"/></radialGradient>
+  <linearGradient id="vCone" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f2f6ff" stop-opacity=".55"/><stop offset=".25" stop-color="#e4ecfa" stop-opacity=".2"/><stop offset="1" stop-color="#dfe8f6" stop-opacity="0"/></linearGradient>
+  <radialGradient id="vSolPhare" cx=".72" cy=".5" r=".6"><stop offset="0" stop-color="#e9effa" stop-opacity=".22"/><stop offset="1" stop-color="#e9effa" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vLampe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#eaf2ff" stop-opacity=".5"/><stop offset="1" stop-color="#eaf2ff" stop-opacity="0"/></radialGradient>
+  <filter id="fFlou" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
   <radialGradient id="vFaisceau" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#e8f1ff" stop-opacity=".5"/><stop offset="1" stop-color="#e8f1ff" stop-opacity="0"/></radialGradient>
   <radialGradient id="vFeu" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3a28" stop-opacity=".9"/><stop offset="1" stop-color="#ff3a28" stop-opacity="0"/></radialGradient>
   <radialGradient id="vOmbre" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
   <linearGradient id="vPhare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".6" stop-color="#b9c6d6"/><stop offset="1" stop-color="#5d6a7a"/></linearGradient>
 </defs>
 <ellipse class="v-ombre" cx="320" cy="210" rx="312" ry="9" fill="url(#vOmbre)"/>
-<path class="v-faisceau" d="M28 118 L-110 102 L-110 146 Z" fill="url(#vFaisceau)"/>
-<g class="caisse"><title>Cliquez : appel de phares</title>
-  <path d="M34 188 L104 183 A50 50 0 1 1 197.5 183 L429.5 183 A51 51 0 1 1 525 183 L590 180 C606 180 614 176 617 168 L621 140 C622 122 620 108 612 98 C606 94 600 92 592 90 C560 80 520 60 474 48 C434 38 396 33 364 34 C348 35 338 39 328 45 L252 86 C210 90 150 96 108 101 C80 104 52 112 36 122 C24 130 17 142 16 156 C15 170 20 184 34 188 Z" fill="url(#vCaisse)" stroke="#93a2b3" stroke-width="1.1"/>
-  <path d="M34 188 L104 183 A50 50 0 1 1 197.5 183 L429.5 183 A51 51 0 1 1 525 183 L590 180 C606 180 614 176 617 168 L619 160 L18 160 C18 172 22 184 34 188 Z" fill="url(#vBas)"/>
-  <path d="M38 121 C60 108 90 103 108 101 C150 96 210 90 252 86 M328 45 C338 39 348 35 364 34 C396 33 434 38 474 48 C520 60 560 80 592 90" fill="none" stroke="url(#vEpaule)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M420 104 C470 96 548 94 604 102" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.2"/>
-  <path d="M110 128 C220 120 380 116 600 122" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12" stroke-linecap="round"/>
-  <path d="M205 178 L425 178" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
-  <path d="M264 88 L330 49 C342 42 354 39 368 39 L404 40 L406 88 Z" fill="url(#vVitre)" stroke="#c3ccd6" stroke-width="1.2"/>
-  <path d="M414 41 C440 44 466 52 488 66 C496 72 496 82 488 86 L414 88 Z" fill="url(#vVitre)" stroke="#c3ccd6" stroke-width="1.2"/>
-  <path d="M278 84 L332 52 L344 48 L292 84 Z" fill="rgba(255,255,255,.09)"/>
-  <path d="M252 92 C246 120 220 150 205 176 M410 90 C416 122 418 152 414 182" fill="none" stroke="rgba(0,0,0,.65)" stroke-width="1.3"/>
-  <rect x="352" y="108" width="30" height="5" rx="2.5" fill="#0a0d11" stroke="rgba(255,255,255,.28)" stroke-width=".8"/>
-  <path d="M246 98 C250 89 268 86 280 90 L278 101 C268 104 254 104 246 98 Z" fill="#1b222b" stroke="#93a2b3" stroke-width=".9"/>
-  <path d="M28 124 C42 110 78 102 110 101 C104 110 80 121 40 129 Z" fill="url(#vPhare)" stroke="#dfe7f0" stroke-width=".8"/>
-  <path d="M40 124 C56 114 80 108 100 106" stroke="#fff" stroke-width="1.3" fill="none"/>
-  <circle cx="60" cy="116" r="4" fill="#fff" opacity=".9"/>
-  <path d="M19 166 C25 160 46 158 62 160 L60 178 L25 180 Z" fill="#04060a" stroke="rgba(255,255,255,.14)" stroke-width=".8"/>
-  <path d="M586 92 C600 94 612 98 619 104 L618 110 C608 104 596 100 584 98 Z" fill="#ff3a28"/>
-  <ellipse class="v-feu" cx="606" cy="100" rx="30" ry="14" fill="url(#vFeu)"/>
-  <path d="M600 160 L620 158" stroke="rgba(255,58,40,.55)" stroke-width="2"/>
-  <ellipse cx="604" cy="183" rx="7" ry="3" fill="#05070a" stroke="#8d9aa8" stroke-width="1"/>
-  <ellipse cx="589" cy="183" rx="7" ry="3" fill="#05070a" stroke="#8d9aa8" stroke-width="1"/>
-  <path d="M528 68 L562 84 M524 73 L558 89 M520 78 L554 94" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
-  <path d="M104 183 A50 50 0 1 1 197.5 183 M429.5 183 A51 51 0 1 1 525 183" fill="#030405" stroke="#2a313a" stroke-width="2"/>
+<g class="v-faisceau">
+  <path d="M74 114 L-230 72 L-230 186 L70 128 Z" fill="url(#vCone)" filter="url(#fFlou)"/>
+  <ellipse cx="-70" cy="209" rx="150" ry="9" fill="url(#vSolPhare)" filter="url(#fFlou)"/>
+  <ellipse cx="76" cy="120" rx="18" ry="8" fill="url(#vLampe)"/>
+  <ellipse cx="44" cy="147" rx="14" ry="2.6" fill="url(#vLampe)"/>
 </g>
-<g class="roue"><circle cx="151" cy="165" r="44.7" fill="url(#vPneu)"/><circle cx="151" cy="165" r="35" fill="#10141a"/>
-  <path d="M131 148 A26 26 0 0 1 171 148" fill="none" stroke="#e0301e" stroke-width="7"/>
-  <g class="jante"><circle cx="151" cy="165" r="34" fill="none" stroke="url(#vJante)" stroke-width="2.6"/><g fill="url(#vJante)"><path d="M148 132 L154 132 L153 156 L149 156 Z" transform="rotate(0 151 165)"/><path d="M140 134 L145 133 L148 156 L145 156 Z" transform="rotate(0 151 165)"/><path d="M148 132 L154 132 L153 156 L149 156 Z" transform="rotate(72 151 165)"/><path d="M140 134 L145 133 L148 156 L145 156 Z" transform="rotate(72 151 165)"/><path d="M148 132 L154 132 L153 156 L149 156 Z" transform="rotate(144 151 165)"/><path d="M140 134 L145 133 L148 156 L145 156 Z" transform="rotate(144 151 165)"/><path d="M148 132 L154 132 L153 156 L149 156 Z" transform="rotate(216 151 165)"/><path d="M140 134 L145 133 L148 156 L145 156 Z" transform="rotate(216 151 165)"/><path d="M148 132 L154 132 L153 156 L149 156 Z" transform="rotate(288 151 165)"/><path d="M140 134 L145 133 L148 156 L145 156 Z" transform="rotate(288 151 165)"/></g>
-    <circle cx="151" cy="165" r="7.5" fill="#1a1f26" stroke="#aab4bf" stroke-width="1.4"/></g></g>
-<g class="roue"><circle cx="477" cy="165" r="44.7" fill="url(#vPneu)"/><circle cx="477" cy="165" r="35" fill="#10141a"/>
-  <path d="M457 148 A26 26 0 0 1 497 148" fill="none" stroke="#e0301e" stroke-width="7"/>
-  <g class="jante"><circle cx="477" cy="165" r="34" fill="none" stroke="url(#vJante)" stroke-width="2.6"/><g fill="url(#vJante)"><path d="M474 132 L480 132 L479 156 L475 156 Z" transform="rotate(0 477 165)"/><path d="M466 134 L471 133 L474 156 L471 156 Z" transform="rotate(0 477 165)"/><path d="M474 132 L480 132 L479 156 L475 156 Z" transform="rotate(72 477 165)"/><path d="M466 134 L471 133 L474 156 L471 156 Z" transform="rotate(72 477 165)"/><path d="M474 132 L480 132 L479 156 L475 156 Z" transform="rotate(144 477 165)"/><path d="M466 134 L471 133 L474 156 L471 156 Z" transform="rotate(144 477 165)"/><path d="M474 132 L480 132 L479 156 L475 156 Z" transform="rotate(216 477 165)"/><path d="M466 134 L471 133 L474 156 L471 156 Z" transform="rotate(216 477 165)"/><path d="M474 132 L480 132 L479 156 L475 156 Z" transform="rotate(288 477 165)"/><path d="M466 134 L471 133 L474 156 L471 156 Z" transform="rotate(288 477 165)"/></g>
-    <circle cx="477" cy="165" r="7.5" fill="#1a1f26" stroke="#aab4bf" stroke-width="1.4"/></g></g>
+<g class="caisse"><title>Cliquez : appel de phares</title>
+  <image href="images/991-caisse.webp" x="16.95" y="39.07" width="601.38" height="158.76" preserveAspectRatio="none"/>
+  <ellipse class="v-feu" cx="571" cy="125" rx="26" ry="8" fill="url(#vFeu)"/>
+</g>
+<g class="roue"><g class="jante"><image href="images/991-roue.webp" x="104.23" y="118.23" width="93.55" height="93.55"/></g></g>
+<g class="roue"><g class="jante"><image href="images/991-roue.webp" x="430.23" y="118.23" width="93.55" height="93.55"/></g></g>
 </svg></div></div></div>
   </article>
   <article class="ch" data-i="5" data-poids="1.8">
@@ -4289,15 +4272,19 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   var cv=ch.querySelector('.fumee-cv'), g=cv.getContext('2d');
   var etat='attente', t0=0, x=innerWidth*1.3, ang=0, raf=0, parts=[], derniere=0, W=0, H=0;
 
-  // trois textures de fumee, dessinees une fois : des nuages de taches douces
-  var sprites=[0,1,2].map(function(){
-    var c=document.createElement('canvas'); c.width=c.height=128; var q=c.getContext('2d');
-    for(var i=0;i<22;i++){
-      var px=64+(Math.random()-.5)*60, py=64+(Math.random()-.5)*44, r=14+Math.random()*30;
-      var gr=q.createRadialGradient(px,py,0,px,py,r);
-      gr.addColorStop(0,'rgba(220,226,234,'+(.035+Math.random()*.045)+')'); gr.addColorStop(1,'rgba(226,232,240,0)');
-      q.fillStyle=gr; q.beginPath(); q.arc(px,py,r,0,7); q.fill();
+  // six textures de fumee, dessinees une fois : des volutes dechirees, gris clair
+  var sprites=[0,1,2,3,4,5].map(function(n){
+    var c=document.createElement('canvas'); c.width=c.height=160; var q=c.getContext('2d');
+    for(var i=0;i<46;i++){
+      var an=Math.random()*6.28, d=Math.pow(Math.random(),.7)*46, px=80+Math.cos(an)*d*1.25, py=80+Math.sin(an)*d*.8, rr=7+Math.random()*22;
+      var gr=q.createRadialGradient(px,py,0,px,py,rr), l=196+Math.round(Math.random()*30);
+      gr.addColorStop(0,'rgba('+l+','+(l+4)+','+(l+10)+','+(.05+Math.random()*.07)+')'); gr.addColorStop(1,'rgba('+l+','+(l+4)+','+(l+10)+',0)');
+      q.fillStyle=gr; q.beginPath(); q.arc(px,py,rr,0,7); q.fill();
     }
+    // des trous et des filaments : la fumee n'est jamais une boule pleine
+    q.globalCompositeOperation='destination-out';
+    for(var j=0;j<16;j++){ var hx=80+(Math.random()-.5)*110, hy=80+(Math.random()-.5)*80, hr=5+Math.random()*14;
+      var h=q.createRadialGradient(hx,hy,0,hx,hy,hr); h.addColorStop(0,'rgba(0,0,0,.55)'); h.addColorStop(1,'rgba(0,0,0,0)'); q.fillStyle=h; q.beginPath(); q.arc(hx,hy,hr,0,7); q.fill(); }
     return c;
   });
   function taille(){ var r=ch.getBoundingClientRect(); W=cv.width=Math.round(r.width); H=cv.height=Math.round(r.height); }
@@ -4307,9 +4294,11 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   }
   function emettre(i,n,vx,vy,taille0,vie,a){
     var p=contact(i);
-    for(var k=0;k<n;k++) parts.push({x:p.x+(Math.random()-.5)*p.r*.8, y:p.y-Math.random()*p.r*.3,
-      vx:vx*(.6+Math.random()*.8), vy:vy*(.5+Math.random()), s:taille0*(.5+Math.random()*.6), gs:taille0*(1.8+Math.random()*2.2),
-      rot:Math.random()*6.28, vr:(Math.random()-.5)*1.2, v:0, vie:vie*(.7+Math.random()*.6), a:a*(.6+Math.random()*.5), sp:sprites[k%3]});
+    if(parts.length>240) return;
+    // elle nait petite, au ras du sol, juste derriere le contact du pneu
+    for(var k=0;k<n;k++) parts.push({x:p.x+(Math.random()-.3)*p.r*.7, y:p.y-Math.random()*p.r*.12, sol:p.y,
+      vx:vx*(.5+Math.random()*.9), vy:vy*(.15+Math.random()*.35), s:taille0*(.22+Math.random()*.3), gs:taille0*(.9+Math.random()*1.1),
+      rot:Math.random()*6.28, vr:(Math.random()-.5)*.8, v:0, vie:vie*(1+Math.random()*.7), a:a*(.42+Math.random()*.38), sp:sprites[(Math.random()*6)|0]});
   }
   var reb=function(t){ return Math.exp(-5.5*t)*Math.cos(13*t); };
   function poser(px,pitch,dAng){
@@ -4339,7 +4328,7 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
       poser(x,pitch,-(prev-x)/rpx*57.3);
       if(feu) feu.style.opacity=(u<1?1:.55).toString();
       // les pneus fument pendant le gros du freinage
-      if(u>.3 && u<.98){ var vit=2*D*(1-u)/T; emettre(0,2,vit*.2,-14,larg*.045,1.5,.5); emettre(1,3,vit*.24,-18,larg*.055,1.7,.6); }
+      if(u>.3 && u<.98){ var vit=2*D*(1-u)/T; emettre(0,1,vit*.2,-14,larg*.05,1.9,.5); emettre(1,2,vit*.24,-18,larg*.06,2.1,.6); }
       if(t>T+1.2){ etat='garee'; if(window.__jmMoteurCoupe) window.__jmMoteurCoupe(); }
     } else if(etat==='repart'){
       var patine=.3, T2=.6;
@@ -4366,10 +4355,11 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
     for(var i=parts.length-1;i>=0;i--){
       var p=parts[i]; p.v+=dt;
       if(p.v>p.vie){ parts.splice(i,1); continue; }
-      p.vx*=Math.pow(.18,dt); p.vy=p.vy*Math.pow(.5,dt)-14*dt;
-      p.x+=p.vx*dt; p.y+=p.vy*dt; p.s+=p.gs*dt; p.rot+=p.vr*dt;
-      var k=p.v/p.vie, al=p.a*Math.min(1,p.v/.15)*Math.pow(1-k,2);
-      g.globalAlpha=al; g.save(); g.translate(p.x,p.y); g.rotate(p.rot); g.drawImage(p.sp,-p.s,-p.s*.75,p.s*2,p.s*1.5); g.restore();
+      // elle roule au ras du sol, s'etale, puis s'eleve lentement en s'arrondissant
+      p.vx*=Math.pow(.22,dt); p.vy=p.vy*Math.pow(.4,dt)-5.5*dt*Math.min(1,p.v/.6);
+      p.x+=p.vx*dt; p.y=Math.min(p.sol-p.s*.18,p.y+p.vy*dt); p.s+=p.gs*dt*Math.pow(1-Math.min(.9,p.v/p.vie),.6); p.rot+=p.vr*dt;
+      var k=p.v/p.vie, al=p.a*Math.min(1,p.v/.25)*Math.pow(1-k,1.6), ecr=1.9-Math.min(.7,p.v*.45);
+      g.globalAlpha=al; g.save(); g.translate(p.x,p.y); g.rotate(p.rot*.35); g.drawImage(p.sp,-p.s*ecr/2*1.15,-p.s*.55,p.s*ecr*1.15,p.s*1.1); g.restore();
     }
     g.globalAlpha=1;
     if(etat==='arrive'||etat==='repart'||parts.length) raf=requestAnimationFrame(boucle);

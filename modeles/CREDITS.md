@@ -23,6 +23,10 @@ Modèle Sketchfab, licence CC BY 4.0, simplifié et recompressé :
 « 2015 - Porsche 911 Carrera S | Mid-Poly » par chiwei2333
 (sketchfab.com/3d-models/4cef7c1e22ab40fd937507eae9a62cd8).
 
+Autres modèles Sketchfab, licence CC BY 4.0, recompressés :
+« Wooden Bookcases with Books » par mtcollings, « Floor Lamp » par bilgehan.korkmaz,
+« Persian Tabriz Pictorial Carpet » par mfb64, « Mid Century Teak Sideboard Credenza » par calebkung.
+
 Texture (dossier `textures/`) : lames de chêne « hardwood2 » des exemples de three.js (github.com/mrdoob/three.js, examples/textures), recoupées en point de Hongrie.
 
 Son (dossier `sons/`) : « Porsche 991 - engine and exhaust sound », ThePetrolHeart (YouTube), via Wikimedia Commons, licence CC BY 3.0 — extraits recoupés et normalisés.
