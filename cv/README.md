@@ -5,22 +5,17 @@
 
 ## La DA
 
-Une page de magazine plutôt qu'un gabarit : papier crème, encre noire, un seul
-rouge. Le nom et les titres en Instrument Serif (italique pour « Maigret » et
-les intitulés), les faits en IBM Plex Sans. Une colonne étroite à gauche pour
-ce qu'on cherche vite (photo, contact, savoir-faire, outils, langues, QR code
-du portfolio), une colonne large pour le parcours. Dans le code, la colonne
-principale vient en premier : les ATS la lisent avant la colonne latérale.
+Celle du portfolio : bandeau noir avec le nom en Anton et un filet rouge,
+numéros de section en mono rouge, titres de section en Anton. Le corps est
+sur fond blanc, pour rester lisible à l'écran comme à l'impression.
 
 ## Pourquoi il passe les ATS
 
 Un ATS (logiciel de tri des candidatures) lit le texte du PDF dans l'ordre
 où il le trouve. Ce CV est construit pour ça :
 
-- **ordre de lecture maîtrisé** : la colonne principale est la première dans
-  le code, la colonne latérale ensuite. Vérifié avec `pdftotext -raw` (ordre
-  du fichier) ; un lecteur qui reconstruit la mise en page peut, lui, mêler
-  un peu les deux colonnes ;
+- **une seule colonne** : en deux colonnes, les ATS mélangent souvent les
+  blocs (une date de gauche collée à une ligne de droite) ;
 - **intitulés standards** : Profil, Expérience professionnelle, Formation,
   Compétences ;
 - **tout est du vrai texte**, y compris le téléphone, l'e-mail et les liens,
@@ -30,7 +25,7 @@ où il le trouve. Ce CV est construit pour ça :
 - **tailles lisibles** : 9,3 pt minimum pour le texte courant (l'ancien
   descendait à 5,4 pt sur certains libellés).
 
-Vérifié avec `pdftotext -raw` : le texte ressort dans l'ordre du fichier.
+Vérifié avec `pdftotext` : le texte ressort dans l'ordre exact de lecture.
 
 ## Modifier le CV
 

@@ -768,7 +768,7 @@ export async function demarrer(opts = {}) {
   const idVoiture = oeuvre({ titre: 'La 991 de Talon Pointe', cat: 'Alternance · concession de véhicules de luxe',
     desc: "Chargé de communication en alternance chez Talon Pointe : photo, vidéo, réseaux sociaux et storytelling pour une concession de véhicules de luxe. Cliquez sur la miniature pour l'entendre.",
     groupe: 'halloween', src: prim('halloween').src }, new THREE.Object3D());
-  poser('ToyCar', XG + 0.2, 1.085, zMini, Math.PI / 2 + 0.5, 6.5, o => {
+  poser('Porsche991', XG + 0.2, 1.082, zMini, 0.35, 3.5, o => {            // la vraie 991, en maquette au 1/18
     o.traverse(m => { if (m.isMesh) cliquable(m, 'La 991 de Talon Pointe', 'Clic · démarrer le moteur', () => { demarrage(); ouvrirFiche(idVoiture); }); });
   });
   poser('GlassVaseFlowers', XG + 0.18, 1.08, zCh - 0.55, 0.3, 1.7);
