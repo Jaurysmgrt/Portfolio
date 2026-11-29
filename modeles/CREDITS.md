@@ -65,3 +65,4 @@ Sketchfab (CC BY 4.0) :
 - `Pothos.glb` : « [FREE] Pothos Potted Plant » par AllQuad — https://sketchfab.com/3d-models/free-pothos-potted-plant-money-plant-e9832f38484f4f85b3f9081b51fa3799
 - `Platine.glb` : « Yamaha TT-300 Record Player » par AleixoAlonso — https://sketchfab.com/3d-models/yamaha-tt-300-record-player-3577a2a1a0c24218bd5d768beccf218e
 Jaquette de GTA VI (Rockstar Games) et écusson du Paris Saint-Germain : utilisés comme clins d'œil, dans un portfolio non commercial.
+- Vue par la fenêtre : panorama « Hansaplatz » (Poly Haven, CC0), `images/appart/vue-nuit.webp`.

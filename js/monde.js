@@ -372,18 +372,9 @@ export async function demarrer(opts = {}) {
   const plinthe = (w, x, z, ry) => { const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.09, 0.016), mat(0xe8dccb, 0.7)); p.position.set(x, 0.045, z); p.rotation.y = ry; monde.add(p); };
   plinthe(LX * 2, 0, -LZ + 0.06, 0); plinthe(LZ * 2, -LX + 0.06, 0, Math.PI / 2); plinthe(LZ * 2, LX - 0.06, 0, Math.PI / 2); plinthe(LX * 2, 0, LZ - 0.06, 0);
   // les fenetres de l'alcove et de l'entree : Paris le soir
-  const texVille = toile(2048, 1100, (g, w, h) => {
-    const ciel = g.createLinearGradient(0, 0, 0, h); ciel.addColorStop(0, '#0a0c1c'); ciel.addColorStop(0.45, '#1d1d3a'); ciel.addColorStop(0.7, '#5a3340'); ciel.addColorStop(1, '#1a1015');
-    g.fillStyle = ciel; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#0b0a10'; g.beginPath(); g.moveTo(0, h); let x = 0; while (x < w) { const hh = h * (0.6 + Math.random() * 0.14); g.lineTo(x, hh); x += 50 + Math.random() * 140; g.lineTo(x, hh); } g.lineTo(w, h); g.fill();
-    const t2 = w * 0.6, ty = h * 0.3; g.strokeStyle = 'rgba(214,160,80,.75)'; g.lineWidth = 2.5; g.shadowColor = '#ffbf55'; g.shadowBlur = 10;
-    g.beginPath(); g.moveTo(t2 - 55, h * 0.66); g.quadraticCurveTo(t2 - 16, h * 0.5, t2, ty); g.quadraticCurveTo(t2 + 16, h * 0.5, t2 + 55, h * 0.66); g.stroke();
-    for (const k of [0.45, 0.56, 0.62]) { const yy = h * k, d = (yy - ty) / (h * 0.66 - ty) * 52; g.beginPath(); g.moveTo(t2 - d, yy); g.lineTo(t2 + d, yy); g.stroke(); }
-    g.shadowBlur = 0;
-    for (let k = 0; k < 520; k++) { const bx = Math.random() * w, by = h * (0.58 + Math.random() * 0.42), r = 3 + Math.random() * 26, chaud = Math.random() < 0.8;
-      const gr = g.createRadialGradient(bx, by, 0, bx, by, r); gr.addColorStop(0, chaud ? 'rgba(255,186,105,.5)' : 'rgba(165,195,255,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(bx - r, by - r, r * 2, r * 2); } });
-  const ville = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), new THREE.MeshBasicMaterial({ map: texVille, toneMapped: false })); ville.material.color.setScalar(0.8);
-  ville.position.set(-1, 2.0, LZ + 2.5); ville.rotation.y = Math.PI; monde.add(ville);
+  // dehors : une vraie place la nuit (photo panoramique Poly Haven), immeubles aux fenetres allumees et arbres
+  const dehors = new THREE.Mesh(new THREE.SphereGeometry(40, 64, 32), new THREE.MeshBasicMaterial({ map: texture('images/appart/vue-nuit.webp'), side: THREE.BackSide, toneMapped: false }));
+  dehors.material.color.setScalar(0.8); dehors.scale.x = -1; dehors.rotation.y = Math.PI / 2; dehors.position.set(-1.5, 0.2, 0); monde.add(dehors);
   // les montants des fenetres (deux baies : alcove x -3.8..-0.7, entree x 3.45..... la porte d'entree x 2.5..3.45 est opaque)
   for (const [a, b] of [[-4.3, -0.7]]) { for (let x = a; x <= b + 0.01; x += (b - a) / 3) boite(0.05, 2.15, 0.06, matNoir, x, 1.075, LZ); boite(b - a, 0.05, 0.06, matNoir, (a + b) / 2, 1.2, LZ); boite(b - a, 0.06, 0.06, matNoir, (a + b) / 2, 2.15, LZ); }
   // (une seule baie vitree : la seconde ouverture est la porte d'entree)
