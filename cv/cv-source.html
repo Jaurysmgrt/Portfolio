@@ -7,148 +7,137 @@
 <meta name="description" content="CV de Jaurys Maigret, étudiant en Master Direction Artistique à l'ESP Paris, en recherche d'alternance.">
 <style>
 /* Polices livrees avec le CV : le PDF les embarque en vrai texte (jamais en Type 3). */
-@font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff) format('woff');font-weight:400}
-@font-face{font-family:'Plex Mono';src:url(fonts/ibm-plex-mono-latin-500-normal.woff) format('woff');font-weight:500}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff) format('woff');font-weight:400;font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff) format('woff');font-weight:400;font-style:italic}
 @font-face{font-family:'Plex Sans';src:url(fonts/ibm-plex-sans-latin-400-normal.woff) format('woff');font-weight:400}
 @font-face{font-family:'Plex Sans';src:url(fonts/ibm-plex-sans-latin-500-normal.woff) format('woff');font-weight:500}
 @font-face{font-family:'Plex Sans';src:url(fonts/ibm-plex-sans-latin-600-normal.woff) format('woff');font-weight:600}
 
-/* Clair et editorial : papier creme, encre noire, un seul rouge. */
-:root{--papier:#f5f1e9;--encre:#141416;--texte:#2c2d31;--gris:#76767c;--filet:#d9d2c5;--rouge:#c4271a}
+/* Une page de magazine plutot qu'un gabarit : un serif pour la voix, un sans
+   pour les faits, une colonne etroite pour ce qu'on cherche vite. */
+:root{--papier:#f6f2ea;--encre:#17171a;--texte:#34353a;--gris:#7a7a80;--filet:#dcd5c8;--rouge:#c4271a}
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0}
 html,body{width:210mm;height:297mm;background:var(--papier)}
-body{font-family:'Plex Sans',Arial,sans-serif;font-size:9.6pt;line-height:1.45;color:var(--texte);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;padding:11mm 17mm 0}
-.mono{font-family:'Plex Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.18em}
+body{font-family:'Plex Sans',Arial,sans-serif;font-size:9.3pt;line-height:1.45;color:var(--texte);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:inherit;text-decoration:none}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 
-/* ── l'en-tete ── */
-header{display:grid;grid-template-columns:1fr 28mm;gap:9mm;align-items:end;padding-bottom:4mm;border-bottom:.35mm solid var(--encre)}
-.sur{font-size:7.4pt;color:var(--rouge);margin-bottom:2.4mm}
-h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;font-size:40pt;letter-spacing:.005em;color:var(--encre)}
-h1 span{display:block}
-.role{margin-top:3mm;font-size:12.4pt;font-weight:500;color:var(--encre);line-height:1.3}
-.dispo{margin-top:1.6mm;font-size:9.8pt;color:var(--texte)}
-.dispo b{font-weight:600;color:var(--rouge)}
-.photo{height:34mm;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;filter:grayscale(1) contrast(1.04)}
-.contact{display:flex;flex-wrap:wrap;gap:1mm 6mm;padding:2.6mm 0;border-bottom:.25mm solid var(--filet);font-size:8.8pt;color:var(--texte)}
-.contact a{color:var(--encre);font-weight:500}
+/* la colonne principale vient d'abord dans le code (ordre de lecture des ATS),
+   la colonne laterale est placee a gauche par la grille */
+.page{width:210mm;height:297mm;overflow:hidden;display:grid;grid-template-columns:58mm 1fr;grid-template-areas:"cote corps"}
+.corps{grid-area:corps;padding:14mm 15mm 0 10mm;display:flex;flex-direction:column}
+.cote{grid-area:cote;background:#ebe5d9;padding:14mm 8mm 10mm 12mm;display:flex;flex-direction:column;gap:6.5mm}
 
-/* ── le corps ── */
-main{flex:1;padding-top:4mm}
-section{display:grid;grid-template-columns:34mm 1fr;gap:6mm;margin-bottom:3.4mm}
-h2{font-size:7.6pt;color:var(--rouge);padding-top:.9mm}
-h2 i{display:block;font-style:normal;color:var(--gris);margin-bottom:.8mm}
-.profil{font-size:10.2pt;line-height:1.5;color:var(--encre)}
-.profil b{font-weight:600}
-.poste{padding-bottom:1.9mm;margin-bottom:1.9mm;border-bottom:.25mm solid var(--filet)}
-.poste:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.tete{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
-h3{font-size:10.6pt;font-weight:600;color:var(--encre)}
-.date{font-size:7.6pt;letter-spacing:.12em;color:var(--gris);white-space:nowrap}
-.lieu{font-size:9.2pt;color:var(--gris);margin-top:.3mm}
-ul{list-style:none;margin-top:.8mm}
-li{position:relative;padding-left:4mm}
-li::before{content:'';position:absolute;left:0;top:2.35mm;width:2mm;height:.35mm;background:var(--rouge)}
-.forma .poste{padding-bottom:1.2mm;margin-bottom:1.2mm}
-dl div{display:grid;grid-template-columns:26mm 1fr;gap:4mm;padding:.6mm 0}
-dt{font-size:7.4pt;letter-spacing:.12em;color:var(--gris);padding-top:.5mm}
-dd{color:var(--encre)}
+/* ── le nom ── */
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:62pt;line-height:.84;letter-spacing:-.012em;color:var(--encre)}
+h1 em{font-style:italic;color:var(--rouge)}
+.role{margin-top:4mm;font-size:11.4pt;font-weight:500;color:var(--encre);line-height:1.35}
+.rythme{margin-top:1.6mm;font-size:9pt;color:var(--gris)}
+.dispo{align-self:flex-start;margin-top:3.4mm;display:inline-flex;align-items:center;gap:2.2mm;font-size:9.2pt;color:var(--encre);border:.3mm solid var(--encre);border-radius:10mm;padding:1.1mm 3.4mm}
+.dispo::before{content:'';width:2.2mm;height:2.2mm;border-radius:50%;background:var(--rouge)}
+.intro{margin-top:8mm;font-family:'Instrument Serif',Georgia,serif;font-size:15.6pt;line-height:1.28;color:var(--encre)}
+.intro i{color:var(--rouge)}
 
-/* ── le pied : seulement le portfolio ── */
-footer{display:flex;align-items:center;gap:6mm;margin:0 -17mm;padding:4mm 17mm 5mm;border-top:.35mm solid var(--encre)}
-.qr{width:19mm;height:19mm;flex:0 0 19mm;display:block}
+/* ── le parcours ── */
+h2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:17pt;line-height:1;color:var(--encre);margin:10mm 0 4mm;display:flex;align-items:baseline;gap:3mm}
+h2::after{content:'';flex:1;height:.25mm;background:var(--filet);transform:translateY(-1.2mm)}
+.poste{display:grid;grid-template-columns:22mm 1fr;gap:4mm;margin-bottom:5mm}
+.quand{font-size:8.4pt;color:var(--gris);padding-top:.5mm;font-variant-numeric:tabular-nums}
+h3{font-size:10.4pt;font-weight:600;color:var(--encre);line-height:1.3}
+h3 span{font-weight:400;color:var(--gris)}
+.poste p{margin-top:.8mm}
+.ecole{margin-bottom:3.4mm}
+
+/* ── la colonne laterale ── */
+.photo{width:100%;aspect-ratio:4/5;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;filter:grayscale(1) contrast(1.05)}
+.cote h4{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:13pt;color:var(--encre);margin-bottom:1.6mm}
+.cote ul{list-style:none}
+.cote li{font-size:8.9pt;line-height:1.55}
+.cote li.nw{white-space:nowrap;font-size:8.3pt}
+.cote li a{border-bottom:.25mm solid var(--rouge)}
+.pf{margin-top:auto}
+.qr{display:block;width:24mm;height:24mm;margin-bottom:2.4mm}
 .qr svg{display:block;width:100%;height:100%}
-.cta b{display:block;font-size:7.4pt;color:var(--rouge);margin-bottom:1.4mm}
-.cta a{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:19pt;line-height:1;color:var(--encre);text-transform:uppercase;border-bottom:.6mm solid var(--rouge)}
+.pf a.url{font-size:9pt;font-weight:600;color:var(--encre);border-bottom:.35mm solid var(--rouge)}
+.pf small{display:block;margin-top:1.2mm;font-size:8pt;color:var(--gris)}
 </style>
 </head>
 <body>
 <div class="page">
 
-<header>
-  <div>
-    <p class="sur mono">Curriculum vitae · Direction artistique</p>
-    <h1><span>Jaurys</span><span>Maigret</span></h1>
-    <p class="role">Directeur artistique en formation · Master DA à l'ESP Paris</p>
-    <p class="dispo"><b>Disponible dès maintenant en alternance</b> · pub &amp; création visuelle · rythme <b>4 jours en entreprise / 1 jour à l'école</b></p>
-  </div>
-  <div class="photo"><img src="../images/profil.jpg" alt="Portrait de Jaurys Maigret"></div>
-</header>
+<main class="corps">
+  <h1>Jaurys<br><em>Maigret</em></h1>
+  <p class="role">Directeur artistique en formation · Master DA à l'ESP Paris</p>
+  <p class="dispo">Disponible dès maintenant en alternance</p>
+  <p class="rythme">Rythme : 4 jours en entreprise, 1 jour à l'école</p>
 
-<div class="contact">
-  <a href="tel:+33609977401">06 09 97 74 01</a>
-  <a href="mailto:maigretjaurys8@gmail.com">maigretjaurys8@gmail.com</a>
-  <span>Paris &amp; Île-de-France</span>
-  <span>Permis B, véhiculé</span>
-  <a href="https://www.linkedin.com/in/jaurys-maigret">linkedin.com/in/jaurys-maigret</a>
-</div>
-
-<main>
-  <section>
-    <h2 class="mono"><i>01</i>Profil</h2>
-    <p class="profil">Je crée des images qui racontent quelque chose, et qui donnent envie. Une idée d'abord, puis l'exigence du détail : <b>affiches, campagnes, photo et vidéo</b>, du concept jusqu'au fichier livré. En alternance dans une concession de véhicules de luxe, j'ai appris à produire à la hauteur d'une marque haut de gamme.</p>
-  </section>
+  <p class="intro">Depuis 2025, je fais la photo, la vidéo et les réseaux sociaux de Talon Pointe, une concession de véhicules de luxe. Ce que j'aime : partir d'une idée simple et la pousser jusqu'au détail, sur une <i>affiche</i>, une <i>campagne</i> ou un <i>film</i>.</p>
 
   <section>
-    <h2 class="mono"><i>02</i>Expérience professionnelle</h2>
-    <div>
-      <div class="poste">
-        <div class="tete"><h3>Chargé de communication</h3><span class="date mono">2025 – 2026</span></div>
-        <div class="lieu">Talon Pointe · Alternance · concession de véhicules de luxe</div>
-        <ul>
-          <li>Création de contenu photo et vidéo, montage et post-production haut de gamme</li>
-          <li>Réseaux sociaux et calendrier éditorial</li>
-          <li>Storytelling visuel, image de marque et campagnes</li>
-        </ul>
+    <h2>Expérience</h2>
+    <div class="poste">
+      <div class="quand">2025 – 2026</div>
+      <div>
+        <h3>Chargé de communication <span>· Talon Pointe, alternance</span></h3>
+        <p>Concession de véhicules de luxe. Je crée le contenu photo et vidéo, du tournage au montage et à la post-production, je tiens les réseaux sociaux et le calendrier éditorial, et je travaille l'image de marque et les campagnes.</p>
       </div>
-      <div class="poste">
-        <div class="tete"><h3>Chargé de communication</h3><span class="date mono">2024 · 1 mois</span></div>
-        <div class="lieu">AGCO · Stage</div>
-        <ul>
-          <li>Contenu social media pour un groupe à dimension mondiale</li>
-          <li>Newsletters BtoC, retouche visuelle, analyse de performance</li>
-        </ul>
+    </div>
+    <div class="poste">
+      <div class="quand">2024 · 1 mois</div>
+      <div>
+        <h3>Chargé de communication <span>· AGCO, stage</span></h3>
+        <p>Contenu social media pour un groupe à dimension mondiale, newsletters BtoC, retouche visuelle et analyse de performance.</p>
       </div>
-      <div class="poste">
-        <div class="tete"><h3>Chargé de communication</h3><span class="date mono">2024 · 1 mois</span></div>
-        <div class="lieu">Tredelec · Stage</div>
-        <ul>
-          <li>Contenu publicitaire pour les réseaux sociaux, animation des comptes</li>
-          <li>Idées créatives, benchmarks concurrentiels</li>
-        </ul>
+    </div>
+    <div class="poste">
+      <div class="quand">2024 · 1 mois</div>
+      <div>
+        <h3>Chargé de communication <span>· Tredelec, stage</span></h3>
+        <p>Contenu publicitaire pour les réseaux sociaux, animation des comptes, idées créatives et benchmarks concurrentiels.</p>
       </div>
     </div>
   </section>
 
-  <section class="forma">
-    <h2 class="mono"><i>03</i>Formation</h2>
-    <div>
-      <div class="poste"><div class="tete"><h3>Master Direction Artistique (M1)</h3><span class="date mono">2026 – 2027</span></div><div class="lieu">ESP Paris · en cours</div></div>
-      <div class="poste"><div class="tete"><h3>Bachelor Création Publicitaire (B3)</h3><span class="date mono">2025</span></div><div class="lieu">ESP Paris</div></div>
-      <div class="poste"><div class="tete"><h3>BTS Communication</h3><span class="date mono">2023</span></div><div class="lieu">Amiens</div></div>
-    </div>
-  </section>
-
   <section>
-    <h2 class="mono"><i>04</i>Compétences</h2>
-    <dl>
-      <div><dt class="mono">Logiciels</dt><dd>Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom</dd></div>
-      <div><dt class="mono">Savoir-faire</dt><dd>Direction artistique, publicité, graphisme, photographie, montage vidéo, brand design, typographie</dd></div>
-      <div><dt class="mono">Langues</dt><dd>Français (langue maternelle), anglais (B2)</dd></div>
-    </dl>
+    <h2>Formation</h2>
+    <div class="poste ecole"><div class="quand">2026 – 2027</div><div><h3>Master Direction Artistique (M1) <span>· ESP Paris, en cours</span></h3></div></div>
+    <div class="poste ecole"><div class="quand">2025</div><div><h3>Bachelor Création Publicitaire (B3) <span>· ESP Paris</span></h3></div></div>
+    <div class="poste ecole"><div class="quand">2023</div><div><h3>BTS Communication <span>· Amiens</span></h3></div></div>
   </section>
 </main>
 
-<footer>
-  <a class="qr" href="https://jaurysmgrt.github.io/Portfolio/"><!--QR--></a>
-  <div class="cta">
-    <b class="mono">Portfolio · cliquez ou scannez</b>
-    <a href="https://jaurysmgrt.github.io/Portfolio/">jaurysmgrt.github.io/Portfolio ↗</a>
+<aside class="cote">
+  <div class="photo"><img src="../images/profil.jpg" alt="Portrait de Jaurys Maigret"></div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="tel:+33609977401">06 09 97 74 01</a></li>
+      <li class="nw"><a href="mailto:maigretjaurys8@gmail.com">maigretjaurys8@gmail.com</a></li>
+      <li class="nw"><a href="https://www.linkedin.com/in/jaurys-maigret">linkedin.com/in/jaurys-maigret</a></li>
+      <li>Paris &amp; Île-de-France</li>
+      <li>Permis B, véhiculé</li>
+    </ul>
   </div>
-</footer>
+  <div>
+    <h4>Ce que je fais</h4>
+    <ul><li>Direction artistique</li><li>Publicité</li><li>Graphisme, typographie</li><li>Photographie</li><li>Montage vidéo</li><li>Brand design</li></ul>
+  </div>
+  <div>
+    <h4>Outils</h4>
+    <ul><li>Photoshop, Illustrator, InDesign</li><li>Premiere Pro, After Effects</li><li>Lightroom</li></ul>
+  </div>
+  <div>
+    <h4>Langues</h4>
+    <ul><li>Français, langue maternelle</li><li>Anglais, B2</li></ul>
+  </div>
+  <div class="pf">
+    <a class="qr" href="https://jaurysmgrt.github.io/Portfolio/"><!--QR--></a>
+    <a class="url" href="https://jaurysmgrt.github.io/Portfolio/">jaurysmgrt.github.io/Portfolio</a>
+    <small>Le portfolio : scannez ou cliquez.</small>
+  </div>
+</aside>
 
 </div>
 </body>

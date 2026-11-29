@@ -5,18 +5,20 @@
 
 ## La DA
 
-Claire et éditoriale : papier crème, encre noire, un seul rouge. Le nom en
-Anton, les intitulés de section en mono rouge numérotés (01 à 04), le corps
-en IBM Plex Sans. En pied de page, seulement le QR code et le lien vers le
-portfolio. Il se lit aussi bien à l'écran qu'à l'impression.
+Une page de magazine plutôt qu'un gabarit : papier crème, encre noire, un seul
+rouge. Le nom et les titres en Instrument Serif (italique pour « Maigret » et
+les intitulés), les faits en IBM Plex Sans. Une colonne étroite à gauche pour
+ce qu'on cherche vite (photo, contact, savoir-faire, outils, langues, QR code
+du portfolio), une colonne large pour le parcours. Dans le code, la colonne
+principale vient en premier : les ATS la lisent avant la colonne latérale.
 
 ## Pourquoi il passe les ATS
 
 Un ATS (logiciel de tri des candidatures) lit le texte du PDF dans l'ordre
 où il le trouve. Ce CV est construit pour ça :
 
-- **une seule colonne** : en deux colonnes, les ATS mélangent souvent les
-  blocs (une date de gauche collée à une ligne de droite) ;
+- **ordre de lecture maîtrisé** : la colonne principale est la première dans
+  le code, la colonne latérale ensuite ; vérifié avec `pdftotext` ;
 - **intitulés standards** : Profil, Expérience professionnelle, Formation,
   Compétences ;
 - **tout est du vrai texte**, y compris le téléphone, l'e-mail et les liens,
