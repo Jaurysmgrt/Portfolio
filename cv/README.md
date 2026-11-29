@@ -18,7 +18,9 @@ Un ATS (logiciel de tri des candidatures) lit le texte du PDF dans l'ordre
 où il le trouve. Ce CV est construit pour ça :
 
 - **ordre de lecture maîtrisé** : la colonne principale est la première dans
-  le code, la colonne latérale ensuite ; vérifié avec `pdftotext` ;
+  le code, la colonne latérale ensuite. Vérifié avec `pdftotext -raw` (ordre
+  du fichier) ; un lecteur qui reconstruit la mise en page peut, lui, mêler
+  un peu les deux colonnes ;
 - **intitulés standards** : Profil, Expérience professionnelle, Formation,
   Compétences ;
 - **tout est du vrai texte**, y compris le téléphone, l'e-mail et les liens,
@@ -28,7 +30,7 @@ où il le trouve. Ce CV est construit pour ça :
 - **tailles lisibles** : 9,3 pt minimum pour le texte courant (l'ancien
   descendait à 5,4 pt sur certains libellés).
 
-Vérifié avec `pdftotext` : le texte ressort dans l'ordre exact de lecture.
+Vérifié avec `pdftotext -raw` : le texte ressort dans l'ordre du fichier.
 
 ## Modifier le CV
 
