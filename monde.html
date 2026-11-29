@@ -337,6 +337,9 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
 .cmd b,.visite{background:rgba(6,7,10,.55)}
 .guide-t{color:var(--cream);background:rgba(6,7,10,.62);padding:.6rem 1rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .rail-ligne{background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+/* au doigt, le navigateur ne doit pas s'approprier le glisse (sinon pointercancel : on n'avancait jamais) */
+#veine,.hud{touch-action:none}
+.guide{pointer-events:none}
 </style>
 </head>
 <body>
@@ -458,7 +461,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
       <div class="ch-conseils">
         <div><b>Avancer</b><span class="ch-c1">Un cran de molette, une fl&egrave;che : un arr&ecirc;t.</span></div>
         <div><b>Regarder</b><span class="ch-c2">Cliquez sur une &oelig;uvre encadr&eacute;e pour l'ouvrir.</span></div>
-        <div><b>&Eacute;couter</b>Activez le son, puis cliquez sur la 991 de la chemin&eacute;e.</div>
+        <div><b>&Eacute;couter</b><span class="ch-c3">Activez le son, puis cliquez sur la 991 de la chemin&eacute;e.</span></div>
       </div>
     </div>
     <button class="in-entrer mono" id="entrer" disabled>Pr&eacute;paration&hellip;</button>
@@ -489,6 +492,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
   if(document.body.classList.contains('tactile')){
     document.querySelector('.ch-c1').textContent='Glissez du doigt : un geste, un arr\u00eat.';
     document.querySelector('.ch-c2').textContent='Touchez une \u0153uvre encadr\u00e9e pour l\u2019ouvrir.';
+    document.querySelector('.ch-c3').textContent='Activez le son, puis touchez la 991 de la chemin\u00e9e.';
   }
   // l'appartement se prepare des l'ouverture de la page, derriere l'intro :
   // on n'y entre que lorsque tout est pret, pour une premiere image parfaite
