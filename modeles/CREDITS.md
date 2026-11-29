@@ -64,5 +64,8 @@ Sketchfab (CC BY 4.0) :
 - `Monstera.glb` : « Monstera Deliciosa Potted Mid-Century plant » par ChubbyPanda — https://sketchfab.com/3d-models/monstera-deliciosa-potted-mid-century-pl-1ab9bf841df04c07b1819be596327629
 - `Pothos.glb` : « [FREE] Pothos Potted Plant » par AllQuad — https://sketchfab.com/3d-models/free-pothos-potted-plant-money-plant-e9832f38484f4f85b3f9081b51fa3799
 - `Platine.glb` : « Yamaha TT-300 Record Player » par AleixoAlonso — https://sketchfab.com/3d-models/yamaha-tt-300-record-player-3577a2a1a0c24218bd5d768beccf218e
-Jaquette de GTA VI (Rockstar Games) et écusson du Paris Saint-Germain : utilisés comme clins d'œil, dans un portfolio non commercial.
-- Vue par la fenêtre : panorama « Hansaplatz » (Poly Haven, CC0), `images/appart/vue-nuit.webp`.
+Jaquette de GTA VI (Rockstar Games) : utilisée comme clin d'œil, dans un portfolio non commercial.
+
+## Le duplex (version actuelle)
+- `Duplex.glb` : « Duplex » par crispimrafael — https://sketchfab.com/3d-models/duplex-70ab4f4164b54afbad87f174f8b285c1 (CC BY 4.0 ; lumière précalculée conservée, texture agrandie en WebP, maillage compressé)
+- Vue par la baie : panorama « Stuttgart Suburbs » (Poly Haven, CC0), `images/appart/vue-jour.webp`.
