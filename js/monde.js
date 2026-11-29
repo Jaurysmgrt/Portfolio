@@ -854,16 +854,13 @@ export async function demarrer(opts = {}) {
   let ballon = null;
   // a la taille reelle : on mesure le modele puis on l'ajuste (hauteur ou largeur en metres)
   const aTaille = (o, { h, w }) => { o.scale.setScalar(1); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), t = b.getSize(new THREE.Vector3());
-    const k = h ? h / t.y : w / Math.max(t.x, t.z); o.scale.setScalar(k); o.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(o); o.position.y += o.position.y - b2.min.y; return b2; };
-  // l'auto : un casque de course rouge sur l'enfilade, entre la camera et le projecteur, sous l'ecran des videos
-  poser('Casque', XG + 0.27, 0.637, zTV - 0.02, Math.PI / 2 - 0.55, 1, o => { aTaille(o, { h: 0.27 });
-    o.traverse(m => { if (m.isMesh) cliquable(m, 'Mon casque · sport auto', 'Clic · la 991 de Talon Pointe', () => { demarrage(); ouvrirFiche(idVoiture); }); }); });
+    const k = h ? h / t.y : w / Math.max(t.x, t.z); o.scale.setScalar(k); o.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(o); o.position.y += o.position.y - b2.min.y; o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o); };
   // le foot : un ballon au pied du bureau
   poser('Ballon', xD - 1.12, 0, zD + 0.5, 0.7, 1, o => { aTaille(o, { h: 0.22 }); ballon = { o, y: o.position.y, x: o.position.x, t: 9 };
     o.traverse(m => { if (m.isMesh) cliquable(m, 'Le ballon · le foot, l’autre passion', 'Clic · jongler', () => { ballon.t = 0; bruitage('tampon'); }); }); });
   // la photo : un trepied dans la galerie, un Pentax argentique dessus, tourne vers la serie de nuit
   poser('Trepied', 2.15, 0, -12.05, 2.4, 1, o => { const b = aTaille(o, { h: 1.32 });
-    poser('Pentax', 2.15, b.max.y - 0.005, -12.05, -2.1, 1, p => { aTaille(p, { w: 0.15 });
+    poser('Pentax', 2.15, b.max.y - 0.035, -12.05, -2.1, 1, p => { aTaille(p, { w: 0.19 });
       const t = [o, p]; t.forEach(x => x.traverse(m => { if (m.isMesh) cliquable(m, 'Mon Pentax · la photo de nuit', 'Clic · déclencher', () => { declencher(); ouvrirFiche(idsNuit[0]); }); })); }); });
 
   // la chambre photographique declenche un flash

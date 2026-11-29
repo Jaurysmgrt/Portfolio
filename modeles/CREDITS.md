@@ -38,9 +38,8 @@ Son (dossier `sons/`) : « Porsche 991 - engine and exhaust sound », ThePetrolH
 ## Appartement — ses passions (Sketchfab, CC BY 4.0)
 - `Ballon.glb` : « Soccer Ball » par typhomnt — https://sketchfab.com/3d-models/soccer-ball-46c91864ef384158b0078e20bdbfe3e9
 - `Trepied.glb` : « Camera Tripod Slik 38T4 » par Cymen05 — https://sketchfab.com/3d-models/camera-tripod-slik-38t4-bd4c17d17c394c688cea2294bafc7594
-- `Casque.glb` : « Racing helmet » par MizuCorp — https://sketchfab.com/3d-models/racing-helmet-b92c1426837e47778db2487f2c2d7121
 - `Pentax.glb` : « Vintage Camera ~ Asahi Pentax H2 » par Robin Vandenberghe — https://sketchfab.com/3d-models/vintage-camera-asahi-pentax-h2-a2d73560b1a841b59875cf2581ffd8cf
-Modèles recentrés, textures en WebP et géométrie compressée (meshopt) ; le sol du casque a été retiré.
+Modèles recentrés, textures en WebP et géométrie compressée (meshopt) .
 
 ## Sons de l'appartement
 - Le feu de cheminée et le déclencheur sont synthétisés dans `js/son.js` (aucun enregistrement externe).
