@@ -125,7 +125,7 @@ export async function demarrer(opts = {}) {
     const ao = new GTAOPass(monde, cam, innerWidth, innerHeight);
     ao.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 });
     const aoTaille = ao.setSize.bind(ao); ao.setSize = (w, h) => aoTaille(Math.ceil(w / 2), Math.ceil(h / 2));   // l'occlusion en demi-resolution : invisible, deux fois moins chere
-    ao.blendIntensity = 0.9; composer.addPass(ao); passeAO = ao;
+    ao.blendIntensity = 0.35; composer.addPass(ao); passeAO = ao; ao.enabled = false;   // la lumiere de l'appartement est deja peinte : pas d'occlusion en plus
     bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.28, 0.5, 0.95);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
@@ -139,7 +139,7 @@ export async function demarrer(opts = {}) {
           vec2 d = vUv - 0.5; float r = dot(d, d);
           vec2 o = d * r * 0.012;
           vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
-          c *= 1.0 - smoothstep(0.12, 0.62, r) * 0.42;
+          c *= 1.0 - smoothstep(0.18, 0.7, r) * 0.22;
           float l = dot(c, vec3(0.299, 0.587, 0.114));
           c += (h(gl_FragCoord.xy + fract(t) * 91.7) - 0.5) * (0.055 - l * 0.03);
           gl_FragColor = vec4(c, 1.0);
@@ -375,9 +375,10 @@ export async function demarrer(opts = {}) {
     g.shadowColor = '#ff2a17'; for (const [b, a] of [[60, 0.9], [30, 1], [12, 1]]) { g.shadowBlur = b; g.fillStyle = `rgba(255,80,60,${a})`; g.fillText('J.M', w / 2, h / 2 + 10); }
     g.shadowBlur = 0; g.fillStyle = '#ffd6cf'; g.font = '300px Anton, sans-serif'; g.lineWidth = 6; g.strokeStyle = '#ffe9e4'; g.strokeText('J.M', w / 2, h / 2 + 10); });
   const neon = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.45), new THREE.MeshBasicMaterial({ map: texNeon, transparent: true, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }));
-  neon.position.set(3.55, 1.78, 0.02); murCG.add(neon);
-  const halNeon = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.3), additif(texHalo, 0xff3a22, 0.22)); halNeon.position.set(3.55, 1.75, 0.01); murCG.add(halNeon);
-  const lNeon = new THREE.PointLight(0xff3a22, 1.6, 3, 2); lNeon.position.set(-4.75, 1.75, -3.55); monde.add(lNeon);
+  neon.position.set(5.75, 2.12, 0.02);
+  neon.scale.setScalar(0.7);
+  const halNeon = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.0), additif(texHalo, 0xff3a22, 0.2)); halNeon.position.set(5.75, 2.1, 0.01);
+  const lNeon = new THREE.PointLight(0xff3a22, 1.2, 3, 2); lNeon.position.set(-5.75, 2.1, 4.0); monde.add(lNeon);
   cliquable(neon, 'J.M', 'Bienvenue chez moi', () => bruitage('tension'));
   // ses baskets, posees a l'entree
   poser('Jordan', -4.25, 0, -4.35, 2.6, 1, o => aTaille(o, { w: 0.34 }));
@@ -498,6 +499,7 @@ export async function demarrer(opts = {}) {
   cliquable(imgMaillot, 'Le maillot de Paris', 'Le foot, ma grande passion', () => bruitage('feuille'));
   // de l'autre cote du salon, VOSS et Uber
   const murSS = mur(0, 4.285 - 0.002, Math.PI);                 // u = -x
+  murSS.add(neon); murSS.add(halNeon);
   const idVoss = oeuvre(prim('voss'), cadre(murSS, 6.2, OEIL, prim('voss'), 0.6, 0.75));
   const idUber = oeuvre(prim('uber'), cadre(murSS, 5.3, OEIL, prim('uber'), 0.6, 0.75));
   lampeChaude(-5.3, 2.1, 2.4, 1.6, 5);
