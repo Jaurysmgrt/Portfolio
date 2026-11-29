@@ -500,8 +500,8 @@ export async function demarrer(opts = {}) {
   // de l'autre cote du salon, VOSS et Uber
   const murSS = mur(0, 4.285 - 0.002, Math.PI);                 // u = -x
   murSS.add(neon); murSS.add(halNeon);
-  const idVoss = oeuvre(prim('voss'), cadre(murSS, 6.2, OEIL, prim('voss'), 0.6, 0.75));
-  const idUber = oeuvre(prim('uber'), cadre(murSS, 5.3, OEIL, prim('uber'), 0.6, 0.75));
+  const idVoss = oeuvre(prim('voss'), cadre(murSS, 6.25, OEIL, prim('voss'), 0.5, 0.58));
+  const idUber = oeuvre(prim('uber'), cadre(murSS, 5.3, OEIL, prim('uber'), 0.5, 0.58));
   lampeChaude(-5.3, 2.1, 2.4, 1.6, 5);
 
   // la nuit de Paris derriere les fenetres : ses propres photos de nuit
