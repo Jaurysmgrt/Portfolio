@@ -347,7 +347,8 @@ export async function demarrer(opts = {}) {
   // ═══════════ le volume : enduit blanc casse, parquet en chevrons, lattes de noyer ═══════════
   const tx = (n, rep, lin) => { const t = texture('textures/loft/' + n + '.webp', null, lin); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); return t; };
   const matEnduit = (rx, ry, teinte) => new THREE.MeshStandardMaterial({ map: tx('painted_plaster_wall_diff', [rx, ry]), normalMap: tx('painted_plaster_wall_nor', [rx, ry], true), normalScale: new THREE.Vector2(0.5, 0.5),
-    roughnessMap: tx('painted_plaster_wall_rough', [rx, ry], true), roughness: 1, color: teinte || 0xf1e4d2 });
+    roughnessMap: tx('painted_plaster_wall_rough', [rx, ry], true), roughness: 1, color: new THREE.Color(teinte || 0xf3e2cc).multiplyScalar(1.25) });
+  const XS0 = 1.2;
   const sol = new THREE.Mesh(new THREE.PlaneGeometry(LX * 2, LZ * 2), new THREE.MeshStandardMaterial({ map: tx('herringbone_parquet_diff', [4, 3.2]), normalMap: tx('herringbone_parquet_nor', [4, 3.2], true),
     roughnessMap: tx('herringbone_parquet_rough', [4, 3.2], true), roughness: 1, color: 0xc59a72 }));
   sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; monde.add(sol);
@@ -357,10 +358,10 @@ export async function demarrer(opts = {}) {
     const morceaux = []; let u = 0; for (const [a, b] of (trous || []).concat([[L, L]])) { if (a > u) morceaux.push([u, a, 0, HAUT]); if (b > a) morceaux.push([a, b, 2.15, HAUT]); u = b; }
     for (const [a, b, y0, y1] of morceaux) { const w = b - a, h = y1 - y0; for (const s of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), matEnduit(w / 2.4, h / 2.4, teinte)); m.position.set(a + w / 2, y0 + h / 2, s * 0.05); if (s < 0) m.rotation.y = Math.PI; m.receiveShadow = true; G.add(m); } }
     return G; }
-  cloison(-LX, -LZ, LX, -LZ); cloison(LX, LZ, -LX, LZ, null, [[1.55, 2.5], [6.2, 9.3]]); cloison(-LX, LZ, -LX, -LZ); cloison(LX, -LZ, LX, LZ);
+  cloison(-LX, -LZ, XS0, -LZ); cloison(XS0, -LZ, LX, -LZ, 0xf7f3ee); cloison(LX, LZ, -LX, LZ, null, [[1.55, 2.5], [6.2, 9.3]]); cloison(-LX, LZ, -LX, -LZ); cloison(LX, -LZ, LX, LZ, 0xf5f0ea);
   const plafond = new THREE.Mesh(new THREE.PlaneGeometry(LX * 2, LZ * 2), new THREE.MeshStandardMaterial({ color: 0xe9dccb, roughness: 1 })); plafond.rotation.x = Math.PI / 2; plafond.position.y = HAUT; monde.add(plafond);
   // la cloison du studio photo (pleine cote salon) et sa verriere d'atelier (cote entree)
-  cloison(1.2, -LZ, 1.2, 0.4, 0xf4ece2);
+  cloison(1.2, -LZ, 1.2, 0.4, 0xf7f3ee);
   const XS = 1.2, ZS = 0.4;
   for (let x = XS; x <= LX + 0.01; x += 0.475) boite(0.04, HAUT, 0.05, matNoir, x, HAUT / 2, ZS);
   for (const y of [0.04, 1.0, 2.15, HAUT - 0.03]) boite(LX - XS, 0.04, 0.05, matNoir, (XS + LX) / 2, y, ZS);
@@ -375,9 +376,9 @@ export async function demarrer(opts = {}) {
     const ciel = g.createLinearGradient(0, 0, 0, h); ciel.addColorStop(0, '#0a0c1c'); ciel.addColorStop(0.45, '#1d1d3a'); ciel.addColorStop(0.7, '#5a3340'); ciel.addColorStop(1, '#1a1015');
     g.fillStyle = ciel; g.fillRect(0, 0, w, h);
     g.fillStyle = '#0b0a10'; g.beginPath(); g.moveTo(0, h); let x = 0; while (x < w) { const hh = h * (0.6 + Math.random() * 0.14); g.lineTo(x, hh); x += 50 + Math.random() * 140; g.lineTo(x, hh); } g.lineTo(w, h); g.fill();
-    const t2 = w * 0.6, ty = h * 0.12; g.strokeStyle = '#e8ad55'; g.lineWidth = 5; g.shadowColor = '#ffbf55'; g.shadowBlur = 24;
-    g.beginPath(); g.moveTo(t2 - 95, h * 0.66); g.quadraticCurveTo(t2 - 26, h * 0.4, t2, ty); g.quadraticCurveTo(t2 + 26, h * 0.4, t2 + 95, h * 0.66); g.stroke();
-    for (const k of [0.33, 0.48, 0.58]) { const yy = h * k, d = (yy - ty) / (h * 0.66 - ty) * 90; g.beginPath(); g.moveTo(t2 - d, yy); g.lineTo(t2 + d, yy); g.stroke(); }
+    const t2 = w * 0.6, ty = h * 0.3; g.strokeStyle = 'rgba(214,160,80,.75)'; g.lineWidth = 2.5; g.shadowColor = '#ffbf55'; g.shadowBlur = 10;
+    g.beginPath(); g.moveTo(t2 - 55, h * 0.66); g.quadraticCurveTo(t2 - 16, h * 0.5, t2, ty); g.quadraticCurveTo(t2 + 16, h * 0.5, t2 + 55, h * 0.66); g.stroke();
+    for (const k of [0.45, 0.56, 0.62]) { const yy = h * k, d = (yy - ty) / (h * 0.66 - ty) * 52; g.beginPath(); g.moveTo(t2 - d, yy); g.lineTo(t2 + d, yy); g.stroke(); }
     g.shadowBlur = 0;
     for (let k = 0; k < 520; k++) { const bx = Math.random() * w, by = h * (0.58 + Math.random() * 0.42), r = 3 + Math.random() * 26, chaud = Math.random() < 0.8;
       const gr = g.createRadialGradient(bx, by, 0, bx, by, r); gr.addColorStop(0, chaud ? 'rgba(255,186,105,.5)' : 'rgba(165,195,255,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(bx - r, by - r, r * 2, r * 2); } });
@@ -396,7 +397,7 @@ export async function demarrer(opts = {}) {
     const mn = new THREE.MeshStandardMaterial({ map: tx('american_walnut_veneer_diff', [0.2, 2]), normalMap: tx('american_walnut_veneer_nor', [0.2, 2], true), roughnessMap: tx('american_walnut_veneer_rough', [0.2, 2], true), roughness: 1, color: 0xb4825a });
     boite(2.3, HAUT, 0.02, mat(0x171110, 0.9), 0, HAUT / 2, -0.01, g);
     for (let k = 0; k < 30; k++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.045, HAUT - 0.02, 0.035), mn); l.position.set(-1.12 + k * 0.077, HAUT / 2, 0.02); l.castShadow = true; l.receiveShadow = true; g.add(l); } }
-  poser('Enfilade', xTV, 0, -LZ + 0.32, 0, 0.001, o => aTaille(o, { w: 1.9 }));
+  poser('Enfilade', xTV, 0, -LZ + 0.32, Math.PI / 2, 0.001, o => aTaille(o, { w: 1.9 }));
   ombreSol(xTV, -LZ + 0.4, 2.4, 1, 0.55);
   const yMeuble = 0.62;
   const tvS = new THREE.Group(); tvS.position.set(xTV, 1.42, -LZ + 0.12); monde.add(tvS);
@@ -457,13 +458,14 @@ export async function demarrer(opts = {}) {
   ombreSol(-1.9, -2.15, 1.3, 1.3, 0.55);
   const yTable = 0.42;
   poser('mid_century_lounge_chair', -4.15, 0, -1.9, Math.PI / 2 + 0.35, 1, o => aTaille(o, { h: 1.0 }));
-  poser('Arco', -0.35, 0, -0.4, Math.PI * 0.82, 1, o => { aTaille(o, { h: 2.25 });
-    o.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(o); let tete = null, dmax = -1;
-    for (const x of [bb.min.x, bb.max.x]) for (const z of [bb.min.z, bb.max.z]) { const d = Math.hypot(x + 0.35, z + 0.4); if (d > dmax) { dmax = d; tete = new THREE.Vector3(x, bb.max.y, z); } }
-    const dir = tete.clone().sub(new THREE.Vector3(-0.35, bb.max.y, -0.4)).normalize(); tete.addScaledVector(dir, -0.16).y = bb.max.y - 0.42;
-    const abat = new THREE.Mesh(new THREE.SphereGeometry(0.24, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff6a1a, emissiveIntensity: 1.1, roughness: 0.35, side: THREE.DoubleSide }));
-    abat.position.copy(tete); monde.add(abat); const l = lampeChaude(tete.x, tete.y - 0.15, tete.z, 2.6, 4.5, 0xff8a3a);
-    o.traverse(m => { if (m.isMesh) { const p2 = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); if (p2.distanceTo(tete) < 0.45 && p2.y > 1.2) m.visible = false; } }); });
+  { const bx = -0.35, bz = -0.4, dx = -1.6 - bx, dz = -1.95 - bz, ry = Math.atan2(-dz, dx);
+    poser('Arco', bx, 0, bz, ry, 1, o => { aTaille(o, { h: 2.25 }); o.updateMatrixWorld(true);
+      // la tete : le point le plus eloigne du pied, a l'extremite de l'arc
+      let tete = null, dmax = -1; const v = new THREE.Vector3();
+      o.traverse(m => { if (!m.isMesh) return; const pp = m.geometry.attributes.position; for (let i = 0; i < pp.count; i += 7) { v.fromBufferAttribute(pp, i).applyMatrix4(m.matrixWorld); const d = Math.hypot(v.x - bx, v.z - bz); if (d > dmax && v.y > 1.0) { dmax = d; tete = v.clone(); } } });
+      o.traverse(m => { if (!m.isMesh) return; const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); if (c.distanceTo(tete) < 0.32) m.visible = false; });
+      const abat = new THREE.Mesh(new THREE.SphereGeometry(0.22, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff6a1a, emissiveIntensity: 1.1, roughness: 0.35, side: THREE.DoubleSide }));
+      abat.position.set(tete.x, tete.y - 0.12, tete.z); monde.add(abat); lampeChaude(tete.x, tete.y - 0.3, tete.z, 2.6, 4.5, 0xff8a3a); }); }
   function champignon(x, z, yb, coul) {
     const g = new THREE.Group(); g.position.set(x, yb, z); monde.add(g);
     const pied = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.09, 0], [0.09, 0.012], [0.03, 0.03], [0.022, 0.2], [0.018, 0.3], [0, 0.3]].map(a => new THREE.Vector2(a[0], a[1])), 48),
@@ -562,7 +564,7 @@ export async function demarrer(opts = {}) {
   let vCourante = 0;
   const image = src => { const im = new Image(); im.src = src; return im; };
   const imPs = image(prim('halloween').src), imsLr = [autos[0], autos[3], nuits[1], autos[1], prim('voss'), nuits[2]].filter(Boolean).map(p => image(p.src));
-  const mkEcran = (w, h) => { const t = toile(w, h, (g) => { g.fillStyle = '#111'; g.fillRect(0, 0, w, h); }); t.flipY = false; return t; };
+  const mkEcran = (w, h) => toile(w, h, (g) => { g.fillStyle = '#111'; g.fillRect(0, 0, w, h); });
   const eC = mkEcran(2100, 900), eG = mkEcran(1600, 900), eD = mkEcran(1600, 900);
   const couvre = (g, im, x, y, w, h) => { if (!im || !im.naturalWidth) return; const r = Math.min(w / im.naturalWidth, h / im.naturalHeight); g.drawImage(im, x + (w - im.naturalWidth * r) / 2, y + (h - im.naturalHeight * r) / 2, im.naturalWidth * r, im.naturalHeight * r); };
   function peindreEcrans() {
@@ -622,16 +624,16 @@ export async function demarrer(opts = {}) {
     g.shadowColor = '#ff2a17'; for (const [b, a] of [[60, 0.9], [30, 1], [12, 1]]) { g.shadowBlur = b; g.fillStyle = `rgba(255,80,60,${a})`; g.fillText('créer, toujours.', w / 2, h / 2); }
     g.shadowBlur = 0; g.lineWidth = 5; g.strokeStyle = '#ffe9e4'; g.strokeText('créer, toujours.', w / 2, h / 2); });
   const neon = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.43), new THREE.MeshBasicMaterial({ map: texNeon, transparent: true, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }));
-  neon.position.set(-2.4, 2.25, LZ - 0.08); neon.rotation.y = Math.PI; monde.add(neon);
-  const halNeon = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.4), additif(texHalo, 0xff3a22, 0.18)); halNeon.position.set(-2.4, 2.22, LZ - 0.09); halNeon.rotation.y = Math.PI; monde.add(halNeon);
+  neon.position.set(-2.5, 2.55, LZ - 0.08); neon.scale.setScalar(0.85); neon.rotation.y = Math.PI; monde.add(neon);
+  const halNeon = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.4), additif(texHalo, 0xff3a22, 0.18)); halNeon.position.set(-2.5, 2.52, LZ - 0.09); halNeon.rotation.y = Math.PI; monde.add(halNeon);
   const lNeon = new THREE.PointLight(0xff3a22, 1.1, 3.2, 2); lNeon.position.set(-2.4, 2.1, LZ - 0.6); monde.add(lNeon);
   // le fil de tirages, sous la baie : ses photos qui sechent, tenues par des pinces
   const idsFil = [];
-  { const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 3.3, 6), mat(0x222222, 0.6)); fil.rotation.z = Math.PI / 2; fil.position.set(-2.5, 2.38, LZ - 0.25); monde.add(fil);
+  { const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 3.3, 6), mat(0x222222, 0.6)); fil.rotation.z = Math.PI / 2; fil.position.set(-2.5, 2.05, LZ - 0.25); monde.add(fil);
     [autos[2], autos[4], nuits[0], autos[5], prim('voss')].filter(Boolean).forEach((p, k) => { const w = 0.26, h = w * p.h / p.w, x = -3.85 + k * 0.66;
-      const t = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.02, h + 0.02), new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.9, side: THREE.DoubleSide })); t.position.set(x, 2.36 - h / 2 - 0.02, LZ - 0.25); t.rotation.set(0, Math.PI, (k % 2 ? 1 : -1) * 0.03); monde.add(t);
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.02, h + 0.02), new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.9, side: THREE.DoubleSide })); t.position.set(x, 2.03 - h / 2 - 0.02, LZ - 0.25); t.rotation.set(0, Math.PI, (k % 2 ? 1 : -1) * 0.03); monde.add(t);
       const im = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture(p.src), roughness: 0.5 })); im.position.z = 0.001; t.add(im);
-      const pince = boite(0.018, 0.06, 0.012, mat(0xc9a36a, 0.6), x, 2.37, LZ - 0.25); idsFil.push(oeuvre(Object.assign({}, p), im)); }); }
+      const pince = boite(0.018, 0.06, 0.012, mat(0xc9a36a, 0.6), x, 2.04, LZ - 0.25); idsFil.push(oeuvre(Object.assign({}, p), im)); }); }
   lampeChaude(-2.4, HAUT - 0.25, 2.2, 0.45, 4, 0xffc08a);
 
   // ═══════════ l'entree : le maillot PSG x Jordan en vitrine, les Jordan ═══════════
