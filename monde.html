@@ -462,7 +462,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
       <div class="ch-conseils">
         <div><b>Avancer</b><span class="ch-c1">Un cran de molette, une fl&egrave;che : un arr&ecirc;t.</span></div>
         <div><b>Regarder</b><span class="ch-c2">Cliquez sur une &oelig;uvre encadr&eacute;e pour l'ouvrir.</span></div>
-        <div><b>&Eacute;couter</b><span class="ch-c3">Activez le son, puis cliquez sur la 991 de l&rsquo;&eacute;tag&egrave;re du salon.</span></div>
+        <div><b>&Eacute;couter</b><span class="ch-c3">Activez le son, puis cliquez sur la 991 de l&rsquo;&eacute;tag&egrave;re du coin photo.</span></div>
       </div>
     </div>
     <button class="in-entrer mono" id="entrer" disabled>Pr&eacute;paration&hellip;</button>
@@ -493,7 +493,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
   if(document.body.classList.contains('tactile')){
     document.querySelector('.ch-c1').textContent='Glissez du doigt : un geste, un arr\u00eat.';
     document.querySelector('.ch-c2').textContent='Touchez une \u0153uvre encadr\u00e9e pour l\u2019ouvrir.';
-    document.querySelector('.ch-c3').textContent='Activez le son, puis touchez la 991 de l\u2019\u00e9tag\u00e8re du salon.';
+    document.querySelector('.ch-c3').textContent='Activez le son, puis touchez la 991 de l\u2019\u00e9tag\u00e8re du coin photo.';
   }
   // l'appartement se prepare des l'ouverture de la page, derriere l'intro :
   // on n'y entre que lorsque tout est pret, pour une premiere image parfaite
@@ -524,7 +524,7 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
   }
-  import('./js/monde.js?v=45').then(function(m){
+  import('./js/monde.js?v=46').then(function(m){
     return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
   }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);
