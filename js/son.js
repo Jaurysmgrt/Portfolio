@@ -249,7 +249,7 @@ export const son = {
 
   // ── l'histoire ──
   // un reflex : le miroir se leve, le rideau passe, le miroir retombe
-  obturateur() { impact({ modes: [[3100, 0.008, 0.45], [5800, 0.005, 0.3], [950, 0.02, 0.35]], bruitF: 4200, bruitDur: 0.007, bruitVol: 0.14 });
+  obturateur() { if (ctx && actif) { obturateur(); return; } impact({ modes: [[3100, 0.008, 0.45], [5800, 0.005, 0.3], [950, 0.02, 0.35]], bruitF: 4200, bruitDur: 0.007, bruitVol: 0.14 });
                  impact({ modes: [[2700, 0.009, 0.4], [5200, 0.005, 0.25], [820, 0.025, 0.35]], bruitF: 3600, bruitDur: 0.009, bruitVol: 0.12, retard: 0.07 }); },
   // une punaise s'enfonce dans le liege
   punaise() { impact({ modes: [[3800, 0.004, 0.25], [140, 0.035, 0.6], [430, 0.018, 0.25]], bruitF: 1300, bruitDur: 0.012, bruitVol: 0.08 }); },
@@ -697,6 +697,111 @@ export function moteurCoupe() {
 // ── le deplacement pilote le souffle : 0 a l'arret, 1 a pleine vitesse ──
 export function flux(v) { vitesse = Math.max(0, Math.min(1.4, v || 0)); }
 
+
+// ═══ Le feu de cheminee et le declencheur : rendus echantillon par echantillon ═══
+// petits filtres numeriques (RBJ) pour sculpter le bruit
+function filtre(type, f, q, sr) {
+  const w = 2 * Math.PI * f / sr, c = Math.cos(w), al = Math.sin(w) / (2 * q);
+  let b0, b1, b2, a0 = 1 + al, a1 = -2 * c, a2 = 1 - al;
+  if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; }
+  else if (type === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = (1 - c) / 2; }
+  else { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = (1 + c) / 2; }
+  b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  return x => { const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+}
+const alea = (a, b) => a + Math.random() * (b - a);
+// un evenement bref ecrit dans un tampon : bruit filtre + modes resonants
+function grave(d, sr, t0, { dur, f, q = 2, amp, modes = [], pan = 0, d2 = null }) {
+  const i0 = Math.floor(t0 * sr), n = Math.floor(dur * sr), bp = filtre('bp', f, q, sr);
+  for (let i = 0; i < n * 6 && i0 + i < d.length; i++) {
+    const t = i / sr; let v = 0;
+    if (i < n) v += bp((Math.random() * 2 - 1)) * Math.exp(-i / (n * 0.35)) * amp;
+    for (const [mf, md, ma] of modes) v += Math.sin(2 * Math.PI * mf * t) * Math.exp(-t / md) * ma * amp;
+    d[i0 + i] += v * (1 - pan) ; if (d2) d2[i0 + i] += v * (1 + pan);
+  }
+}
+let feuSrc = null, feuGain = null, feuBuf = null;
+function tamponFeu() {
+  const sr = ctx.sampleRate, D = 14, N = Math.floor(sr * D);
+  const buf = ctx.createBuffer(2, N, sr), L = buf.getChannelData(0), R = buf.getChannelData(1);
+  // le grondement : bruit brun, filtre bas, qui respire lentement
+  const lp = filtre('lp', 380, 0.7, sr), lp2 = filtre('lp', 520, 0.7, sr), hs = filtre('bp', 3200, 0.6, sr);
+  let br = 0, br2 = 0, env = 0.6, cible = 0.6, envH = 0.4;
+  for (let i = 0; i < N; i++) {
+    if (i % 2200 === 0) cible = alea(0.35, 1);
+    env += (cible - env) * 0.00012; envH += (cible * 0.8 - envH) * 0.0004;
+    br = br * 0.985 + (Math.random() * 2 - 1) * 0.12; br2 = br2 * 0.985 + (Math.random() * 2 - 1) * 0.12;
+    const souffle = hs(Math.random() * 2 - 1) * 0.018 * envH;
+    L[i] = lp(br) * 0.55 * env + souffle; R[i] = lp2(br2) * 0.55 * env + souffle * 0.9;
+  }
+  // les crepitements : grappes de petits craquements, quelques claquements de buche
+  let t = 0.05;
+  while (t < D - 0.6) {
+    const grappe = Math.random() < 0.22 ? Math.floor(alea(3, 9)) : 1;
+    let tt = t;
+    for (let k = 0; k < grappe; k++) {
+      const a = Math.pow(Math.random(), 2.2) * 0.9 + 0.05;
+      grave(L, sr, tt, { dur: alea(0.0015, 0.007), f: alea(1400, 6200), q: alea(1, 4), amp: a, pan: alea(-0.4, 0.4), d2: R,
+        modes: Math.random() < 0.3 ? [[alea(900, 2600), alea(0.002, 0.006), 0.25]] : [] });
+      tt += alea(0.006, 0.05);
+    }
+    if (Math.random() < 0.045) // le claquement de la seve qui eclate
+      grave(L, sr, tt + 0.02, { dur: 0.012, f: alea(1800, 3200), q: 1.2, amp: alea(0.7, 1.1), pan: alea(-0.3, 0.3), d2: R,
+        modes: [[alea(160, 260), 0.03, 0.35], [alea(1100, 1700), 0.006, 0.3]] });
+    t = tt + -Math.log(1 - Math.random()) / 7.5;
+  }
+  // une boucle sans couture : fondu croise de la fin sur le debut
+  const F = Math.floor(sr * 0.6);
+  for (const d of [L, R]) for (let i = 0; i < F; i++) { const a = i / F; d[i] = d[i] * a + d[N - F + i] * (1 - a); }
+  const out = ctx.createBuffer(2, N - F, sr);
+  out.getChannelData(0).set(L.subarray(0, N - F)); out.getChannelData(1).set(R.subarray(0, N - F));
+  return out;
+}
+// volume du feu (0 = eteint) ; appele par l'appartement selon la distance a la cheminee
+export function feu(v) {
+  if (!ctx) return;
+  if (!feuSrc && v > 0.001) {
+    if (!feuBuf) feuBuf = tamponFeu();
+    feuGain = ctx.createGain(); feuGain.gain.value = 0;
+    const doux = ctx.createBiquadFilter(); doux.type = 'lowpass'; doux.frequency.value = 9000;
+    feuSrc = ctx.createBufferSource(); feuSrc.buffer = feuBuf; feuSrc.loop = true;
+    feuSrc.connect(doux); doux.connect(feuGain); feuGain.connect(sec);
+    const env = ctx.createGain(); env.gain.value = 0.25; feuGain.connect(env); env.connect(versEcho);
+    feuSrc.start();
+  }
+  if (feuGain) feuGain.gain.setTargetAtTime(Math.max(0, Math.min(1, v)) * 0.9, ctx.currentTime, 0.35);
+}
+// le declencheur d'un vieil appareil a rideau : armement, rideaux, ressort, puis l'avance du film
+let obtBuf = null;
+function tamponObturateur() {
+  const sr = ctx.sampleRate, N = Math.floor(sr * 0.95), buf = ctx.createBuffer(2, N, sr), L = buf.getChannelData(0), R = buf.getChannelData(1);
+  // le doigt sur le bouton : un petit « tic » sec
+  grave(L, sr, 0.0, { dur: 0.002, f: 4200, q: 2, amp: 0.25, d2: R, modes: [[2300, 0.003, 0.2]] });
+  // le miroir qui se releve : choc sourd dans le boitier
+  grave(L, sr, 0.012, { dur: 0.006, f: 1300, q: 0.9, amp: 0.9, d2: R, modes: [[118, 0.03, 0.55], [340, 0.014, 0.35], [2650, 0.004, 0.25]] });
+  // premier rideau
+  grave(L, sr, 0.03, { dur: 0.004, f: 3600, q: 2.5, amp: 0.75, d2: R, modes: [[1850, 0.008, 0.3], [5200, 0.004, 0.18]] });
+  // second rideau puis le miroir qui retombe
+  grave(L, sr, 0.078, { dur: 0.005, f: 4300, q: 2.5, amp: 0.85, d2: R, modes: [[2100, 0.009, 0.3], [6100, 0.004, 0.15]] });
+  grave(L, sr, 0.092, { dur: 0.008, f: 1100, q: 0.8, amp: 0.7, d2: R, modes: [[104, 0.035, 0.5], [290, 0.016, 0.3]] });
+  // le ressort qui chante un instant
+  grave(L, sr, 0.094, { dur: 0.001, f: 3000, q: 1, amp: 0.05, d2: R, modes: [[2960, 0.045, 0.06], [4720, 0.03, 0.04], [6930, 0.02, 0.03]] });
+  // le levier d'avance : un cliquet regulier, avec le frottement du film
+  const t0 = 0.36, n = 11, frot = filtre('bp', 1700, 0.8, sr);
+  for (let k = 0; k < n; k++) grave(L, sr, t0 + k * 0.026 + alea(-0.002, 0.002), { dur: 0.0018, f: alea(2900, 3600), q: 3, amp: 0.36 * (1 - k / (n * 1.6)), d2: R, modes: [[1650, 0.004, 0.25]] });
+  for (let i = Math.floor(t0 * sr); i < Math.floor((t0 + n * 0.026) * sr); i++) { const v = frot(Math.random() * 2 - 1) * 0.05 * (0.6 + 0.4 * Math.sin(i / sr * 2 * Math.PI * 38)); L[i] += v; R[i] += v; }
+  grave(L, sr, t0 + n * 0.026 + 0.01, { dur: 0.004, f: 2200, q: 1.5, amp: 0.45, d2: R, modes: [[640, 0.012, 0.3], [1900, 0.006, 0.2]] });
+  return buf;
+}
+export function obturateur(retour = true) {
+  if (!ctx || !actif) return;
+  if (!obtBuf) obtBuf = tamponObturateur();
+  const s = ctx.createBufferSource(); s.buffer = obtBuf; if (!retour) s.playbackRate.value = 1;
+  const g = ctx.createGain(); g.gain.value = 1.15; s.connect(g); g.connect(sec);
+  const e = ctx.createGain(); e.gain.value = 0.35; g.connect(e); e.connect(versEcho); s.start();
+}
+
 export function allumer() {
   creer();
   if (!ctx) return false;
@@ -728,3 +833,5 @@ document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
   if (document.hidden) ctx.suspend(); else if (actif) ctx.resume();
 });
+// (pour les apercus : rend les tampons du feu et du declencheur)
+export function __tampons() { creer(); return { feu: feuBuf || (feuBuf = tamponFeu()), obt: obtBuf || (obtBuf = tamponObturateur()) }; }

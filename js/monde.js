@@ -61,7 +61,7 @@ export async function demarrer(opts = {}) {
     let on = false;
     const etat = v => { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false');
       try { localStorage.setItem('jm-son', v ? '1' : '0'); } catch (e) {} };
-    const charger = () => import('./son.js?v=9').then(m => { SON = m; m.allumer(); etat(true); m.son.tension(); });
+    const charger = () => import('./son.js?v=10').then(m => { SON = m; m.allumer(); etat(true); m.son.tension(); });
     btn.addEventListener('click', () => {
       if (!SON) return charger();
       if (on) { SON.eteindre(); etat(false); } else { SON.allumer(); etat(true); SON.son.tic(); }
@@ -71,7 +71,7 @@ export async function demarrer(opts = {}) {
     if (voulu) {
       const reveil = () => { document.removeEventListener('pointerdown', reveil);
         document.removeEventListener('keydown', reveil);
-        import('./son.js?v=9').then(m => { SON = m; m.allumer(); etat(true); }); };
+        import('./son.js?v=10').then(m => { SON = m; m.allumer(); etat(true); }); };
       document.addEventListener('pointerdown', reveil, { once: true });
       document.addEventListener('keydown', reveil, { once: true });
     }
@@ -576,20 +576,54 @@ export async function demarrer(opts = {}) {
     r.addColorStop(0, 'rgba(255,240,200,1)'); r.addColorStop(0.25, 'rgba(255,170,60,.9)'); r.addColorStop(0.6, 'rgba(220,70,20,.45)'); r.addColorStop(1, 'rgba(120,20,0,0)');
     g.fillStyle = r; g.beginPath(); g.moveTo(w / 2, 0); g.bezierCurveTo(w * 0.95, h * 0.45, w, h, w / 2, h); g.bezierCurveTo(0, h, w * 0.05, h * 0.45, w / 2, 0); g.fill(); });
   const flammes = [];
-  for (let k = 0; k < 5; k++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.42), additif(texFlamme, 0xffffff, 0.85)); f.material.toneMapped = false;
-    f.position.set(-0.28 + k * 0.14, 0.3, 0.13 + (k % 2) * 0.04); ch.add(f); flammes.push({ f, ph: k * 1.7 }); }
+  // le feu : de vraies flammes animees (bruit fractal + couleur de corps noir), en plans croises pour le volume
+  const uFeu = { value: 0 };
+  const vsFeu = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  const fsFeu = `varying vec2 vUv;uniform float uT,uS,uF;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fbm(vec2 p){float a=.5,s=0.;for(int k=0;k<4;k++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+    void main(){vec2 uv=vUv;float t=uT*uF;
+      float n1=fbm(vec2(uv.x*2.6+uS,uv.y*2.2-t*1.7));float n2=fbm(vec2(uv.x*5.5-uS*1.7,uv.y*4.6-t*3.2));
+      float x=uv.x+(n1-.5)*.42*uv.y+(n2-.5)*.08;
+      float w=.5-abs(x-.5);float larg=mix(.34,.015,pow(uv.y,.8));
+      float forme=smoothstep(0.,larg,w)*smoothstep(0.,.07,uv.y);
+      float i=forme*(1.-uv.y*.85)*(.55+.9*n2);
+      i=smoothstep(.12,.95,i*1.35-uv.y*.25+(n1-.5)*.25);
+      vec3 c=mix(vec3(.45,.04,0.),vec3(1.,.32,.03),smoothstep(0.,.35,i));
+      c=mix(c,vec3(1.,.68,.24),smoothstep(.35,.7,i));c=mix(c,vec3(1.,.93,.74),smoothstep(.7,1.,i));
+      c=mix(c,vec3(.25,.35,1.)*.6,smoothstep(.2,0.,uv.y)*smoothstep(.3,.6,i)*.5);
+      gl_FragColor=vec4(c*i*1.7,i);}`;
+  const matFeu = (seed, f) => new THREE.ShaderMaterial({ uniforms: { uT: uFeu, uS: { value: seed }, uF: { value: f } }, vertexShader: vsFeu, fragmentShader: fsFeu,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const feuG = new THREE.Group(); feuG.position.set(0, 0.13, 0.16); ch.add(feuG);
+  [[-0.2, 0.3, 0.5, 1], [0.02, 0.36, 0.62, 1.1], [0.22, 0.28, 0.46, .95], [-0.33, 0.16, 0.28, 1.3], [0.34, 0.15, 0.26, 1.25], [0.11, 0.18, 0.32, 1.4]].forEach(([x, w, hh, f], k) => {
+    for (const ry of [0, 1.05, -1.05]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, hh), matFeu(k * 7.3 + ry * 3.1, f)); q.position.set(x, hh / 2 - 0.02, (k % 2) * 0.03); q.rotation.y = ry; q.renderOrder = 3; feuG.add(q); } });
+  // les braises : lit rougeoyant sous les buches
+  const texBraise = toile(256, 64, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 420; k++) { const x = Math.random() * w, y = h * (0.35 + Math.random() * 0.65), r = 1 + Math.random() * 4;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 2); gr.addColorStop(0, `rgba(255,${120 + Math.random() * 100 | 0},40,${0.5 + Math.random() * 0.5})`); gr.addColorStop(1, 'rgba(120,20,0,0)'); g.fillStyle = gr; g.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); } });
+  const braise = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), additif(texBraise, 0xffffff, 0.9)); braise.material.toneMapped = false; braise.position.set(0, 0.06, 0.12); ch.add(braise);
+  // les etincelles qui montent
+  const NE = 26, pE = new Float32Array(NE * 3), vE = [];
+  for (let k = 0; k < NE; k++) { vE.push({ v: 0.25 + Math.random() * 0.4, x: (Math.random() - 0.5) * 0.6, z: 0.1 + Math.random() * 0.12, o: Math.random() * 3, d: Math.random() * 6 }); }
+  const geoE = new THREE.BufferGeometry(); geoE.setAttribute('position', new THREE.BufferAttribute(pE, 3));
+  const etincelles = new THREE.Points(geoE, new THREE.PointsMaterial({ color: 0xffb060, size: 0.012, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  ch.add(etincelles);
   const feu = new THREE.PointLight(0xff8a3a, 2.4, 6, 2); feu.position.set(XG + 0.45, 0.45, zCh); monde.add(feu);
   // le miroir au-dessus, dans son cadre dore
   let miroir = null;
   if (!PETIT) {
     miroir = new Reflector(new THREE.PlaneGeometry(1.36, 1.5), { textureWidth: 768, textureHeight: 768, color: 0xa8a49c, clipBias: 0.003 });
-    miroir.position.set(0, 1.92, 0.012); ch.add(miroir);
+    miroir.position.set(0, 1.92, 0.062); ch.add(miroir);
   } else {
     // sur telephone, pas de vrai reflet : un miroir argente qui renvoie l'ambiance de la piece (avant : un trou noir)
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.5), mat(0xa8a49c, 0.14, 1, { envMap: monde.environment, envMapIntensity: 0.85 }));
-    m.position.set(0, 1.92, 0.012); ch.add(m); }
-  for (const [cu, cv, ww, hh] of [[0, 2.7, 1.52, 0.08], [0, 1.14, 1.52, 0.08], [-0.72, 1.92, 0.08, 1.64], [0.72, 1.92, 0.08, 1.64]]) boite(ww, hh, 0.05, matOr, cu, cv, 0.03, ch);
-  const fronton = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 24, Math.PI), matOr); fronton.position.set(0, 2.74, 0.04); ch.add(fronton);
+    m.position.set(0, 1.92, 0.062); ch.add(m); }
+  for (const [cu, cv, ww, hh] of [[0, 2.7, 1.52, 0.08], [0, 1.14, 1.52, 0.08], [-0.72, 1.92, 0.08, 1.64], [0.72, 1.92, 0.08, 1.64]]) boite(ww, hh, 0.1, matOr, cu, cv, 0.05, ch);
+  // dos du miroir : un panneau plein qui masque les moulures du mur (elles traversaient la glace)
+  boite(1.5, 1.62, 0.05, mat(0x15110d, 0.9), 0, 1.92, 0.03, ch);
+  const fronton = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 8, 24, Math.PI), matOr); fronton.position.set(0, 2.76, 0.07); ch.add(fronton);
   ombreSol(XG + 0.35, zCh, 0.9, 2.2, 0.5);
 
   // ── la galerie : les photographies ──
@@ -816,6 +850,21 @@ export async function demarrer(opts = {}) {
   poser('DiffuseTransmissionPlant', 2.45, 0, -16.4, 2.6, 1.4);
   poser('TapisTabriz', xD, 0.004, zD + 0.25, 0, 0.62);
   poser('Enfilade', XG + 0.2, 0, zTV, 0, 0.001);                                   // enfilade en teck sous l'ecran
+  // ── ses passions, posees pres des projets qui en parlent ──
+  let ballon = null;
+  // a la taille reelle : on mesure le modele puis on l'ajuste (hauteur ou largeur en metres)
+  const aTaille = (o, { h, w }) => { o.scale.setScalar(1); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), t = b.getSize(new THREE.Vector3());
+    const k = h ? h / t.y : w / Math.max(t.x, t.z); o.scale.setScalar(k); o.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(o); o.position.y += o.position.y - b2.min.y; return b2; };
+  // l'auto : un casque de course rouge sur l'enfilade, entre la camera et le projecteur, sous l'ecran des videos
+  poser('Casque', XG + 0.27, 0.637, zTV - 0.02, Math.PI / 2 - 0.55, 1, o => { aTaille(o, { h: 0.27 });
+    o.traverse(m => { if (m.isMesh) cliquable(m, 'Mon casque · sport auto', 'Clic · la 991 de Talon Pointe', () => { demarrage(); ouvrirFiche(idVoiture); }); }); });
+  // le foot : un ballon au pied du bureau
+  poser('Ballon', xD - 1.12, 0, zD + 0.5, 0.7, 1, o => { aTaille(o, { h: 0.22 }); ballon = { o, y: o.position.y, x: o.position.x, t: 9 };
+    o.traverse(m => { if (m.isMesh) cliquable(m, 'Le ballon · le foot, l’autre passion', 'Clic · jongler', () => { ballon.t = 0; bruitage('tampon'); }); }); });
+  // la photo : un trepied dans la galerie, un Pentax argentique dessus, tourne vers la serie de nuit
+  poser('Trepied', 2.15, 0, -12.05, 2.4, 1, o => { const b = aTaille(o, { h: 1.32 });
+    poser('Pentax', 2.15, b.max.y - 0.005, -12.05, -2.1, 1, p => { aTaille(p, { w: 0.15 });
+      const t = [o, p]; t.forEach(x => x.traverse(m => { if (m.isMesh) cliquable(m, 'Mon Pentax · la photo de nuit', 'Clic · déclencher', () => { declencher(); ouvrirFiche(idsNuit[0]); }); })); }); });
 
   // la chambre photographique declenche un flash
   const flashs = [{ lum: new THREE.PointLight(0xf4f6ff, 0, 9, 2), k: 0 }];
@@ -881,7 +930,17 @@ export async function demarrer(opts = {}) {
     const tt = t * 0.001;
     for (const { f, ph, bougie } of flammes) { const a = 0.85 + Math.sin(tt * 9 + ph) * 0.08 + Math.sin(tt * 23 + ph * 2) * 0.06;
       f.scale.set(bougie ? 1 : 0.9 + Math.sin(tt * 5 + ph) * 0.1, a, 1); f.material.opacity = bougie ? 0.85 : 0.6 + Math.sin(tt * 13 + ph) * 0.2; }
-    feu.intensity = 2.2 + Math.sin(tt * 11) * 0.35 + Math.sin(tt * 27) * 0.25 + pouls * 0.4;
+    uFeu.value = tt;
+    if (ballon && ballon.t < 2.4) { ballon.t += dt; const k = ballon.t, rb = [0, 0.55, 0.98, 1.3, 1.52, 1.66], hb = [0.55, 0.3, 0.14, 0.06, 0.02];
+      let y = 0; for (let j = 0; j < hb.length; j++) if (k >= rb[j] && k < rb[j + 1]) { const u = (k - rb[j]) / (rb[j + 1] - rb[j]); y = 4 * hb[j] * u * (1 - u); if (u < 0.08 && j > 0 && !ballon['b' + j]) { ballon['b' + j] = 1; bruitage('pas'); } }
+      if (k >= 2.3) for (let j = 1; j < 6; j++) delete ballon['b' + j];
+      ballon.o.position.y = ballon.y + y; ballon.o.rotation.x = -k * 3.2; }
+    const vac = Math.sin(tt * 7.3) * 0.5 + Math.sin(tt * 13.1 + 1.3) * 0.3 + Math.sin(tt * 29.7) * 0.2;
+    feu.intensity = 2.3 + vac * 0.45 + pouls * 0.4;
+    braise.material.opacity = 0.75 + Math.sin(tt * 2.1) * 0.12 + Math.sin(tt * 5.3) * 0.08;
+    for (let k = 0; k < NE; k++) { const e = vE[k]; const a = ((tt + e.o) * e.v) % 1.2;
+      pE[k * 3] = e.x * (1 - a * 0.5) + Math.sin(tt * 3 + e.d) * 0.03 * a; pE[k * 3 + 1] = 0.12 + a * 0.75; pE[k * 3 + 2] = e.z + a * 0.05; }
+    geoE.attributes.position.needsUpdate = true;
     for (const { l, i } of lumieres) l.intensity = i * (0.94 + pouls * 0.08);
     tEcran += dt;
     if (texCartes.length && tEcran > 4.5) { tEcran = 0; vCourante = (vCourante + 1) % texCartes.length; matEcran.map = texCartes[vCourante].map; matEcran.needsUpdate = true; }
@@ -1057,6 +1116,7 @@ export async function demarrer(opts = {}) {
     else if (ouverte !== null) fermerFiche();
   });
 
+  let nFeu = 0;
   const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3(), vLat = new THREE.Vector3();
   let dernier = performance.now(), arretPrec = -1, lieuPrec = '', arretProj = -1;
   const mesure = { n: 0, t: 0 }; let niveau = 0;
@@ -1113,6 +1173,9 @@ export async function demarrer(opts = {}) {
     if (railC) railC.style.top = (4 + (s / (N - 1)) * (railH - 8)) + 'px';
 
     animer(dt, t);
+    // le feu s'entend de plus en plus fort quand on s'approche de la cheminee
+    if (SON && SON.feu && (++nFeu % 8 === 0)) { const dF = Math.hypot(pCam.x - XG - 0.5, pCam.z - zCh);
+      const vF = SON.estActif() && (!opts.visible || opts.visible()) ? Math.min(1, 1.3 / (dF + 0.4)) * (pCam.z > Z3 ? 1 : 0.25) : 0; SON.feu(vF); }
 
     // ce que la souris designe (au doigt, on tape directement : pas de survol)
     if (!doigt && !TACTILE && (sourisBouge || trajet) && (++tourSurvol % 3 === 0)) {
