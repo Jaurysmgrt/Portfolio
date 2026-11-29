@@ -593,7 +593,7 @@ export async function demarrer(opts = {}) {
       vec3 c=mix(vec3(.45,.04,0.),vec3(1.,.32,.03),smoothstep(0.,.35,i));
       c=mix(c,vec3(1.,.68,.24),smoothstep(.35,.7,i));c=mix(c,vec3(1.,.93,.74),smoothstep(.7,1.,i));
       c=mix(c,vec3(.25,.35,1.)*.6,smoothstep(.2,0.,uv.y)*smoothstep(.3,.6,i)*.5);
-      gl_FragColor=vec4(c*i*1.7,i);}`;
+      gl_FragColor=vec4(c*i*1.25,i);}`;
   const matFeu = (seed, f) => new THREE.ShaderMaterial({ uniforms: { uT: uFeu, uS: { value: seed }, uF: { value: f } }, vertexShader: vsFeu, fragmentShader: fsFeu,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
   const feuG = new THREE.Group(); feuG.position.set(0, 0.13, 0.16); ch.add(feuG);
