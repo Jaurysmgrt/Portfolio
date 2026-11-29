@@ -2378,6 +2378,44 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   .recit.vivant .ch:not([data-i="4"]):not([data-i="5"]) .ch-vis{width:54vw;justify-content:center!important;align-self:start}
   .recit.vivant .ch[data-i="2"] .stv{justify-self:start;margin-left:5vw}
 }
+/* badge Tredelec : rendu 3D (carte PVC pelliculee, mousqueton, cordon tisse) */
+.badge.badge3d{background:none!important;padding:0!important;box-shadow:none!important;gap:0;width:66%;margin-top:-34%!important;transform-origin:52.96% 0}
+.badge.badge3d::before{display:none}
+.badge.badge3d img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 30px rgba(0,0,0,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.badge.badge3d::after{left:52.96%;width:8.15%;margin-left:-4.075%;bottom:calc(100% - 2px);height:60vh;background:url(images/badge-cordon.webp) repeat-y 0 0/100% auto!important;z-index:1}
+@media(max-width:860px){.recit.vivant .stv-tred .badge.badge3d{width:70%!important;padding:0!important;margin-top:-30%!important}}
+/* panneau B3 : structure en 3D (cadre acier, passerelle, mat, lampes), l'affiche reste vivante dans le cadre */
+.panneau.pn3d{display:block;width:min(540px,41vw);aspect-ratio:660/780;-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+.pn3d .pn-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pn3d .pn-img.pn-eteint{z-index:3}.pn3d .pn-img.pn-allume{z-index:4;opacity:0}
+.pn3d .pn-face{position:absolute;left:5.556%;top:18.305%;width:88.889%;height:56.41%;z-index:1}
+.pn3d .pn-face::after{opacity:.62!important;transition:opacity .15s}
+.pn3d .pn-lum{position:absolute;left:5.556%;top:18.305%;width:88.889%;height:56.41%;z-index:2;background:url(images/panneau-lumiere.jpg) center/100% 100%;mix-blend-mode:multiply;opacity:0;pointer-events:none}
+.pn3d .pn-lampes{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;margin:0;display:block;pointer-events:none}
+.pn3d .pn-lampe{position:absolute;top:5.2%;width:9%;height:2px;margin:0 0 0 -4.5%;background:none;box-shadow:none}
+.pn3d .pn-lampe::before{display:none}
+.pn3d .pn-lampe:first-child{left:24.59%}.pn3d .pn-lampe:last-child{left:71.16%}
+.pn3d .pn-cone{top:0;height:min(220px,16vw);width:300%;mix-blend-mode:screen;filter:blur(3px)}
+.pn3d .pn-g,.pn3d .pn-d{padding-bottom:27%}
+.pn3d .pn-g{padding-top:9%}
+.recit.vivant .ch[data-i="3"].on .pn3d .pn-allume,.recit.vivant .ch[data-i="3"].on .pn3d .pn-lum{animation:allume 1.2s steps(1) 1.1s both}
+.recit.vivant .ch[data-i="3"].on .pn3d .pn-face::after{opacity:0!important;transition:opacity .1s steps(1) 1.9s}
+.recit:not(.vivant) .pn3d .pn-allume,.recit:not(.vivant) .pn3d .pn-lum{opacity:1}
+.recit:not(.vivant) .pn3d .pn-face::after{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.pn3d .pn-allume,.pn3d .pn-lum{opacity:1!important;animation:none!important}.pn3d .pn-face::after{opacity:0!important}}
+@media(max-width:860px){.panneau.pn3d{width:min(62vw,40vh)}.pn3d .pn-g b{font-size:min(10vw,6.5vh)!important}.pn3d .pn-d strong{font-size:min(3.3vw,2.2vh)!important;margin:.15rem 0 .3rem}.pn3d .pn-g span,.pn3d .pn-d span,.pn3d .pn-d em{font-size:.36rem;letter-spacing:.12em}.pn3d .pn-d,.pn3d .pn-g{padding-left:6%;padding-right:6%}}
+/* le tirage photo : rendu 3D (papier qui gondole, satin), punaise en plastique */
+.tirage.tirage3d{background:none!important;padding:0!important;box-shadow:none!important}
+.tirage.tirage3d::after{display:none}
+.tirage.tirage3d .ti-3d{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(0,0,0,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.tirage.tirage3d .ti-punaise{width:13%;height:auto;aspect-ratio:1;top:-1.5%;margin-left:-6.5%;border-radius:0;background:url(images/punaise-3d.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(3px 7px 4px rgba(0,0,0,.55))}
+/* le contrat : vrai carton grainé, stylo plume en 3D pose sur la ligne de signature */
+.contrat.contrat3d{background:#0b1016 url(images/contrat-papier.jpg) center/100% 100%;border-color:rgba(190,210,230,.1);box-shadow:0 40px 70px -28px rgba(0,0,0,.95),0 2px 3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.ct-stylo{position:absolute;left:-17.31%;top:81.49%;width:50.48%;aspect-ratio:525/326;background:url(images/stylo-plume.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none;
+  filter:drop-shadow(9px 12px 7px rgba(0,0,0,.7)) drop-shadow(2px 3px 2px rgba(0,0,0,.6))}
+.recit.vivant .ch[data-i="5"] .ct-stylo{opacity:0;transform:translate3d(-40px,40px,0) rotate(-8deg);transition:opacity .5s,transform .9s cubic-bezier(.16,1,.3,1)}
+.recit.vivant .ch[data-i="5"].on .ct-stylo{opacity:1;transform:none;transition-delay:1s}
+@media(max-width:860px){.ct-stylo{display:none}}
 </style>
 </head>
 <body>
@@ -2575,7 +2613,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <p class="ch-t ln">Le gars derri&egrave;re les visuels</p>
       <p class="ch-p ln">Cr&eacute;er, imaginer, donner vie : c'est ce qui fait battre mon quotidien. J'aborde la publicit&eacute; comme un terrain de jeu o&ugrave; le concept prime autant que l'esth&eacute;tique.</p>
     </div>
-    <div class="ch-vis" aria-hidden="true"><figure class="tirage"><i class="ti-punaise"></i><div class="ti-img"><img src="images/profil.jpg" alt="" width="900" height="1353" loading="lazy" decoding="async"></div><figcaption>Jaurys &middot; Paris</figcaption></figure></div>
+    <div class="ch-vis" aria-hidden="true"><figure class="tirage tirage3d"><i class="ti-punaise"></i><img class="ti-3d" src="images/tirage-3d.webp" alt="" loading="lazy" decoding="async"></figure></div>
   </article>
   <article class="ch" data-i="1" data-poids="2.3">
     <div class="ch-txt">
@@ -2595,7 +2633,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   <article class="ch" data-i="2" data-poids="2.8">
     <div class="stv" aria-hidden="true">
       <div class="stv-agco"><canvas class="globe" width="440" height="440"></canvas><div class="stv-leg"><span>Groupe international</span></div></div>
-      <div class="stv-tred"><i class="lanyard"></i><div class="badge"><i class="badge-trou"></i><div class="badge-logo"><img src="images/logo-tredelec.png" alt="" width="1684" height="1191" loading="lazy" decoding="async"></div><span class="badge-role">Charg&eacute; de communication &middot; Stage</span><b>Jaurys Maigret</b><span class="badge-pied">2024 &middot; 1 mois</span></div></div>
+      <div class="stv-tred"><i class="lanyard"></i><div class="badge badge3d"><img src="images/badge-tredelec.webp" alt="" width="540" height="952" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="ch-txt">
       <span class="ch-tag ln">Chapitre 02 &middot; Premiers terrains</span>
@@ -2616,14 +2654,16 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <p class="ch-p ln">Les codes de la publicit&eacute;, le graphisme et la conception de campagnes.</p>
       <ul class="ch-tags ln"><li>Cr&eacute;ation publicitaire</li><li>Graphisme</li><li>Suite Adobe</li></ul>
     </div>
-    <div class="ch-vis" aria-hidden="true"><div class="panneau">
-        <div class="pn-lampes"><i class="pn-lampe"><b class="pn-cone"></b></i><i class="pn-lampe"><b class="pn-cone"></b></i></div>
-        <div class="pn-cadre"><div class="pn-face">
+    <div class="ch-vis" aria-hidden="true"><div class="panneau pn3d">
+        <img class="pn-img pn-eteint" src="images/panneau-off.webp" alt="" width="660" height="780" loading="lazy" decoding="async">
+        <div class="pn-face">
           <div class="pn-g"><b>B3</b><span>ESP Paris</span></div>
           <div class="pn-d"><em>Bachelor</em><strong>Cr&eacute;ation publicitaire</strong><span>2025 &rarr; 2026</span></div>
           <i class="le l1"></i><i class="le l2"></i><i class="le l3"></i>
-        </div></div>
-        <div class="pn-pied"></div>
+        </div>
+        <i class="pn-lum"></i>
+        <img class="pn-img pn-allume" src="images/panneau-on.webp" alt="" width="660" height="780" loading="lazy" decoding="async">
+        <div class="pn-lampes"><i class="pn-lampe"><b class="pn-cone"></b></i><i class="pn-lampe"><b class="pn-cone"></b></i></div>
       </div></div>
   </article>
   <article class="ch" data-i="4" data-poids="2.2">
@@ -2678,7 +2718,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <p class="ch-p ch-mini ln">Photoshop, Illustrator, InDesign, Premiere, After Effects, Lightroom &middot; Fran&ccedil;ais natif, anglais B2 &middot; Permis B</p>
       <div class="ch-cta ln"><a href="#contact" class="hero-btn" onclick="openContact(event)">&Eacute;crivons la suite &rarr;</a><a href="CV-Jaurys-Maigret.pdf" class="hero-btn2" download>CV &middot; PDF</a></div>
     </div>
-    <div class="ch-vis" aria-hidden="true"><div class="contrat">
+    <div class="ch-vis" aria-hidden="true"><div class="contrat contrat3d"><i class="ct-stylo"></i>
         <div class="ct-tete"><b>Contrat d'alternance</b><span>M1 en cours &middot; 2026-2027</span></div>
         <div class="ct-l"><span>Alternant</span><em>Jaurys Maigret</em></div>
         <div class="ct-l"><span>Formation</span><em>Master Direction Artistique &middot; ESP Paris</em></div>
@@ -4515,23 +4555,63 @@ if(window.__jmSon) window.__jmSon('avion');
 })();
 </script>
 <script>
-// AGCO : un globe de points qui tourne, une epingle rouge (groupe international)
+// AGCO : la Terre de nuit (vraie image NASA), qui tourne, une epingle rouge (groupe international)
 (function(){
   var cv=document.querySelector('#histoire .globe'); if(!cv) return;
-  var g=cv.getContext('2d'), W=440, R=170, raf=0, a=0;
-  var pts=[]; for(var la=-80;la<=80;la+=10){ var n=Math.max(4,Math.round(36*Math.cos(la*Math.PI/180))); for(var i=0;i<n;i++) pts.push([la*Math.PI/180,i/n*Math.PI*2]); }
   var ch=cv.closest('.ch'), S=function(n){ if(window.__jmSon) window.__jmSon(n); };
-  function dessin(){
-    g.clearRect(0,0,W,W);
-    g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.beginPath(); g.arc(W/2,W/2,R,0,7); g.stroke();
-    pts.forEach(function(p){ var x=Math.cos(p[0])*Math.sin(p[1]+a), z=Math.cos(p[0])*Math.cos(p[1]+a), y=Math.sin(p[0]);
-      if(z<-.05) return; g.fillStyle='rgba(201,212,223,'+(.18+.6*z)+')'; g.beginPath(); g.arc(W/2+x*R,W/2-y*R,1.6+z*1.2,0,7); g.fill(); });
-    // l'epingle
-    var la=.85, lo=.1, x=Math.cos(la)*Math.sin(lo+a), z=Math.cos(la)*Math.cos(lo+a), y=Math.sin(la);
-    if(z>0){ var px=W/2+x*R, py=W/2-y*R; g.fillStyle='#ff4433'; g.beginPath(); g.arc(px,py-22,10,0,7); g.fill(); g.strokeStyle='#ff4433'; g.lineWidth=3; g.beginPath(); g.moveTo(px,py-14); g.lineTo(px,py); g.stroke();
-      g.strokeStyle='rgba(255,68,51,'+(.6*(1-((performance.now()/1200)%1)))+')'; g.lineWidth=2; g.beginPath(); g.arc(px,py,6+18*((performance.now()/1200)%1),0,7); g.stroke(); }
+  var raf=0, a=0, dessin=null;
+  var gl=null; try{ gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false}); }catch(e){}
+  if(gl){
+    var dpr=Math.min(devicePixelRatio||1,2), W=Math.round(440*dpr); cv.width=cv.height=W;
+    var vs='attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+    var fs='precision highp float;varying vec2 q;uniform sampler2D T;uniform float A,K;uniform vec3 P;'+
+      'mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}'+
+      'mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}'+
+      'void main(){vec2 v=q*1.16;float r=length(v);'+
+      'float halo=exp(-max(r-1.,0.)*9.)*smoothstep(1.16,1.,r);vec3 at=vec3(.32,.52,1.);'+
+      'if(r>1.){gl_FragColor=vec4(at*halo*.4,halo*.4);return;}'+
+      'vec3 n=vec3(v,sqrt(1.-r*r));vec3 w=ry(A)*rx(-.62)*n;'+
+      'float la=asin(clamp(w.y,-1.,1.)),lo=atan(w.x,w.z);vec2 uv=vec2(lo/6.2831853+.5,.5-la/3.14159265);'+
+      'vec3 t=texture2D(T,uv).rgb;float L=dot(t,vec3(.3,.55,.15));'+
+      'float city=smoothstep(.28,.75,L);vec3 col=t*vec3(.62,.7,1.)*1.05+city*vec3(1.,.8,.5)*1.5;'+
+      'vec3 ld=normalize(vec3(-.55,.5,.65));float lam=max(dot(n,ld),0.);col*=.62+.55*lam;'+
+      'float sea=1.-smoothstep(.05,.13,L);float sp=pow(max(dot(reflect(-ld,n),vec3(0.,0.,1.)),0.),40.)*sea;col+=vec3(.55,.65,.9)*sp*.18;'+
+      'float fr=pow(1.-n.z,3.2);col=mix(col,at*.8,fr*.55);col+=at*fr*.18;'+
+      'vec3 pw=normalize(P);float d=acos(clamp(dot(w,pw),-1.,1.));'+
+      'float core=smoothstep(.035,.018,d);float ring=fract(K);float rg=smoothstep(.012,0.,abs(d-.03-ring*.16))*(1.-ring);'+
+      'col=mix(col,vec3(1.,.27,.2),core);col+=vec3(1.,.27,.2)*(rg*.9+exp(-d*28.)*.5);'+
+      'float e=smoothstep(1.,.985,r);gl_FragColor=vec4(col*e+at*halo*.4*(1.-e),max(e,halo*.4));}';
+    function sh(t,src){ var o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+    try{
+      var pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+      var bf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      var lp=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+      var uA=gl.getUniformLocation(pr,'A'), uK=gl.getUniformLocation(pr,'K'), uP=gl.getUniformLocation(pr,'P');
+      var la=.85, lo=.1; gl.uniform3f(uP,Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo));
+      var tx=gl.createTexture(), pret=false, im=new Image();
+      im.onload=function(){ gl.bindTexture(gl.TEXTURE_2D,tx); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        pret=true; dessin(); };
+      im.src='images/terre-nuit.webp';
+      gl.viewport(0,0,W,W);
+      dessin=function(){ if(!pret) return; gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uA,-a); gl.uniform1f(uK,performance.now()/1400); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+      cv.classList.add('globe-gl');
+    }catch(err){ gl=null; dessin=null; }
   }
-  function boucle(){ a+=.006; dessin(); raf=requestAnimationFrame(boucle); }
+  if(!dessin){
+    var g=cv.getContext('2d'); if(!g) return; var W2=440, R=170;
+    var pts=[]; for(var la2=-80;la2<=80;la2+=10){ var n=Math.max(4,Math.round(36*Math.cos(la2*Math.PI/180))); for(var i=0;i<n;i++) pts.push([la2*Math.PI/180,i/n*Math.PI*2]); }
+    dessin=function(){
+      g.clearRect(0,0,W2,W2);
+      g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.beginPath(); g.arc(W2/2,W2/2,R,0,7); g.stroke();
+      pts.forEach(function(p){ var x=Math.cos(p[0])*Math.sin(p[1]+a), z=Math.cos(p[0])*Math.cos(p[1]+a), y=Math.sin(p[0]);
+        if(z<-.05) return; g.fillStyle='rgba(201,212,223,'+(.18+.6*z)+')'; g.beginPath(); g.arc(W2/2+x*R,W2/2-y*R,1.6+z*1.2,0,7); g.fill(); });
+      var la=.85, lo=.1, x=Math.cos(la)*Math.sin(lo+a), z=Math.cos(la)*Math.cos(lo+a), y=Math.sin(la);
+      if(z>0){ var px=W2/2+x*R, py=W2/2-y*R; g.fillStyle='#ff4433'; g.beginPath(); g.arc(px,py-22,10,0,7); g.fill(); g.strokeStyle='#ff4433'; g.lineWidth=3; g.beginPath(); g.moveTo(px,py-14); g.lineTo(px,py); g.stroke(); }
+    };
+  }
+  function boucle(){ a+=.004; dessin(); raf=requestAnimationFrame(boucle); }
   new MutationObserver(function(){
     var vu=ch.classList.contains('on') && !ch.classList.contains('b2');
     if(vu && !raf){ S('balai'); raf=requestAnimationFrame(boucle); }

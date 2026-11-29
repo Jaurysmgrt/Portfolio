@@ -30,3 +30,7 @@ Autres modèles Sketchfab, licence CC BY 4.0, recompressés :
 Texture (dossier `textures/`) : lames de chêne « hardwood2 » des exemples de three.js (github.com/mrdoob/three.js, examples/textures), recoupées en point de Hongrie.
 
 Son (dossier `sons/`) : « Porsche 991 - engine and exhaust sound », ThePetrolHeart (YouTube), via Wikimedia Commons, licence CC BY 3.0 — extraits recoupés et normalisés.
+
+## Accueil — l'histoire
+- Globe AGCO : « Earth's City Lights » (DMSP, 1994-1995), NASA / Wikimedia Commons, domaine public (`images/terre-nuit.webp`).
+- Badge Tredelec, panneau B3, tirage photo, punaise, contrat et stylo plume : modélisés et rendus pour le site (three.js).
