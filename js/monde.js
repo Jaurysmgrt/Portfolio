@@ -329,9 +329,10 @@ export async function demarrer(opts = {}) {
   // le grand tirage remplace le tableau du panneau blanc ; les autres, sur les panneaux de bois
   const murBlanc = mur(27.19, 0, Math.PI / 2);           // u = -z
   const murBois = mur(27.105, 0, Math.PI / 2);
-  const idHermes = oeuvre(prim('hermes'), cadre(murBlanc, 16.1, 1.55, prim('hermes'), 1.25, 0.9));
+  // le grand cadre : l'affiche Halloween de Talon Pointe, son travail en alternance
+  const idHall = oeuvre(prim('halloween'), cadre(murBlanc, 16.1, 1.55, prim('halloween'), 1.42, 0.9));
   const idAtol = oeuvre(prim('atol'), cadre(murBois, 17.38, 1.58, prim('atol'), 0.84, 0.6));
-  const idHall = oeuvre(prim('halloween'), cadre(murBois, 14.92, 1.66, prim('halloween'), 0.78, 0.5));
+  const idVossRue = oeuvre(piece(/voss-rue/), cadre(murBois, 14.92, 1.62, piece(/voss-rue/), 0.66, 0.5));
   const idFive = oeuvre(prim('fiveguys'), cadre(murBois, 14.2, 1.58, prim('fiveguys'), 0.6, 0.45));
   // un tapis de laine, bord rouge : il pose le coin bureau
   const texTapis = toile(1024, 640, (g, w, h) => { g.fillStyle = '#b9ab98'; g.fillRect(0, 0, w, h);
@@ -451,7 +452,7 @@ export async function demarrer(opts = {}) {
   poser('Setup', 29.25, 0, -17.35, 0, 1, o => aTaille(o, { h: 0.48 }));
   // le mood board au-dessus des ecrans : liege, tirages epingles, nuancier, post-it
   const texBoard = toile(1600, 700, (g, w, h) => { g.fillStyle = '#b98a5e'; g.fillRect(0, 0, w, h); for (let k = 0; k < 9000; k++) { g.fillStyle = `rgba(${90 + hasard(k) * 60},${55 + hasard(k * 1.7) * 40},30,.35)`; g.fillRect(hasard(k * 2.3) * w, hasard(k * 3.1) * h, 2, 2); } });
-  const boardImgs = [prim('hermes'), prim('atol'), autos[1], nuits[3], prim('fiveguys'), prim('uber')].filter(Boolean).map(p => image(p.src));
+  const boardImgs = [piece(/voss-ciel/), prim('atol'), autos[1], nuits[3], prim('fiveguys'), prim('uber')].filter(Boolean).map(p => image(p.src));
   const peindreBoard = () => { const g = texBoard.image.getContext('2d');
     boardImgs.forEach((im, k) => { if (!im.naturalWidth) return; const x = 50 + k * 205, y = 60 + (k % 2) * 90, r = 190 / Math.max(im.naturalWidth, im.naturalHeight);
       g.save(); g.translate(x + 95, y + 130); g.rotate((k % 3 - 1) * 0.06); g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.fillRect(-im.naturalWidth * r / 2 - 8, -im.naturalHeight * r / 2 - 8, im.naturalWidth * r + 16, im.naturalHeight * r + 16); g.shadowBlur = 0;
@@ -563,7 +564,7 @@ export async function demarrer(opts = {}) {
   // six arrets, dans l'ordre de la maison : on entre, on regarde, on avance
   const arrets = [
     { cam: V(30.5, 1.62, -13.75), vise: V(28.6, 1.3, -17.5), ids: [], nom: 'Bienvenue', sous: 'Le salon · faites défiler pour avancer' },
-    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHermes, idAtol, idHall, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur une affiche pour l’ouvrir' },
+    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur une affiche pour l’ouvrir' },
     { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
     { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.15, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
     { cam: V(32.9, 1.62, -16.2), vise: V(33.0, 1.9, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
