@@ -376,7 +376,7 @@ export async function demarrer(opts = {}) {
   poser('Pothos', 30.05, Y[4], FOND, 0.4, 1, o => surEtagere(o, 30.05, Y[4], { h: 0.27 }));
   // a hauteur d'yeux : la 991, comme celle de Talon Pointe ; la manette dans la petite case
   const idVoiture = oeuvre({ titre: 'La 991 de Talon Pointe', cat: 'Alternance · concession de véhicules de luxe',
-    desc: "Chargé de communication en alternance chez Talon Pointe : photo, vidéo, réseaux sociaux et storytelling pour une concession de véhicules de luxe. Cliquez sur la miniature pour l'entendre.",
+    desc: "Chargé de communication en alternance chez Talon Pointe : photo, vidéo, storyboards, réseaux sociaux et storytelling pour une concession de véhicules de luxe. Cliquez sur la miniature pour l'entendre.",
     groupe: 'halloween', src: prim('halloween').src }, new THREE.Object3D());
   poser('Porsche991', 29.98, Y[2], FOND, 0, 1, o => { aTaille(o, { w: 0.26 }); const t = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
     if (t.z > t.x) o.rotation.y = Math.PI / 2 + 0.25; else o.rotation.y = 0.25;
