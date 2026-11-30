@@ -491,9 +491,9 @@ export async function demarrer(opts = {}) {
   voss.traverse(m => { if (m.isMesh) cliquable(m, 'Le shooting VOSS', 'Clic · déclencher le flash', () => { declencher(); ouvrirFiche(idVossP); }); });
   // la boite a lumiere et le flash, tournes vers le sujet
   const viser = (x, z) => Math.atan2(xV - x, zS - z);
-  poser('Softbox', 31.78, 0, -18.68, viser(31.78, -18.68) + 0.15, 1, o => aTaille(o, { h: 1.8 }));
+  poser('Softbox', 32.5, 0, -15.5, viser(32.5, -15.5), 1, o => aTaille(o, { h: 1.8 }));
   poser('FlashStudio', 31.8, 0, -15.75, viser(31.8, -15.75), 1, o => aTaille(o, { h: 1.75 }));
-  ombreSol(31.78, -18.68, 0.8, 0.8, 0.4); ombreSol(31.8, -15.75, 0.8, 0.8, 0.4);
+  ombreSol(32.5, -15.5, 0.8, 0.8, 0.4); ombreSol(31.8, -15.75, 0.8, 0.8, 0.4);
   // le Pentax sur son trepied, face au sujet
   poser('Trepied', 33.55, 0, zS, 0, 1, o => { const b = aTaille(o, { h: 1.25 });
     poser('Pentax', 33.55, b.max.y, zS, -Math.PI / 2, 1, p => { const bp = aTaille(p, { w: 0.22 }); p.position.y += b.max.y - 0.004 - bp.min.y; p.updateMatrixWorld(true);
