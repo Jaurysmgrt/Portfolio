@@ -8,7 +8,7 @@
 Celle du portfolio, en plus lisible : un noir doux, du blanc, et le rouge
 seulement pour guider l'œil (le nom, le bandeau « disponible », le petit
 trait devant chaque titre de section). Titres en Anton, texte en IBM Plex Sans.
-Le profil tient en deux lignes ; la section « Projets à voir » renvoie au portfolio.
+Le profil tient en deux lignes.
 
 ## Pourquoi il passe les ATS
 

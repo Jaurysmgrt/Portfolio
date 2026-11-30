@@ -17,7 +17,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0}
 html,body{width:210mm;height:297mm;background:var(--nuit)}
-body{font-family:'Plex Sans',Arial,sans-serif;font-size:9.8pt;line-height:1.45;color:var(--texte);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Plex Sans',Arial,sans-serif;font-size:10.2pt;line-height:1.5;color:var(--texte);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;padding:11mm 16mm 0}
 
 /* ── l'en-tete : le nom, le poste, la disponibilite ── */
@@ -34,23 +34,19 @@ h1 span{color:var(--rouge)}
 
 /* ── le corps ── */
 main{flex:1;padding-top:5mm}
-section{margin-bottom:5.4mm}
+section{margin-bottom:6.5mm}
 h2{display:flex;align-items:center;gap:2.5mm;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:12.5pt;text-transform:uppercase;letter-spacing:.02em;color:var(--blanc);margin-bottom:2.4mm}
 h2::before{content:'';width:5mm;height:1mm;background:var(--rouge)}
 .profil{font-size:11pt;line-height:1.5;color:var(--blanc)}
-.ligne{display:grid;grid-template-columns:27mm 1fr;gap:5mm;padding:1.8mm 0;border-top:.3mm solid var(--filet)}
+.ligne{display:grid;grid-template-columns:27mm 1fr;gap:5mm;padding:2.6mm 0;border-top:.3mm solid var(--filet)}
 .ligne:first-of-type{border-top:0;padding-top:0}
 .date{font-size:9pt;color:var(--gris);padding-top:.5mm}
 h3{font-size:11pt;font-weight:600;color:var(--blanc);line-height:1.3}
 h3 .ou{font-weight:400;color:var(--gris)}
 ul{list-style:none;margin-top:1mm}
-li{padding-left:4mm;text-indent:-4mm}
+li{padding-left:4mm;text-indent:-4mm;margin-bottom:.5mm}
 li::before{content:'';display:inline-block;width:1.2mm;height:1.2mm;border-radius:50%;background:var(--gris);margin:0 2.8mm .45mm .6mm;vertical-align:middle}
-.projets{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm}
-.projets div{border-left:.6mm solid var(--rouge);padding-left:2.4mm}
-.projets b{display:block;font-size:9.8pt;font-weight:600;color:var(--blanc);line-height:1.25}
-.projets span{font-size:8.6pt;color:var(--gris)}
-.comp{display:grid;grid-template-columns:27mm 1fr;gap:5mm;padding:.7mm 0}
+.comp{display:grid;grid-template-columns:27mm 1fr;gap:5mm;padding:1.1mm 0}
 .comp dt{font-size:9pt;color:var(--gris)}
 .comp dd{color:var(--blanc)}
 
@@ -119,17 +115,6 @@ footer{display:flex;align-items:center;gap:6mm;margin:0 -16mm;padding:3.4mm 16mm
           <li>Contenus publicitaires pour les réseaux sociaux, idées créatives, benchmarks</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projets à voir</h2>
-    <div class="projets">
-      <div><b>Halloween</b><span>Talon Pointe · affiche</span></div>
-      <div><b>VOSS</b><span>Campagne photo</span></div>
-      <div><b>Uber</b><span>Campagne</span></div>
-      <div><b>Atol</b><span>Affiche</span></div>
-      <div><b>Five Guys</b><span>Série d'affiches</span></div>
     </div>
   </section>
 
