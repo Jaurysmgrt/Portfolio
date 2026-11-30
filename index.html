@@ -76,7 +76,7 @@ nav.compact{padding:.9rem 3rem}
 .burger.x span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .burger.x span:nth-child(2){opacity:0}
 .burger.x span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.nav-mob{display:flex;position:fixed;inset:0;background:var(--bg);z-index:490;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+.nav-mob{display:flex;position:fixed;inset:0;background:var(--bg);z-index:490;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:5rem 1.5rem 2rem;overflow-y:auto;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
 .nav-mob.open{opacity:1;pointer-events:auto;transform:scale(1)}
 .nav-mob .nm{opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 .nav-mob.open .nm{opacity:1;transform:none}
@@ -85,7 +85,8 @@ nav.compact{padding:.9rem 3rem}
 .nav-mob.open .nm:nth-child(3){transition-delay:.20s}
 .nav-mob.open .nm:nth-child(4){transition-delay:.26s}
 .nav-mob.open .nm:nth-child(5){transition-delay:.32s}
-.nav-mob a{font-family:'Anton',sans-serif;font-size:2.2rem;letter-spacing:.05em;color:var(--cream);text-decoration:none}
+.nav-mob a{font-family:'Anton',sans-serif;font-size:2rem;letter-spacing:.03em;color:var(--cream);text-decoration:none}
+.nav-mob a[download],.nav-mob a[target]{font-family:'IBM Plex Sans',sans-serif;font-size:1rem;font-weight:600;color:var(--muted)}
 .nav-mob a:hover{color:var(--red2)}
 
 /* HERO */
@@ -117,7 +118,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .hero-desc{font-size:.92rem;line-height:1.7;color:rgba(240,234,216,.4);max-width:380px}
 .hero-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.1em;text-decoration:none;padding:.7rem 2rem;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .hero-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
-.hero-scroll{position:absolute;bottom:4.5rem;right:3rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.hero-scroll{position:absolute;bottom:1.2rem;left:calc(50% - .6rem);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem}
 .hs-lbl{font-size:.52rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-lr}
 .hs-line{width:1px;height:44px;background:rgba(240,234,216,.12);overflow:hidden;position:relative}
 .hs-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--red2);animation:sc 2s ease-in-out infinite 3s}
@@ -222,7 +223,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .pp-barlogo{height:22px;width:auto;opacity:.9}
 .pp-wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
 .pp-head{margin-bottom:2.5rem}
-.pp-cat{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--red);color:#fff;display:inline-block;padding:.3rem .8rem;margin-bottom:1.2rem}
+.pp-cat{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--red);color:#fff;display:inline-block;padding:.3rem .8rem;margin-top:.6rem;margin-bottom:1.2rem}
 .pp-logo-big{height:42px;width:auto;margin-bottom:.8rem;display:block;text-decoration:none}
 .pp-title{font-family:'Anton',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);color:var(--cream);line-height:.98;letter-spacing:.01em}
 .pp-meta{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--border)}
@@ -400,6 +401,7 @@ footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-item
   .hero-col-r{flex-direction:row;justify-content:center;gap:2.5rem}
   .hstat{text-align:center}
 }
+@media(max-width:860px){.nav-links{display:none}.burger{display:flex}}
 @media(max-width:600px){
   nav{padding:1rem 1.5rem}nav.compact{padding:.9rem 1.5rem}
   .nav-links{display:none}.burger{display:flex}
@@ -656,10 +658,12 @@ body.loaded .hero-scroll{opacity:1;transform:none;transition-delay:.62s}
 .cmod-body{padding:2rem}
 .cmod-row{display:flex;align-items:center;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--border)}
 .cmod-row:last-child{border-bottom:none}
-.cmod-icon{width:40px;height:40px;background:rgba(200,40,26,.1);border:1px solid rgba(200,40,26,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+.cmod-icon{width:40px;height:40px;background:rgba(200,40,26,.1);border:1px solid rgba(200,40,26,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--cream)}
+.cmod-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cmod-info{display:flex;flex-direction:column;gap:.2rem;min-width:0}
-.cmod-label{font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,234,216,.35)}
-.cmod-val{font-size:.95rem;color:var(--cream);text-decoration:none;transition:color .2s;overflow-wrap:anywhere}
+.cmod-label{font-size:.72rem;font-weight:600;letter-spacing:.04em;color:rgba(240,234,216,.55)}
+.cmod-val{font-size:.95rem;color:var(--cream);text-decoration:none;transition:color .2s;overflow-wrap:normal}
+.cmod-mail{font-size:clamp(.8rem,3.6vw,.95rem)}
 a.cmod-val:hover{color:var(--red2)}
 .cmod-copy{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;cursor:pointer;transition:all .2s;flex-shrink:0}
 .cmod-copy:hover{border-color:var(--red2);color:var(--red2)}
@@ -1380,6 +1384,11 @@ body.avec-3d.loaded #ouverture .hero-rule,body.avec-3d.loaded #ouverture .hero-s
 .sel-lbl{font-family:'Anton',sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;color:var(--cream)}
 .sel-aide{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
 .sel-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+/* le titre de la piece passe devant la ligne d'horizon de l'arc : un fondu sombre derriere le texte */
+.sel-bas{position:relative}
+.sel-bas::before{content:'';position:absolute;left:-6vw;right:-6vw;top:-2.2rem;bottom:-7vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(6,7,10,0),rgba(6,7,10,.88) 38%,#06070a 70%)}
+@media(max-width:600px){.sel-bas{gap:1rem}.sel-t{font-size:clamp(1.7rem,9vw,2.4rem);overflow-wrap:anywhere}.sel-x{font-size:2.2rem}}
 .sel-fam{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--red2);margin-bottom:.6rem}
 .sel-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--chrome)}
 .sel-t{font-family:'Anton',sans-serif;font-size:clamp(2.4rem,7vw,6.5rem);line-height:.9;text-transform:uppercase;color:var(--cream);margin:.3rem 0}
@@ -2110,7 +2119,8 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 .recit.vivant:not(.arrive) .rc-tete,.recit.vivant:not(.arrive) .rc-barre,.recit.vivant:not(.arrive) .rc-fond{opacity:0}
 
 /* ═══ Retour d'usage, deuxieme passe ═══ */
-.rc-passer{margin-left:1.2rem;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--red2);padding-bottom:1px;opacity:.75;transition:opacity .2s}
+.rc-passer{margin-left:1.2rem;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--red2);padding-bottom:1px;opacity:.75;transition:opacity .2s;white-space:nowrap}
+@media(min-width:861px) and (max-width:1200px){.ch-logo-tp img{max-width:min(260px,30vw)}}
 .rc-passer:hover{opacity:1}
 /* le son ne recouvre plus rien sur ordinateur : il entre dans la barre */
 @media(min-width:861px){.nav-links .son{position:static!important;opacity:.8;margin:0;padding:.42rem .55rem;min-height:0}.nav-links .son .son-t{max-width:3rem}}
@@ -2427,17 +2437,12 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 </head>
 <body>
 
-<a class="skip" href="#portfolio">Aller aux projets</a>
+<a class="skip" href="#selection">Aller aux projets</a>
 
 
 
 
 
-<!-- le son : coupe par defaut, jamais impose -->
-<button class="son" id="son" aria-pressed="false" aria-label="Activer le son">
-  <span class="son-onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="son-t">Son</span>
-</button>
 <div id="chargement" aria-hidden="true"><div class="chg-in"><b>J<span>.</span>M</b><div class="chg-barre"><i></i></div><p>Pr&eacute;paration de l'exp&eacute;rience</p></div></div>
 <div id="loader">
   <div class="lo-sh lo-sh-t"></div>
@@ -2464,35 +2469,35 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
     </div>
     <div class="cmod-body">
       <div class="cmod-row"><a class="cmod-main cmod-link" href="mailto:maigretjaurys8@gmail.com">
-        <div class="cmod-icon">✉</div>
+        <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></div>
         <div class="cmod-info">
-          <span class="cmod-label">Email · appuyer pour ouvrir</span>
-          <span class="cmod-val">maigretjaurys8@gmail.com</span>
+          <span class="cmod-label">E-mail</span>
+          <span class="cmod-val cmod-mail">maigretjaurys8<wbr>@gmail.com</span>
         </div>
       </a><button class="cmod-copy" onclick="copyText('maigretjaurys8@gmail.com',this)">Copier</button></div>
       <div class="cmod-row"><a class="cmod-main cmod-link" href="tel:+33609977401">
-        <div class="cmod-icon">📞</div>
+        <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></div>
         <div class="cmod-info">
-          <span class="cmod-label">Téléphone · appuyer pour appeler</span>
-          <span class="cmod-val">06 09 97 74 01</span>
+          <span class="cmod-label">Téléphone</span>
+          <span class="cmod-val" style="white-space:nowrap">06 09 97 74 01</span>
         </div>
       </a><button class="cmod-copy" onclick="copyText('0609977401',this)">Copier</button></div>
       <div class="cmod-row"><a class="cmod-main cmod-link" href="CV-Jaurys-Maigret.pdf" download>
-        <div class="cmod-icon">↓</div>
+        <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></div>
         <div class="cmod-info">
           <span class="cmod-label">CV · PDF</span>
           <span class="cmod-val">Télécharger mon CV</span>
         </div>
       </a></div>
       <a class="cmod-row cmod-link" href="https://www.linkedin.com/in/jaurys-maigret" target="_blank" rel="noopener">
-        <div class="cmod-icon">in</div>
+        <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg></div>
         <div class="cmod-info">
-          <span class="cmod-label">LinkedIn · appuyer pour ouvrir</span>
+          <span class="cmod-label">LinkedIn</span>
           <span class="cmod-val">Jaurys Maigret →</span>
         </div>
       </a>
       <div class="cmod-row">
-        <div class="cmod-icon">📍</div>
+        <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div>
         <div class="cmod-info">
           <span class="cmod-label">Disponibilité</span>
           <span class="cmod-val" style="color:var(--red2)">Disponible dès maintenant · Paris &amp; Île-de-France</span>
@@ -2555,7 +2560,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
     <a href="#histoire">Mon histoire</a>
     <a href="#portfolio">Projets</a>
     <a href="#contact" class="nav-dispo" onclick="openContact(event)"><i></i>Recherche alternance</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <a href="#contact" class="nav-cta" onclick="openContact(event)">Contact</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMob"><span></span><span></span><span></span></button>
 </nav>
@@ -2563,7 +2568,9 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 <div class="nav-mob" id="navMob">
   <a href="#histoire" class="nm">Mon histoire</a>
   <a href="#portfolio" class="nm">Projets</a>
-  <a href="#contact" class="nm">Contact</a>
+  <a href="#contact" class="nm" onclick="openContact(event)">Contact</a>
+  <a href="CV-Jaurys-Maigret.pdf" class="nm" download>CV · PDF</a>
+  <a href="https://www.linkedin.com/in/jaurys-maigret" class="nm" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
 <!-- HERO -->
@@ -2591,7 +2598,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <div class="hn hn2"><span>MAIGRET</span></div>
     </div>
     <div class="hero-col-r">
-      <div class="hstat clin" data-clin="et toutes mes dents"><span class="hstat-n">22</span><span class="hstat-l">Ans</span></div>
+      <div class="hstat"><span class="hstat-n">22</span><span class="hstat-l">Ans</span></div>
       <div class="hstat"><span class="hstat-n">3</span><span class="hstat-l">Expériences</span></div>
       <div class="hstat"><span class="hstat-n">10+</span><span class="hstat-l">Projets</span></div>
     </div>
@@ -2746,7 +2753,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   <div class="colle">
     <canvas class="cv-3d" aria-hidden="true"></canvas>
     <div class="sel-couche">
-      <div class="sel-tete"><span class="sel-lbl clin" data-clin="les meilleurs, promis">Projets</span><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez l'image centrale pour l'ouvrir</span></div>
+      <div class="sel-tete"><span class="sel-lbl">Projets</span><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l'image centrale pour l'ouvrir</span></div>
       <div class="sel-bas">
         <div class="sel-info" aria-live="polite"><div class="sel-fam"></div><div class="sel-num"></div><div class="sel-t"></div><div class="sel-c"></div></div>
         <div class="sel-cpt"><div class="sel-x"></div><div class="sel-tot"></div></div>
@@ -2783,10 +2790,10 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 <div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, Pas besoin d'en faire trop" data-cat="Campagne d'affichage &middot; Burger" data-desc="Key visual : le burger seul, d&eacute;tour&eacute; sur blanc pur, pour la qualit&eacute; des ingr&eacute;dients."><img src="images/five-guys-produit.jpg" alt="Five Guys, affiche « Pas besoin d'en faire trop »" width="1600" height="2263" loading="lazy" decoding="async"><div class="brand-card" style="background:#d52027"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-logo"></div><div class="brand-count"><span>3</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Five Guys</div><span class="gal-cat">Campagne d'affichage &middot; Burger</span></div></div><span class="gal-num">F</span></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, L'hiver a du go&ucirc;t" data-cat="Campagne d'affichage &middot; Burger" data-desc="D&eacute;clinaison promotionnelle : l'offre saisonni&egrave;re, tenue par des gants d'hiver."><img src="images/five-guys-hiver.jpg" alt="Five Guys, affiche « L'hiver a du goût »" width="1600" height="2263" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, &Agrave; deux, c'est meilleur" data-cat="Campagne d'affichage &middot; Burger" data-desc="D&eacute;clinaison ambiance : deux mains qui trinquent, pour partager le moment."><img src="images/five-guys-partage.jpg" alt="Five Guys, affiche « À deux, c'est meilleur »" width="1600" height="2263" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="halloween" data-brand="Talon Pointe" data-title="Halloween chez Talon Pointe" data-cat="Shooting · Halloween">
+<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="halloween" data-brand="Talon Pointe" data-title="Halloween chez Talon Pointe" data-cat="Campagne vidéo · Halloween">
       <img src="images/halloween-talon-pointe.jpg" alt="Halloween" width="675" height="1200" loading="lazy" decoding="async">
       <div class="brand-card" style="background:#0d0d0b"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-card-logo" loading="lazy" decoding="async"></div>
-      <div class="brand-badge"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-logo" loading="lazy" decoding="async"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Halloween</div><span class="gal-cat">Shooting · Talon Pointe</span></div></div>
+      <div class="brand-badge"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-logo" loading="lazy" decoding="async"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Halloween</div><span class="gal-cat">Campagne vidéo · Talon Pointe</span></div></div>
       <span class="gal-num">H</span>
     </div>
 <div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Rio de Janeiro" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Rio de Janeiro."><img src="images/uber-rio-de-janeiro.jpg" alt="Uber Rio" width="1200" height="799" decoding="async"><div class="brand-card" style="background:#000000"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VYmVyPC90ZXh0Pjwvc3ZnPg==" alt="uber logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlViZXI8L3RleHQ+PC9zdmc+" alt="Uber logo" class="brand-logo"></div><div class="brand-count"><span>2</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">03</span></div>
@@ -2925,7 +2932,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 <footer>
   <span class="ft-logo">J.M.</span>
-  <span class="ft-copy clin" data-clin="aucun pixel n'a été maltraité">© 2026 · Jaurys Maigret</span>
+  <span class="ft-copy">© 2026 · Jaurys Maigret</span>
 </footer>
 </div><!-- /scene -->
 
@@ -3035,7 +3042,7 @@ burger.addEventListener('click',function(){
   burger.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
   document.body.style.overflow=open?'hidden':'';
 });
-document.querySelectorAll('.nm').forEach(function(a){a.addEventListener('click',function(){navMob.classList.remove('open');burger.classList.remove('x');document.body.style.overflow=''})});
+document.querySelectorAll('.nm').forEach(function(a){a.addEventListener('click',function(){navMob.classList.remove('open');burger.classList.remove('x');burger.setAttribute('aria-expanded','false');var c=document.getElementById('cmod');if(!(c&&c.classList.contains('on')))document.body.style.overflow=''})});
 
 // REVEAL
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08,rootMargin:'0px 0px -8% 0px'});
@@ -3253,9 +3260,9 @@ var CAMPAIGNS = {
   },
   halloween: {
     name: "Halloween chez Talon Pointe",
-    cat: "Shooting · Automobile · Halloween",
+    cat: "Campagne vidéo · Automobile · Halloween",
     logo: "images/logo-talon-pointe.svg",
-    meta: { "Type": "Shooting photo & vidéo", "Secteur": "Automobile / Luxe", "Année": "2025" },
+    meta: { "Type": "Campagne vidéo · photo des coulisses", "Secteur": "Automobile / Luxe", "Année": "2025" },
     brief: "Shooting photo et vidéo réalisé en alternance pour Talon Pointe autour d'une thématique Halloween. L'enjeu : créer des contenus percutants qui marient l'univers automobile premium de la marque avec une ambiance sombre et décalée. J'ai pris en charge le storyboard, la direction artistique du shooting (scénographie, ambiance visuelle, cadrage) et le montage des vidéos livrées pour les réseaux sociaux.",
     videos: [{src:"https://youtu.be/IUhv1eEnk74",poster:"images/videos/IUhv1eEnk74.webp",label:"Campagne",w:16,h:9}],
     posterSlots: 0,
@@ -3282,7 +3289,7 @@ function closeContact(){
 function copyText(txt,btn){
   navigator.clipboard.writeText(txt).then(function(){
     var orig=btn.textContent;
-    btn.textContent=Math.random()<.5?'✓ Copié, à vous':'✓ Dans la poche';
+    btn.textContent='✓ Copié';
     btn.classList.add('copied');
     setTimeout(function(){btn.textContent=orig;btn.classList.remove('copied')},2000);
   });
@@ -3831,96 +3838,7 @@ document.querySelectorAll('.gal-astro').forEach(function(el){
   verifie();
   [1200,3000,6000].forEach(function(t){setTimeout(verifie,t)});
 });
-// ═══ LE SON ═══
-// Synthetise, jamais charge. Coupe par defaut : personne ne doit etre
-// surpris par du son sur un portfolio. Le choix est retenu pour la visite.
-(function(){
-  var btn=document.getElementById('son'); if(!btn) return;
-  var S=null, on=false, charge=false;
-
-  function etat(v){
-    on=v; btn.setAttribute('aria-pressed', v?'true':'false');
-    btn.setAttribute('aria-label', v?'Couper le son':'Activer le son');
-    btn.querySelector('.son-t').textContent = v?'Son':'Son';
-    try{ localStorage.setItem('jm-son', v?'1':'0'); }catch(e){}
-  }
-
-  function brancher(){
-    // le survol d'une piece
-    document.querySelectorAll('#gallery .gal-item, .tzi').forEach(function(el){
-      el.addEventListener('click',function(){ if(on&&S) S.son.clac(); });
-    });
-    // les passages d'une zone a l'autre
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click',function(){ if(on&&S) S.son.balai(); });
-    });
-    // fermetures
-    ['lbx','ppBack','ppLbX','vmx','cmodX'].forEach(function(id){
-      var e=document.getElementById(id);
-      if(e) e.addEventListener('click',function(){ if(on&&S) S.son.clic(); });
-    });
-    charge=true;
-  }
-
-  window.__jmSon=function(nom){ if(on&&S&&S.son[nom]) S.son[nom](); };
-  window.__jmAttenuer=function(v){ if(S&&S.attenuer) S.attenuer(v); };
-  window.__jmMoteur=function(o){ if(on&&S&&S.moteur) S.moteur(o); };
-  window.__jmMoteurCoupe=function(){ if(S&&S.moteurCoupe) S.moteurCoupe(); };
-  window.__jmMoteurReel=function(m,o){ return !!(on&&S&&S.moteurReel&&S.moteurReel(m,o)); };
-
-  // ── la page bat avec la musique ──
-  // Chaque temps du morceau arrive ici : le point « disponible », le pouls
-  // et l'egaliseur du bouton son battent en mesure au lieu de tourner seuls.
-  var racine=document.documentElement, barres=btn.querySelectorAll('.son-onde i'), dernierTemps=0, tBat=0;
-  var sobreSon=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  window.addEventListener('jm-temps',function(e){
-    dernierTemps=Date.now();
-    racine.classList.add('musique');
-    if(sobreSon) return;
-    var fort=e.detail.temps===0;
-    racine.classList.remove('bat','bat-fort'); void racine.offsetWidth;
-    racine.classList.add(fort?'bat-fort':'bat');
-    clearTimeout(tBat); tBat=setTimeout(function(){ racine.classList.remove('bat','bat-fort'); },110);
-    barres.forEach(function(i,k){
-      i.style.transition='none'; i.style.height=(4+Math.random()*(fort?7:5)+(k===1||k===2?2:0))+'px';
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ i.style.transition='height .5s cubic-bezier(.2,.8,.3,1)'; i.style.height='3px'; }); });
-    });
-  });
-  setInterval(function(){ if(Date.now()-dernierTemps>1600) racine.classList.remove('musique'); },800);
-  btn.addEventListener('click',function(){
-    if(!S){
-      window.__sonLance=true;
-      import('./js/son.js?v=10').then(function(m){
-        S=m; m.allumer(); etat(true); if(!charge) brancher(); m.son.tension();
-      }).catch(function(){ btn.remove(); });
-      return;
-    }
-    if(on){ S.eteindre(); etat(false); }
-    else  { S.allumer(); etat(true); S.son.tic(); }
-  });
-
-  // on respecte le choix precedent, mais on attend un geste : les navigateurs
-  // n'autorisent pas le son avant une interaction, et c'est tres bien ainsi.
-  // le son fait partie de l'experience : il s'allume au premier geste du
-  // visiteur (clic, touche, toucher), sauf s'il l'a deja coupe. Les
-  // navigateurs n'autorisent pas le son avant un geste, et c'est tres bien.
-  var voulu=true;
-  try{ var choix=localStorage.getItem('jm-son'); voulu = choix==='1' || (choix===null && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches); }catch(e){}
-  // l'ambiance suit la vitesse de defilement
-  var yS=window.scrollY, vS=0;
-  setInterval(function(){ var y=window.scrollY; vS=Math.abs(y-yS)/120; yS=y; if(on&&S&&S.flux) S.flux(Math.min(1.2,vS*.6)); },100);
-  if(voulu){
-    var reveiller=function(e){
-      if(e && e.target && e.target.closest && e.target.closest('#son')) return;   // le bouton gere lui-meme
-      document.removeEventListener('pointerdown',reveiller);
-      document.removeEventListener('keydown',reveiller);
-      if(S || window.__sonLance) return; window.__sonLance=true;
-      import('./js/son.js?v=10').then(function(m){ if(S) return; S=m; m.allumer(); etat(true); if(!charge) brancher(); });
-    };
-    document.addEventListener('pointerdown',reveiller,{once:true});
-    document.addEventListener('touchstart',reveiller,{once:true,passive:true});
-  }
-})();
+// Le site est muet : pas de musique ni de bruitages (les videos gardent leur son).
 // ═══ LA LIGNE DIRECTRICE ═══
 // Un fil qui montre la structure du site et permet d'y sauter. Chaque saut
 // passe par un cut : le voile tombe, le trait de lumiere balaie, on arrive.
@@ -4452,36 +4370,6 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
 })();
 </script>
 <script>
-// ═══ Clins d'oeil ═══
-(function(){
-  // pour ceux qui ouvrent la console
-  try{ console.log('%cJ.M%c  Vous lisez le code ? On devrait travailler ensemble : https://jaurysmgrt.github.io/Portfolio/#contact',
-    'font:28px Anton,Impact,sans-serif;color:#fff;background:#d42a1b;padding:4px 10px','font:12px monospace;color:#d42a1b'); }catch(e){}
-  // l'onglet appelle quand on part
-  var titre=document.title;
-  document.addEventListener('visibilitychange',function(){ document.title=document.hidden?'Revenez, la suite s’écrit… — J.M':titre; });
-  // remonter tout en haut
-  var h=document.querySelector('.ft-haut'); if(h) h.addEventListener('click',function(){ if(window.__jmSon) window.__jmSon('tunnel'); h.textContent='Ascenseur, 0 étage… ↑'; setTimeout(function(){ h.textContent='Remonter ↑'; },2600); window.scrollTo({top:0,behavior:'smooth'}); });
-  // l'appel de phares de la 991
-  var v=document.querySelector('.ch-voiture');
-  if(v){ var nClic=0, tClic=0, bulle=document.createElement('span'); bulle.className='bulle-991'; bulle.setAttribute('aria-hidden','true'); v.appendChild(bulle);
-    v.addEventListener('click',function(){
-      var t=Date.now(); nClic = t-tClic<1500 ? nClic+1 : 1; tClic=t;
-      v.classList.remove('phares'); void v.offsetWidth; v.classList.add('phares'); if(window.__jmSon) window.__jmSon('phares');
-      if(nClic>=3){ nClic=0; if(window.__jmSon) window.__jmSon('klaxon');
-        bulle.textContent=['Pas sur la carrosserie !','Elle sort du lavage...','On regarde avec les yeux !'][Math.floor(Math.random()*3)];
-        bulle.classList.remove('vu'); void bulle.offsetWidth; bulle.classList.add('vu'); v.classList.remove('klaxon'); void v.offsetWidth; v.classList.add('klaxon'); }
-    }); }
-  // le hero : si on ne bouge pas, une petite invitation
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    var hint=document.createElement('div'); hint.className='hint-scroll'; hint.setAttribute('aria-hidden','true');
-    hint.innerHTML='Faites défiler, ça bouge<b>↓</b>'; document.body.appendChild(hint);
-    var minu=setTimeout(function(){ if(window.scrollY<40) hint.classList.add('vu'); },2800);
-    window.addEventListener('scroll',function f(){ if(window.scrollY>40){ clearTimeout(minu); hint.classList.remove('vu'); window.removeEventListener('scroll',f); } },{passive:true});
-  }
-})();
-</script>
-<script>
 // ═══ Encore des details ═══
 (function(){
   // page projet : la barre de lecture suit le defilement de la fiche
@@ -4489,19 +4377,6 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   if(pp&&lec) pp.addEventListener('scroll',function(){
     var m=pp.scrollHeight-pp.clientHeight; lec.style.setProperty('--lu',m>0?(pp.scrollTop/m).toFixed(3):0);
   },{passive:true});
-  // l'avion en papier : chaque clic sur un email s'envole vers le haut
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]'); if(!a||!document.body.animate) return;
-    var r=a.getBoundingClientRect(), x=r.left+r.width/2, y=r.top;
-    var av=document.createElement('div'); av.className='avion';
-    av.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M2 11.5 22 3l-6.5 18-3.6-7.2L2 11.5Z" fill="currentColor"/><path d="m11.9 13.8 3.6-6.3" stroke="#06070a" stroke-width="1.2"/></svg>';
-if(window.__jmSon) window.__jmSon('avion');
-    av.style.left=(x-17)+'px'; av.style.top=(y-17)+'px'; document.body.appendChild(av);
-    av.animate([{transform:'translate3d(0,0,0) rotate(0) scale(.6)',opacity:0},{transform:'translate3d(30px,-30px,0) rotate(-8deg) scale(1)',opacity:1,offset:.15},
-      {transform:'translate3d(160px,-140px,0) rotate(10deg)',offset:.55},{transform:'translate3d('+(innerWidth*.5)+'px,'+(-innerHeight*.7)+'px,0) rotate(-20deg) scale(.7)',opacity:0}],
-      {duration:1500,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=function(){ av.remove(); };
-  });
 })();
 </script>
 <script>
@@ -4629,44 +4504,8 @@ if(window.__jmSon) window.__jmSon('avion');
 })();
 </script>
 <script>
-// ═══ Clins d'oeil disperses ═══
-(function(){
-  var S=function(n){ if(window.__jmSon) window.__jmSon(n); };
-  var m=document.createElement('div'); m.className='murmure'; m.setAttribute('role','status'); document.body.appendChild(m);
-  var mt=0; function dire(t,ms){ m.textContent=t; m.classList.add('vu'); clearTimeout(mt); mt=setTimeout(function(){ m.classList.remove('vu'); },ms||3200); }
-  // le point rouge du logo
-  var pt=document.querySelector('.nav-logo span');
-  if(pt) document.querySelector('.nav-logo').addEventListener('dblclick',function(e){ e.preventDefault(); pt.classList.remove('roule'); void pt.offsetWidth; pt.classList.add('roule'); S('chute'); });
-  // inactif 40 s : une petite phrase, une seule fois
-  var dit=false, idle=0;
-  function reveil(){ clearTimeout(idle); if(!dit) idle=setTimeout(function(){ if(document.hidden) return; dit=true; dire('Toujours là ? Je peux attendre. Je cherche une alternance, la patience je connais.',4200); },40000); }
-  ['scroll','pointermove','keydown','touchstart'].forEach(function(ev){ addEventListener(ev,reveil,{passive:true}); }); reveil();
-  // Echap sans rien a fermer
-  addEventListener('keydown',function(e){
-    if(e.key!=='Escape') return;
-    // (ecoute en capture : on voit la fenetre encore ouverte)
-    var ouvert=document.querySelector('.pp.on,.cmod.on,.lb.on,.vmodal[style*="flex"],.nav-mob.open');
-    if(!ouvert) dire('Échap ? Il n’y a rien à fermer… restez un peu.',2600);
-  },true);
-  // tout en bas de la page, la premiere fois
-  var fin=false; addEventListener('scroll',function(){
-    if(!fin && innerHeight+scrollY>=document.documentElement.scrollHeight-4){ fin=true; dire('Vous êtes allé jusqu’au bout. Ça, c’est un vrai recruteur.',3600); }
-  },{passive:true});
-  // « Me contacter » : si on hesite au survol
-  var bt=document.getElementById('ctaContact');
-  if(bt){ var orig=bt.textContent, h=0;
-    bt.addEventListener('pointerenter',function(){ h=setTimeout(function(){ bt.textContent='Allez, on se lance →'; },1800); });
-    bt.addEventListener('pointerleave',function(){ clearTimeout(h); bt.textContent=orig; }); }
-  // le point final du titre contact
-  setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length && l[l.length-1].textContent==='.') l[l.length-1].classList.add('point'); },300);
-})();
-</script>
-<script>
-(function(){
-  if(!matchMedia('(min-width:861px)').matches) return;
-  var son=document.getElementById('son'), nl=document.querySelector('.nav-links'), d=nl&&nl.querySelector('.nav-dispo');
-  if(son&&nl) nl.insertBefore(son,d||nl.firstChild);
-})();
+// le point final du titre contact
+setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length && l[l.length-1].textContent==='.') l[l.length-1].classList.add('point'); },300);
 </script>
 <script>
 // Les textes de l'histoire sont decoupes (lettres ou mots), sans jamais casser un mot en fin de ligne

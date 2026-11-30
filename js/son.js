@@ -93,7 +93,6 @@ function creer() {
   sub.connect(subGain); subGain.connect(sec);
   sub.start();
 
-  creerMusique();
   boucle();
 }
 
@@ -104,10 +103,10 @@ function boucle() {
   if (actif && airGain) {
     const v = Math.min(1, vitesseLisse);
     const t = ctx.currentTime;
-    airGain.gain.setTargetAtTime(v * 0.09, t, 0.25);
+    airGain.gain.setTargetAtTime(0, t, 0.25);
     airFiltre.frequency.setTargetAtTime(300 + v * 1250, t, 0.14);
     airFiltre.Q.setTargetAtTime(0.42 + v * 0.5, t, 0.2);
-    subGain.gain.setTargetAtTime(v * 0.02, t, 0.4);
+    subGain.gain.setTargetAtTime(0, t, 0.4);
     // la musique s'ouvre quand on bouge : nappes plus claires, charleston plus present
     if (nappeFiltre) {
       nappeFiltre.frequency.setTargetAtTime(780 + v * 2100, t, 0.6);
@@ -507,7 +506,7 @@ export function musique(v) {
   else if (ctx && musVol) { const t = ctx.currentTime; musVol.gain.cancelScheduledValues(t);
     musVol.gain.setValueAtTime(musVol.gain.value, t); musVol.gain.linearRampToValueAtTime(0, t + 0.8); }
 }
-try { musiqueVoulue = localStorage.getItem('jm-musique') !== '0'; } catch (e) {}
+musiqueVoulue = false;   // plus de musique : le site est muet, l'appartement n'a que deux sons
 
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -799,7 +798,7 @@ export function obturateur(retour = true) {
   if (!obtBuf) obtBuf = tamponObturateur();
   const s = ctx.createBufferSource(); s.buffer = obtBuf; if (!retour) s.playbackRate.value = 1;
   const g = ctx.createGain(); g.gain.value = 1.15; s.connect(g); g.connect(sec);
-  const e = ctx.createGain(); e.gain.value = 0.35; g.connect(e); e.connect(versEcho); s.start();
+  const e = ctx.createGain(); e.gain.value = 0.06; g.connect(e); e.connect(versEcho); s.start();
 }
 
 export function allumer() {

@@ -25,7 +25,9 @@ const TEL = '06 09 97 74 01';
 
 // le son, s'il est demande : synthetise, jamais charge
 let SON = null;
-function bruitage(nom) { if (SON && SON.estActif() && SON.son[nom]) SON.son[nom](); }
+// seuls sons gardes : le declencheur (et le moteur, joue a part) ; tout le reste se tait
+const SONS = new Set(['obturateur']);
+function bruitage(nom) { if (SONS.has(nom) && SON && SON.estActif() && SON.son[nom]) SON.son[nom](); }
 
 export async function demarrer(opts = {}) {
   const cv = document.getElementById('veine');
@@ -51,27 +53,18 @@ export async function demarrer(opts = {}) {
   const PETIT = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
   const TACTILE = matchMedia('(pointer:coarse)').matches;
 
-  // ── le son ──
+  // ── le son : coupe par defaut, toujours. Deux sons seulement, le moteur de la 991 et le declencheur photo ──
   (function brancherSon() {
     const btn = document.getElementById('son');
     if (!btn) return;
     let on = false;
-    const etat = v => { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false');
-      try { localStorage.setItem('jm-son', v ? '1' : '0'); } catch (e) {} };
-    const charger = () => import('./son.js?v=10').then(m => { SON = m; m.allumer(); etat(true); m.son.tension(); });
+    const etat = v => { on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.setAttribute('aria-label', v ? 'Couper le son' : 'Activer le son');
+      const t = btn.querySelector('.son-t'); if (t) t.textContent = v ? 'Son activé' : 'Son coupé'; };
+    etat(false);
     btn.addEventListener('click', () => {
-      if (!SON) return charger();
-      if (on) { SON.eteindre(); etat(false); } else { SON.allumer(); etat(true); SON.son.tic(); }
+      if (!SON) return import('./son.js?v=11').then(m => { SON = m; m.musique && m.musique(false); m.allumer(); etat(true); });
+      if (on) { SON.eteindre(); etat(false); } else { SON.allumer(); etat(true); }
     });
-    let voulu = false;
-    try { voulu = localStorage.getItem('jm-son') === '1'; } catch (e) {}
-    if (voulu) {
-      const reveil = () => { document.removeEventListener('pointerdown', reveil);
-        document.removeEventListener('keydown', reveil);
-        import('./son.js?v=10').then(m => { SON = m; m.allumer(); etat(true); }); };
-      document.addEventListener('pointerdown', reveil, { once: true });
-      document.addEventListener('keydown', reveil, { once: true });
-    }
   })();
 
   // ── l'atelier bat avec la musique : le neon et les ampoules respirent ──
@@ -304,7 +297,7 @@ export async function demarrer(opts = {}) {
   function mur(x, z, ry) { const G = new THREE.Group(); G.position.set(x, 0, z); G.rotation.y = ry; monde.add(G); return G; }
   function cadre(G, u, v, p, hMax, wMax, opts = {}) {
     let h = hMax, w = h * p.w / p.h; if (w > wMax) { w = wMax; h = w * p.h / p.w; }
-    const pp = opts.sansPP ? 0 : Math.min(w, h) * 0.1, bord = opts.bord || 0.022;
+    const pp = opts.sansPP ? 0 : (opts.pp || 0.06), bord = opts.bord || 0.022;
     const F = new THREE.Group(); F.position.set(u, v, 0.004); G.add(F);
     const W = w + pp * 2, H = h + pp * 2;
     const om = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.14, H + 0.16), matOmbre.clone()); om.material.opacity = 0.32; om.position.set(0.012, -0.03, 0.001); F.add(om);
@@ -333,10 +326,9 @@ export async function demarrer(opts = {}) {
   const pHall = Object.assign({}, prim('halloween'), { cat: 'Campagne vidéo · Talon Pointe · coulisses',
     desc: 'Les coulisses de la campagne vidéo Halloween, tournée en alternance pour Talon Pointe : la préparation du décor et de la mise en scène.',
     video: 'https://youtu.be/IUhv1eEnk74' });
-  const idHall = oeuvre(pHall, cadre(murBlanc, 16.1, 1.55, prim('halloween'), 1.42, 0.9));
-  const idAtol = oeuvre(prim('atol'), cadre(murBois, 17.38, 1.58, prim('atol'), 0.84, 0.6));
-  const idVossRue = oeuvre(piece(/voss-rue/), cadre(murBois, 14.92, 1.62, piece(/voss-rue/), 0.66, 0.5));
-  const idFive = oeuvre(prim('fiveguys'), cadre(murBois, 14.2, 1.58, prim('fiveguys'), 0.6, 0.45));
+  const idHall = oeuvre(pHall, cadre(murBlanc, 16.1, 1.58, prim('halloween'), 1.36, 0.9));
+  const idAtol = oeuvre(prim('atol'), cadre(murBois, 17.3, 1.58, prim('atol'), 0.84, 0.6));
+  const idVossRue = oeuvre(piece(/voss-rue/), cadre(murBois, 14.9, 1.58, piece(/voss-rue/), 0.84, 0.62));
   // un tapis de laine, bord rouge : il pose le coin bureau
   const texTapis = toile(1024, 640, (g, w, h) => { g.fillStyle = '#b9ab98'; g.fillRect(0, 0, w, h);
     for (let k = 0; k < 26000; k++) { const v = 140 + Math.random() * 60; g.fillStyle = `rgba(${v},${v - 10},${v - 24},.35)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
@@ -376,15 +368,14 @@ export async function demarrer(opts = {}) {
   poser('Pothos', 30.05, Y[4], FOND, 0.4, 1, o => surEtagere(o, 30.05, Y[4], { h: 0.27 }));
   // a hauteur d'yeux : la 991, comme celle de Talon Pointe ; la manette dans la petite case
   const idVoiture = oeuvre({ titre: 'La 991 de Talon Pointe', cat: 'Alternance · concession de véhicules de luxe',
-    desc: "Chargé de communication en alternance chez Talon Pointe : photo, vidéo, storyboards, réseaux sociaux et storytelling pour une concession de véhicules de luxe. Cliquez sur la miniature pour l'entendre.",
-    groupe: 'halloween', src: prim('halloween').src }, new THREE.Object3D());
+    desc: "Chargé de communication en alternance chez Talon Pointe : photo, vidéo, storyboards, réseaux sociaux et storytelling pour une concession de véhicules de luxe. Avec le son activé, cliquez sur la miniature pour entendre le moteur." }, new THREE.Object3D());
   poser('Porsche991', 29.98, Y[2], FOND, 0, 1, o => { aTaille(o, { w: 0.26 }); const t = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
     if (t.z > t.x) o.rotation.y = Math.PI / 2 + 0.25; else o.rotation.y = 0.25;
     surEtagere(o, 29.98, Y[2], { w: 0.26 });
     o.traverse(m => { if (m.isMesh) cliquable(m, 'La 991 de Talon Pointe', 'Clic · démarrer le moteur', () => { demarrage(); ouvrirFiche(idVoiture); }); }); });
   ombreSol(29.98, -17.84, 0.34, 0.12, 0.35, Y[2]);
-  poser('Manette', 30.6, Y[2], FOND, 0, 1, o => { aTaille(o, { w: 0.15 }); const t = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
-    if (t.z > t.x) o.rotation.y = Math.PI / 2; surEtagere(o, 30.6, Y[2], { w: 0.15 });
+  poser('Manette', 30.45, Y[4], FOND, 0, 1, o => { aTaille(o, { w: 0.15 }); const t = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
+    if (t.z > t.x) o.rotation.y = Math.PI / 2; surEtagere(o, 30.45, Y[4], { w: 0.15 });
     o.traverse(m => { if (m.isMesh) cliquable(m, 'La manette', 'Une partie, entre deux montages', () => bruitage('touche')); }); });
   // au-dessus : deux beaux livres, une tasse ; le jeu du moment dans la petite case (un clin d'oeil)
   { const t = peint(420, 540, '#111214', (g, w, h) => { g.fillStyle = '#fff'; g.font = '96px Anton, sans-serif'; g.fillText('911', 30, h - 60); g.font = '500 22px "IBM Plex Mono", monospace'; g.fillText('PORSCHE', 34, h - 26); });
@@ -394,7 +385,7 @@ export async function demarrer(opts = {}) {
   poser('Tasse', 30.26, Y[3], FOND, -0.6, 1, o => surEtagere(o, 30.26, Y[3], { h: 0.09 }));
   { const t = toile(256, 320, (g, w, h) => { g.fillStyle = '#1b3fae'; g.fillRect(0, 0, w, h); });
     const im = new Image(); im.onload = () => { const g = t.image.getContext('2d'); g.drawImage(im, 0, 34, 256, 286); g.fillStyle = '#1b3fae'; g.fillRect(0, 0, 256, 34); g.fillStyle = '#fff'; g.font = '600 18px "IBM Plex Sans", sans-serif'; g.fillText('PS5', 14, 24); t.needsUpdate = true; }; im.src = 'images/appart/gta-vi.webp';
-    const b = appuye(0.135, 0.17, 0.014, [matB(0x1b3fae, 0.4), matB(0x1b3fae, 0.4), matB(0xffffff, 0.4), matB(0xffffff, 0.4), new THREE.MeshStandardMaterial({ map: t, roughness: 0.3 }), matB(0x111111, 0.5)], 30.6, Y[3]);
+    const b = appuye(0.135, 0.17, 0.014, [matB(0x1b3fae, 0.4), matB(0x1b3fae, 0.4), matB(0xffffff, 0.4), matB(0xffffff, 0.4), new THREE.MeshStandardMaterial({ map: t, roughness: 0.3 }), matB(0x111111, 0.5)], 30.58, Y[2]);
     cliquable(b, 'GTA VI', 'Le jeu du moment', () => bruitage('touche')); }
   // plus bas : ses campagnes, rangees comme des pochettes de vinyles
   const idsPochettes = [];
@@ -452,7 +443,7 @@ export async function demarrer(opts = {}) {
   });
   poser('ChaiseEames', xB + 0.1, 0, -16.45, Math.PI - 0.25, 1, o => aTaille(o, { h: 0.86 }));
   ombreSol(xB + 0.1, -16.45, 0.75, 0.75, 0.4);
-  poser('Setup', 29.25, 0, -17.35, 0, 1, o => aTaille(o, { h: 0.48 }));
+  poser('Setup', 29.42, 0, -17.3, 0, 1, o => aTaille(o, { h: 0.48 }));
   // le mood board au-dessus des ecrans : liege, tirages epingles, nuancier, post-it
   const texBoard = toile(1600, 700, (g, w, h) => { g.fillStyle = '#b98a5e'; g.fillRect(0, 0, w, h); for (let k = 0; k < 9000; k++) { g.fillStyle = `rgba(${90 + hasard(k) * 60},${55 + hasard(k * 1.7) * 40},30,.35)`; g.fillRect(hasard(k * 2.3) * w, hasard(k * 3.1) * h, 2, 2); } });
   const boardImgs = [piece(/voss-ciel/), prim('atol'), autos[1], nuits[3], prim('fiveguys'), prim('uber')].filter(Boolean).map(p => image(p.src));
@@ -461,7 +452,7 @@ export async function demarrer(opts = {}) {
       g.save(); g.translate(x + 95, y + 130); g.rotate((k % 3 - 1) * 0.06); g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; g.fillRect(-im.naturalWidth * r / 2 - 8, -im.naturalHeight * r / 2 - 8, im.naturalWidth * r + 16, im.naturalHeight * r + 16); g.shadowBlur = 0;
       g.drawImage(im, -im.naturalWidth * r / 2, -im.naturalHeight * r / 2, im.naturalWidth * r, im.naturalHeight * r); g.fillStyle = '#d42a1b'; g.beginPath(); g.arc(0, -im.naturalHeight * r / 2 + 6, 9, 0, 7); g.fill(); g.restore(); });
     ['#d42a1b', '#ff4433', '#0b0e13', '#f2f0eb', '#e8a33d'].forEach((c, k) => { g.fillStyle = c; g.fillRect(1320, 60 + k * 62, 220, 52); });
-    g.fillStyle = '#f7e36b'; g.save(); g.translate(1300, 420); g.rotate(-0.05); g.fillRect(0, 0, 240, 170); g.fillStyle = '#333'; g.font = '30px "IBM Plex Sans", sans-serif'; g.fillText('idée > esthétique', 18, 64); g.fillText('puis le détail', 18, 110); g.restore();
+    g.fillStyle = '#f7e36b'; g.save(); g.translate(1300, 420); g.rotate(-0.05); g.fillRect(0, 0, 240, 170); g.fillStyle = '#333'; g.font = '24px "IBM Plex Sans", sans-serif'; g.fillText('idée > esthétique', 18, 64); g.fillText('puis le détail', 18, 110); g.restore();
     g.fillStyle = '#fff'; g.save(); g.translate(360, 520); g.rotate(0.03); g.fillRect(0, 0, 600, 130); g.fillStyle = '#d42a1b'; g.font = '66px Anton, sans-serif'; g.fillText('DIRECTION ARTISTIQUE', 24, 92); g.restore();
     texBoard.needsUpdate = true; };
   boardImgs.forEach(im => im.addEventListener('load', peindreBoard));
@@ -500,25 +491,25 @@ export async function demarrer(opts = {}) {
   voss.traverse(m => { if (m.isMesh) cliquable(m, 'Le shooting VOSS', 'Clic · déclencher le flash', () => { declencher(); ouvrirFiche(idVossP); }); });
   // la boite a lumiere et le flash, tournes vers le sujet
   const viser = (x, z) => Math.atan2(xV - x, zS - z);
-  poser('Softbox', 32.05, 0, -18.55, viser(32.05, -18.55) + 0.25, 1, o => aTaille(o, { h: 1.85 }));
+  poser('Softbox', 31.78, 0, -18.68, viser(31.78, -18.68) + 0.15, 1, o => aTaille(o, { h: 1.8 }));
   poser('FlashStudio', 31.8, 0, -15.75, viser(31.8, -15.75), 1, o => aTaille(o, { h: 1.75 }));
-  ombreSol(32.05, -18.55, 0.8, 0.8, 0.4); ombreSol(31.8, -15.75, 0.8, 0.8, 0.4);
+  ombreSol(31.78, -18.68, 0.8, 0.8, 0.4); ombreSol(31.8, -15.75, 0.8, 0.8, 0.4);
   // le Pentax sur son trepied, face au sujet
   poser('Trepied', 33.55, 0, zS, 0, 1, o => { const b = aTaille(o, { h: 1.25 });
-    poser('Pentax', 33.55, b.max.y - 0.062, zS, -Math.PI / 2, 1, p => { aTaille(p, { w: 0.22 });
+    poser('Pentax', 33.55, b.max.y, zS, -Math.PI / 2, 1, p => { const bp = aTaille(p, { w: 0.22 }); p.position.y += b.max.y - 0.004 - bp.min.y; p.updateMatrixWorld(true);
       [o, p].forEach(x => x.traverse(m => { if (m.isMesh) cliquable(m, 'Mon Pentax', 'Clic · déclencher', () => { declencher(); ouvrirFiche(idVossP); }); })); }); });
   ombreSol(33.55, zS, 0.9, 0.9, 0.35);
   // tout en haut du mur de bois, sous la double hauteur : Rio, en grand
   const murHaut = mur(31.27, 0, Math.PI / 2);           // u = -z
-  const idUber = oeuvre(prim('uber'), cadre(murHaut, -zS, 3.95, prim('uber'), 1.1, 1.7));
+  const idUber = oeuvre(prim('uber'), cadre(murHaut, -zS, 3.55, prim('uber'), 1.0, 1.6));
   // le fil de tirages devant la baie : ses photos, a contre-jour
   const idsFil = [], idsNuit = [];
   { const zF = -18.8, yF = 2.25, x0 = 31.55, x1 = 34.45;
     const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, x1 - x0 + 0.2, 6), mat(0x222222, 0.6)); fil.rotation.z = Math.PI / 2; fil.position.set((x0 + x1) / 2, yF, zF); monde.add(fil);
     const tirages = nuits.concat([autos[2], autos[4], autos[0]]).filter(Boolean);
-    tirages.forEach((p, k) => { const w = 0.27, h = w * p.h / p.w, x = x0 + 0.17 + k * (x1 - x0 - 0.34) / (tirages.length - 1);
-      const t = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.02, h + 0.02), new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.9, side: THREE.DoubleSide })); t.position.set(x, yF - h / 2 - 0.025, zF); t.rotation.z = (k % 2 ? 1 : -1) * 0.03; monde.add(t);
-      const im = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture(p.src), roughness: 0.5, emissive: 0xffffff, emissiveIntensity: 0.35 })); im.material.emissiveMap = im.material.map; im.position.z = 0.001; t.add(im);
+    tirages.forEach((p, k) => { const w = 0.34, h = w * p.h / p.w, x = x0 + 0.17 + k * (x1 - x0 - 0.34) / (tirages.length - 1);
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.02, h + 0.02), new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.9, side: THREE.DoubleSide })); t.position.set(x, yF - h / 2 - 0.025, zF);  monde.add(t);
+      const im = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture(p.src), roughness: 0.5, emissive: 0xffffff, emissiveIntensity: 0.6 })); im.material.emissiveMap = im.material.map; im.position.z = 0.001; t.add(im);
       boite(0.016, 0.055, 0.01, mat(0xc9a36a, 0.6), x, yF, zF + 0.004);
       const id = oeuvre(Object.assign({}, p), im); idsFil.push(id); if (/nuit-/.test(p.src)) idsNuit.push(id); }); }
 
@@ -531,7 +522,7 @@ export async function demarrer(opts = {}) {
     g.textAlign = 'center'; const cx = w * 0.53;
     g.fillStyle = '#141414'; g.font = '500 26px "IBM Plex Mono", monospace'; g.fillText('JAURYS MAIGRET', cx, 200); g.fillStyle = '#6b6259'; g.fillText('direction artistique', cx, 238);
     g.fillStyle = '#d42a1b'; g.fillRect(cx - 40, 290, 80, 6);
-    g.font = '118px Anton, sans-serif'; g.fillText('EN', cx, 450); g.fillText('ALTER-', cx, 580); g.fillText('NANCE', cx, 710);
+    g.font = '104px Anton, sans-serif'; g.fillText('EN', cx, 500); g.fillText('ALTERNANCE', cx, 630);
     g.fillStyle = '#141414'; g.font = '500 24px "IBM Plex Mono", monospace'; g.fillText('disponible · Paris', cx, 800); });
   poser('standing_picture_frame_01', 32.95, yI, zI + 0.02, Math.PI / 2, 1, o => { aTaille(o, { h: 0.36 });
     o.traverse(m => { if (!m.isMesh) return; const n = m.material && m.material.name || '';
@@ -554,10 +545,9 @@ export async function demarrer(opts = {}) {
   function devoiler() {}
   let demarre = 0;
   function demarrage() {
-    if (!SON || !SON.estActif() || !SON.moteur) { bruitage('klaxon'); return; }
+    if (!SON || !SON.estActif() || !SON.moteur) return;
     if (demarre) return;
     if (SON.moteurReel && SON.moteurReel('demarrage', { pan: 0.3 })) { demarre = 1; setTimeout(() => { demarre = 0; }, 9300); return; }
-    bruitage('klaxon');
   }
   let miroir = null;
 
@@ -567,11 +557,11 @@ export async function demarrer(opts = {}) {
   // six arrets, dans l'ordre de la maison : on entre, on regarde, on avance
   const arrets = [
     { cam: V(30.5, 1.62, -13.75), vise: V(28.6, 1.3, -17.5), ids: [], nom: 'Bienvenue', sous: 'Le salon · faites défiler pour avancer' },
-    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur un cadre pour l’ouvrir' },
+    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue], nom: 'Mes campagnes', sous: 'Cliquez sur un cadre pour l’ouvrir' },
     { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
-    { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.15, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
-    { cam: V(32.9, 1.62, -16.2), vise: V(33.0, 1.9, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
-    { cam: V(32.6, 1.62, -16.0), vise: V(32.65, 0.95, -14.15), ids: [], nom: 'Me contacter', sous: 'Le CV, le téléphone, et un mail en un clic', fin: true },
+    { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.45, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
+    { cam: V(33.0, 1.7, -17.0), vise: V(33.0, 1.95, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
+    { cam: V(32.85, 1.45, -15.45), vise: V(32.85, 1.0, -14.2), ids: [], nom: 'Me contacter', sous: 'Le CV, le téléphone, et un mail en un clic', fin: true },
   ];
   const STATIONS = [];
   arrets.forEach((a, i) => STATIONS.push({ nom: a.nom, i }));
@@ -660,7 +650,6 @@ export async function demarrer(opts = {}) {
     setTimeout(() => bruitage('tampon'), 520);
     arreterVisite();
   }
-  $('billetX').addEventListener('click', () => { elBillet.classList.remove('on'); elBillet.setAttribute('aria-hidden', 'true'); });
 
   // ── la fiche ──
   let ouverte = null;
@@ -675,7 +664,7 @@ export async function demarrer(opts = {}) {
       const im = document.createElement('img'); im.src = q.src; im.alt = q.titre || ''; im.loading = 'lazy'; vis.appendChild(im); });
     const go = $('ficheGo');
     if (p.video) { go.href = p.video; go.target = '_blank'; go.rel = 'noopener'; go.textContent = 'Voir la vidéo ↗'; }
-    else { go.href = p.groupe ? 'index.html#p-' + p.groupe : 'index.html#portfolio'; go.removeAttribute('target'); go.textContent = 'Voir la fiche complète →'; }
+    else { go.href = p.groupe ? 'index.html#p-' + p.groupe : 'index.html#selection'; go.removeAttribute('target'); go.textContent = 'Voir la fiche complète →'; }
     elFiche.classList.add('on'); elFiche.setAttribute('aria-hidden', 'false'); document.body.classList.add('fiche-ouverte');
   }
   function fermerFiche() {
@@ -747,12 +736,12 @@ export async function demarrer(opts = {}) {
   // ── la visite automatique ──
   let visite = null;
   function arreterVisite() { if (!visite) return; clearTimeout(visite); visite = null;
-    if (elVisite) { elVisite.setAttribute('aria-pressed', 'false'); elVisite.innerHTML = '&#9654; Visite auto'; } }
-  function etape() { if (Math.round(sCible) >= N - 1) { arreterVisite(); return; } allerA(Math.round(sCible) + 1); visite = setTimeout(etape, 7500); }
+    if (elVisite) { elVisite.setAttribute('aria-pressed', 'false'); elVisite.textContent = 'Visite guidée'; } }
+  function etape() { if (Math.round(sCible) >= N - 1) { arreterVisite(); return; } allerA(Math.round(sCible) + 1); visite = setTimeout(etape, 11500); }
   if (elVisite) {
-    elVisite.innerHTML = '&#9654; Visite auto';
+    elVisite.textContent = 'Visite guidée';
     elVisite.addEventListener('click', e => { e.stopPropagation(); if (visite) { arreterVisite(); return; }
-      elVisite.setAttribute('aria-pressed', 'true'); elVisite.innerHTML = '&#9632; Arr&ecirc;ter'; visite = setTimeout(etape, 300); });
+      elVisite.setAttribute('aria-pressed', 'true'); elVisite.textContent = 'Arrêter la visite'; visite = setTimeout(etape, 300); });
   }
 
   // ═══════════ la boucle ═══════════
@@ -835,7 +824,6 @@ export async function demarrer(opts = {}) {
       a.ids.forEach(vue);
       if (a.studio) setTimeout(declencher, 400);
       if (a.voiture) setTimeout(devoiler, 300);
-      if (a.fin) setTimeout(montrerBillet, 1500);
     }
     if (trajet || arretProj !== Math.round(s)) { placerProjecteurs(s); arretProj = Math.round(s); }
     // le lieu ou l'on est
