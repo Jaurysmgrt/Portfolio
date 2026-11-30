@@ -329,8 +329,11 @@ export async function demarrer(opts = {}) {
   // le grand tirage remplace le tableau du panneau blanc ; les autres, sur les panneaux de bois
   const murBlanc = mur(27.19, 0, Math.PI / 2);           // u = -z
   const murBois = mur(27.105, 0, Math.PI / 2);
-  // le grand cadre : l'affiche Halloween de Talon Pointe, son travail en alternance
-  const idHall = oeuvre(prim('halloween'), cadre(murBlanc, 16.1, 1.55, prim('halloween'), 1.42, 0.9));
+  // le grand cadre : les coulisses de la campagne video Halloween tournee pour Talon Pointe, en alternance
+  const pHall = Object.assign({}, prim('halloween'), { cat: 'Campagne vidéo · Talon Pointe · coulisses',
+    desc: 'Les coulisses de la campagne vidéo Halloween, tournée en alternance pour Talon Pointe : la préparation du décor et de la mise en scène.',
+    video: 'https://youtu.be/IUhv1eEnk74' });
+  const idHall = oeuvre(pHall, cadre(murBlanc, 16.1, 1.55, prim('halloween'), 1.42, 0.9));
   const idAtol = oeuvre(prim('atol'), cadre(murBois, 17.38, 1.58, prim('atol'), 0.84, 0.6));
   const idVossRue = oeuvre(piece(/voss-rue/), cadre(murBois, 14.92, 1.62, piece(/voss-rue/), 0.66, 0.5));
   const idFive = oeuvre(prim('fiveguys'), cadre(murBois, 14.2, 1.58, prim('fiveguys'), 0.6, 0.45));
@@ -423,7 +426,7 @@ export async function demarrer(opts = {}) {
       g.fillStyle = '#161618'; g.fillRect(0, 640, W, 260); const cols = ['#5b8def', '#e8a33d', '#53b67a', '#c4588a', '#8a6be0'];
       for (let piste = 0; piste < 5; piste++) { let x = 120, n = 0; while (x < W - 60) { const l = 80 + hasard(piste * 31 + n++) * 260; g.fillStyle = cols[(piste + Math.floor(x / 300)) % 5]; g.globalAlpha = 0.85; g.fillRect(x, 660 + piste * 44, l - 6, 36); x += l; } }
       g.globalAlpha = 1; g.fillStyle = '#ff3b30'; g.fillRect(900 + vCourante * 120, 640, 3, 260); eC.needsUpdate = true; }
-    // Photoshop : son affiche Halloween
+    // Photoshop : une photo des coulisses du tournage Halloween
     { const g = eG.image.getContext('2d'), W = 1600, H = 900; g.fillStyle = '#2b2b2b'; g.fillRect(0, 0, W, H); g.fillStyle = '#1e1e1e'; g.fillRect(0, 0, 60, H); g.fillStyle = '#31a8ff'; g.font = '600 26px "IBM Plex Sans", sans-serif'; g.fillText('Ps', 12, 34);
       g.fillStyle = '#464646'; g.fillRect(80, 60, 1180, 820); couvre(g, imPs, 80, 60, 1180, 820); g.fillStyle = '#323232'; g.fillRect(1280, 0, 320, H);
       for (let k = 0; k < 8; k++) { g.fillStyle = k === 2 ? '#3b5f8a' : '#3a3a3a'; g.fillRect(1290, 60 + k * 70, 300, 60); } eG.needsUpdate = true; }
@@ -441,7 +444,7 @@ export async function demarrer(opts = {}) {
       e.traverse(m => { if (!m.isMesh) return; if (m.material && m.material.name === 'Screen') { m.material = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); m.material.color.setScalar(0.92); }
         cliquable(m, nom, cat, faire); }); });
     poserEcran(eC, xB, zE, 0, 0.9, 'Mes vidéos', 'Clic · ouvrir celle-ci', () => ouvrirFiche(idsVideos[vCourante]));
-    poserEcran(eG, xB - 0.72, zE + 0.1, 0.45, 0.58, 'Halloween chez Talon Pointe', 'Clic · voir l’affiche', () => ouvrirFiche(idHall));
+    poserEcran(eG, xB - 0.72, zE + 0.1, 0.45, 0.58, 'Halloween chez Talon Pointe', 'Clic · voir la campagne vidéo', () => ouvrirFiche(idHall));
     poserEcran(eD, xB + 0.72, zE + 0.1, -0.45, 0.58, 'Mes photos', 'Clic · la série de nuit', () => ouvrirFiche(idsNuit[0]));
     poser('desk_lamp_arm_01', xB - 0.7, yD, zE + 0.35, 0.6, 1, l => aTaille(l, { h: 0.5 }));
     poser('Casque2', xB - 0.32, yD, zE + 0.45, 0.5, 1, l => aTaille(l, { h: 0.17 }));
@@ -564,7 +567,7 @@ export async function demarrer(opts = {}) {
   // six arrets, dans l'ordre de la maison : on entre, on regarde, on avance
   const arrets = [
     { cam: V(30.5, 1.62, -13.75), vise: V(28.6, 1.3, -17.5), ids: [], nom: 'Bienvenue', sous: 'Le salon · faites défiler pour avancer' },
-    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur une affiche pour l’ouvrir' },
+    { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue, idFive], nom: 'Mes campagnes', sous: 'Cliquez sur un cadre pour l’ouvrir' },
     { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
     { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.15, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
     { cam: V(32.9, 1.62, -16.2), vise: V(33.0, 1.9, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
