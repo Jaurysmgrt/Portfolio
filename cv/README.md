@@ -5,9 +5,10 @@
 
 ## La DA
 
-Celle du portfolio : bandeau noir avec le nom en Anton et un filet rouge,
-numéros de section en mono rouge, titres de section en Anton. Le corps est
-sur fond blanc, pour rester lisible à l'écran comme à l'impression.
+Celle du portfolio, en plus lisible : un noir doux, du blanc, et le rouge
+seulement pour guider l'œil (le nom, le bandeau « disponible », le petit
+trait devant chaque titre de section). Titres en Anton, texte en IBM Plex Sans.
+Le profil tient en deux lignes ; la section « Projets à voir » renvoie au portfolio.
 
 ## Pourquoi il passe les ATS
 
