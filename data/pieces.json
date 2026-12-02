@@ -1,16 +1,5 @@
 [
  {
-  "src": "images/hermes-cardamusc.jpg",
-  "w": 800,
-  "h": 1200,
-  "titre": "Hermès, Cardamusc",
-  "cat": "Affiche · Parfum · Luxe",
-  "desc": "Affiche Saint-Valentin pour le parfum Cardamusc : chaleur épicée et délicatesse dans une même image.",
-  "groupe": "hermes",
-  "marque": "Hermès",
-  "secondaire": false
- },
- {
   "src": "images/atol-chloe.jpg",
   "w": 770,
   "h": 1200,
