@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cv/
+Disallow: /modeles/
+Disallow: /vendor/
+
+Sitemap: https://jaurysmgrt.github.io/Portfolio/sitemap.xml

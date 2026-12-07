@@ -3,15 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jaurys Maigret, Direction Artistique</title>
-<meta name="description" content="Portfolio de Jaurys Maigret, direction artistique. Campagnes Atol, Uber et VOSS, photographie automobile et créations vidéo. En recherche d'alternance à Paris.">
+<title>Jaurys Maigret · Directeur artistique en alternance à Paris</title>
+<meta name="description" content="Portfolio de Jaurys Maigret, directeur artistique en Master à l'ESP Paris, disponible en alternance. Campagnes, affiches, photographie automobile et vidéo.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jaurys Maigret","jobTitle":"Directeur artistique en formation (alternance)",
+ "url":"https://jaurysmgrt.github.io/Portfolio/","image":"https://jaurysmgrt.github.io/Portfolio/images/profil.jpg",
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"ESP Paris"},
+ "address":{"@type":"PostalAddress","addressLocality":"Paris","addressCountry":"FR"},
+ "knowsAbout":["Direction artistique","Publicité","Graphisme","Photographie","Montage vidéo"],
+ "sameAs":["https://www.linkedin.com/in/jaurys-maigret"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="author" content="Jaurys Maigret">
 <meta name="theme-color" content="#0d0d0b">
 <link rel="canonical" href="https://jaurysmgrt.github.io/Portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jaurys Maigret">
-<meta property="og:title" content="Jaurys Maigret, Direction Artistique">
-<meta property="og:description" content="Portfolio de Jaurys Maigret, direction artistique. Campagnes Atol, Uber et VOSS, photographie automobile et créations vidéo. En recherche d'alternance à Paris.">
+<meta property="og:title" content="Jaurys Maigret · Directeur artistique en alternance">
+<meta property="og:description" content="Directeur artistique en Master à l'ESP Paris, disponible en alternance. Campagnes, affiches, photographie automobile et vidéo.">
 <meta property="og:url" content="https://jaurysmgrt.github.io/Portfolio/">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,8 +31,8 @@
 <meta property="og:image:alt" content="Jaurys Maigret, direction artistique">
 <meta name="twitter:image" content="https://jaurysmgrt.github.io/Portfolio/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jaurys Maigret, Direction Artistique">
-<meta name="twitter:description" content="Portfolio de Jaurys Maigret, direction artistique. Campagnes Atol, Uber et VOSS, photographie automobile et créations vidéo. En recherche d'alternance à Paris.">
+<meta name="twitter:title" content="Jaurys Maigret · Directeur artistique en alternance">
+<meta name="twitter:description" content="Directeur artistique en Master à l'ESP Paris, disponible en alternance. Campagnes, affiches, photographie automobile et vidéo.">
 
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1381,7 +1391,7 @@ body.avec-3d.loaded #ouverture .hero-rule,body.avec-3d.loaded #ouverture .hero-s
 /* la selection : la typographie du site par-dessus l'arc */
 .sel-couche{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--nav-h,70px) + 3vh) 6vw 7vh}
 .sel-tete{display:flex;justify-content:space-between;align-items:baseline;gap:2rem}
-.sel-lbl{font-family:'Anton',sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;color:var(--cream)}
+.sel-lbl{font-family:'Anton',sans-serif;font-weight:400;line-height:1;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;color:var(--cream)}
 .sel-aide{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
 .sel-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
 /* le titre de la piece passe devant la ligne d'horizon de l'arc : un fondu sombre derriere le texte */
@@ -2433,6 +2443,13 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .recit.vivant .ch[data-i="5"] .ct-sig path{stroke-dasharray:var(--L,600);stroke-dashoffset:var(--L,600)}
 .recit:not(.vivant) .ct-sig path{stroke-dashoffset:0}
 .ct-stylo.ecrit{transition:none!important}
+/* lisibilite : aucun libelle sous 11 px (mesure sur ordinateur et telephone) */
+.hs-lbl,.fam-c,.fam-c b,.hstat-l,.brand-count,.ft-copy,.gal-cat,.gal-num,.fam-n,.hr-txt,.rc-lbl,.rc-passer,.ft,.sel-aide,.skip,.vm-x,.dispo-mob,.hero-topbar,.hero-topbar span{font-size:max(11px,.7rem)!important;letter-spacing:.12em}
+.avail-pill,.hero-sub{font-size:max(11.5px,.72rem)!important}
+.sel-fams button{font-size:11px!important;letter-spacing:.1em}
+/* la fiche projet : le brief se lit comme un texte d'edition, pas dans une plaque */
+.pp-brief{background:none!important;border:0!important;border-left:2px solid var(--red)!important;box-shadow:none!important;padding:.2rem 0 .2rem 1.8rem!important;margin-bottom:3.2rem}
+.pp-brief-txt{color:rgba(241,246,251,.78)!important;font-size:1rem;line-height:1.8}
 </style>
 </head>
 <body>
@@ -2443,7 +2460,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 
 
-<div id="chargement" aria-hidden="true"><div class="chg-in"><b>J<span>.</span>M</b><div class="chg-barre"><i></i></div><p>Pr&eacute;paration de l'exp&eacute;rience</p></div></div>
+<div id="chargement" aria-hidden="true"><div class="chg-in"><b>J<span>.</span>M</b><div class="chg-barre"><i></i></div><p>Pr&eacute;paration de l’exp&eacute;rience</p></div></div>
 <div id="loader">
   <div class="lo-sh lo-sh-t"></div>
   <div class="lo-sh lo-sh-b"></div>
@@ -2575,7 +2592,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 <!-- HERO -->
 <div id="scene" role="main">
-<h1 class="sr-only">Jaurys Maigret, direction artistique, en recherche d'alternance</h1>
+<h1 class="sr-only">Jaurys Maigret, direction artistique, en recherche d’alternance</h1>
 <div id="ouverture" class="piste-3d"><div class="colle"><i class="trait-ouv" aria-hidden="true"></i>
 <canvas class="cv-3d" aria-hidden="true"></canvas>
 <section class="hero">
@@ -2617,15 +2634,16 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 <!-- MON HISTOIRE : le parcours raconte en chapitres, au fil du defilement -->
 <section id="histoire" class="recit" aria-label="Mon histoire">
+<h2 class="sr-only">Mon histoire</h2>
  <div class="colle">
   <div class="rc-fond" aria-hidden="true"><span class="rc-num">00</span></div>
   <div class="rc-tete"><span class="rc-lbl">Mon histoire <a href="#selection" class="rc-passer">Passer aux projets &darr;</a></span><ol class="rc-rail"><li><button type="button" data-i="0">Prologue</button></li><li><button type="button" data-i="1">2023 · BTS</button></li><li><button type="button" data-i="2">2024 · Stages</button></li><li><button type="button" data-i="3">2025 · Bachelor</button></li><li><button type="button" data-i="4">2025 · Talon Pointe</button></li><li><button type="button" data-i="5">2026 · Master</button></li></ol></div>
   <article class="ch" data-i="0" data-poids="1">
     <div class="ch-txt">
       <span class="ch-tag ln">Prologue</span>
-      <h3 class="ch-an ln"><span>D'abord</span></h3>
+      <h3 class="ch-an ln"><span>D’abord</span></h3>
       <p class="ch-t ln">Le gars derri&egrave;re les visuels</p>
-      <p class="ch-p ln">Cr&eacute;er, imaginer, donner vie : c'est ce qui fait battre mon quotidien. J'aborde la publicit&eacute; comme un terrain de jeu o&ugrave; le concept prime autant que l'esth&eacute;tique.</p>
+      <p class="ch-p ln">Cr&eacute;er, imaginer, donner vie : c’est ce qui fait battre mon quotidien. J’aborde la publicit&eacute; comme un terrain de jeu o&ugrave; le concept prime autant que l’esth&eacute;tique.</p>
     </div>
     <div class="ch-vis" aria-hidden="true"><figure class="tirage tirage3d"><i class="ti-punaise"></i><img class="ti-3d" src="images/tirage-3d.webp" alt="" loading="lazy" decoding="async"></figure></div>
   </article>
@@ -2728,12 +2746,12 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <span class="ch-tag ln">Chapitre 05 &middot; La suite</span>
       <h3 class="ch-an ln"><span>2026</span></h3>
       <p class="ch-t ln">Master Direction Artistique</p>
-      <p class="ch-p ln">En M1 &agrave; l'ESP Paris depuis septembre 2026, disponible d&egrave;s maintenant. Je recherche une entreprise partenaire dans la <strong>publicit&eacute;, le graphisme ou la cr&eacute;ation visuelle</strong>, &agrave; Paris et alentours.</p>
+      <p class="ch-p ln">En M1 &agrave; l’ESP Paris depuis septembre 2026, disponible d&egrave;s maintenant. Je recherche une entreprise partenaire dans la <strong>publicit&eacute;, le graphisme ou la cr&eacute;ation visuelle</strong>, &agrave; Paris et alentours.</p>
       <p class="ch-p ch-mini ln">Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom &middot; Fran&ccedil;ais natif, anglais B2 &middot; Permis B</p>
       <div class="ch-cta ln"><a href="#contact" class="hero-btn" onclick="openContact(event)">&Eacute;crivons la suite &rarr;</a><a href="CV-Jaurys-Maigret.pdf" class="hero-btn2" download>CV &middot; PDF</a></div>
     </div>
     <div class="ch-vis" aria-hidden="true"><div class="contrat contrat3d"><i class="ct-stylo"></i>
-        <div class="ct-tete"><b>Contrat d'alternance</b><span>M1 en cours &middot; 2026-2027</span></div>
+        <div class="ct-tete"><b>Contrat d’alternance</b><span>M1 en cours &middot; 2026-2027</span></div>
         <div class="ct-l"><span>Alternant</span><em>Jaurys Maigret</em></div>
         <div class="ct-l"><span>Formation</span><em>Master Direction Artistique &middot; ESP Paris</em></div>
         <div class="ct-l"><span>Domaine</span><em>Publicit&eacute;, graphisme, cr&eacute;ation visuelle</em></div>
@@ -2753,7 +2771,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   <div class="colle">
     <canvas class="cv-3d" aria-hidden="true"></canvas>
     <div class="sel-couche">
-      <div class="sel-tete"><span class="sel-lbl">Projets</span><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l'image centrale pour l'ouvrir</span></div>
+      <div class="sel-tete"><h2 class="sel-lbl">Projets</h2><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l’image centrale pour l’ouvrir</span></div>
       <div class="sel-bas">
         <div class="sel-info" aria-live="polite"><div class="sel-fam"></div><div class="sel-num"></div><div class="sel-t"></div><div class="sel-c"></div></div>
         <div class="sel-cpt"><div class="sel-x"></div><div class="sel-tot"></div></div>
@@ -2786,9 +2804,9 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   </header>
   <div class="gal-grille">
 <div class="gal-item brand-thumb has-card" data-c="affiche" data-group="atol" data-brand="Atol" data-title="Atol, Chloé" data-cat="Affiche · Recrutement" data-desc="Campagne de recrutement Atol Les Opticiens. Direction artistique complète, menée en une semaine."><img src="images/atol-chloe.jpg" alt="Atol" width="770" height="1200" loading="lazy" decoding="async"><div class="brand-card" style="background:#0a4d8c"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48bGluZSB4MT0iMTUiIHkxPSI1OCIgeDI9IjE4NSIgeTI9IjU4IiBzdHJva2U9IiNjODI4MWEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="atol logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48L3N2Zz4=" alt="Atol logo" class="brand-logo"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Atol</div><span class="gal-cat">Campagne · Recrutement</span></div></div><span class="gal-num">02</span></div>
-<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, Pas besoin d'en faire trop" data-cat="Campagne d'affichage &middot; Burger" data-desc="Key visual : le burger seul, d&eacute;tour&eacute; sur blanc pur, pour la qualit&eacute; des ingr&eacute;dients."><img src="images/five-guys-produit.jpg" alt="Five Guys, affiche « Pas besoin d'en faire trop »" width="1600" height="2263" loading="lazy" decoding="async"><div class="brand-card" style="background:#d52027"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-logo"></div><div class="brand-count"><span>3</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Five Guys</div><span class="gal-cat">Campagne d'affichage &middot; Burger</span></div></div><span class="gal-num">F</span></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, L'hiver a du go&ucirc;t" data-cat="Campagne d'affichage &middot; Burger" data-desc="D&eacute;clinaison promotionnelle : l'offre saisonni&egrave;re, tenue par des gants d'hiver."><img src="images/five-guys-hiver.jpg" alt="Five Guys, affiche « L'hiver a du goût »" width="1600" height="2263" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, &Agrave; deux, c'est meilleur" data-cat="Campagne d'affichage &middot; Burger" data-desc="D&eacute;clinaison ambiance : deux mains qui trinquent, pour partager le moment."><img src="images/five-guys-partage.jpg" alt="Five Guys, affiche « À deux, c'est meilleur »" width="1600" height="2263" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, Pas besoin d’en faire trop" data-cat="Campagne d’affichage &middot; Burger" data-desc="Key visual : le burger seul, d&eacute;tour&eacute; sur blanc pur, pour la qualit&eacute; des ingr&eacute;dients."><img src="images/five-guys-produit.jpg" alt="Five Guys, affiche « Pas besoin d’en faire trop »" width="1600" height="2263" loading="lazy" decoding="async"><div class="brand-card" style="background:#d52027"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-logo"></div><div class="brand-count"><span>3</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Five Guys</div><span class="gal-cat">Campagne d’affichage &middot; Burger</span></div></div><span class="gal-num">F</span></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, L’hiver a du go&ucirc;t" data-cat="Campagne d’affichage &middot; Burger" data-desc="D&eacute;clinaison promotionnelle : l’offre saisonni&egrave;re, tenue par des gants d’hiver."><img src="images/five-guys-hiver.jpg" alt="Five Guys, affiche « L’hiver a du goût »" width="1600" height="2263" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, &Agrave; deux, c’est meilleur" data-cat="Campagne d’affichage &middot; Burger" data-desc="D&eacute;clinaison ambiance : deux mains qui trinquent, pour partager le moment."><img src="images/five-guys-partage.jpg" alt="Five Guys, affiche « À deux, c’est meilleur »" width="1600" height="2263" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-thumb has-card" data-c="affiche" data-group="halloween" data-brand="Talon Pointe" data-title="Halloween chez Talon Pointe" data-cat="Campagne vidéo · Halloween">
       <img src="images/halloween-talon-pointe.jpg" alt="Halloween" width="675" height="1200" loading="lazy" decoding="async">
       <div class="brand-card" style="background:#0d0d0b"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-card-logo" loading="lazy" decoding="async"></div>
@@ -2799,17 +2817,17 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 <div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Mexico City" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Mexico City."><img src="images/uber-mexico-city.jpg" alt="Uber Mexico" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber, Mexico City</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">04</span></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Monaco F1" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Nice Airport — Monaco F1."><img src="https://i.ibb.co/TBW7srL5/Campagne-Monaco-uber.jpg" alt="Uber Monaco F1"></div>
 <div class="gal-item" data-c="affiche" data-href="monde.html"
-     data-title="L'Appartement" data-cat="Exp&eacute;rience 3D &middot; Direction artistique &amp; d&eacute;veloppement"
+     data-title="L’Appartement" data-cat="Exp&eacute;rience 3D &middot; Direction artistique &amp; d&eacute;veloppement"
      data-desc="Un duplex en bois, en plein jour, en 3D : mes campagnes au mur, le bureau de montage et ses trois &eacute;crans, le studio photo sous la double hauteur, mes tirages devant la baie, la 991 de Talon Pointe en miniature. Con&ccedil;u et d&eacute;velopp&eacute; en WebGL : espace, lumi&egrave;re, son, navigation.">
-  <img src="images/appartement-duplex.jpg?v=2" alt="L'Appartement, exp&eacute;rience 3D" width="1200" height="750" loading="lazy" decoding="async">
-  <div class="gal-ov"><div class="gal-paper"><div class="gal-title">L'Appartement</div><span class="gal-cat">Exp&eacute;rience 3D</span></div></div>
+  <img src="images/appartement-duplex.jpg?v=2" alt="L’Appartement, exp&eacute;rience 3D" width="1200" height="750" loading="lazy" decoding="async">
+  <div class="gal-ov"><div class="gal-paper"><div class="gal-title">L’Appartement</div><span class="gal-cat">Exp&eacute;rience 3D</span></div></div>
 </div>
-<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, silhouette" data-cat="Campagne &middot; Eau premium" data-desc="Packshot &agrave; contre-jour : le verre et le geste, rien d'autre."><img src="images/voss-silhouette.jpg" alt="VOSS, silhouette" width="1600" height="1067" loading="lazy" decoding="async"><div class="brand-card" style="background:#e9ebec"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE2IiBmaWxsPSIjMjMyNzJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="voss logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzMiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="VOSS logo" class="brand-logo"></div><div class="brand-count"><span>10</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">VOSS</div><span class="gal-cat">Campagne &middot; Eau premium</span></div></div><span class="gal-num">V</span></div>
+<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, silhouette" data-cat="Campagne &middot; Eau premium" data-desc="Packshot &agrave; contre-jour : le verre et le geste, rien d’autre."><img src="images/voss-silhouette.jpg" alt="VOSS, silhouette" width="1600" height="1067" loading="lazy" decoding="async"><div class="brand-card" style="background:#e9ebec"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE2IiBmaWxsPSIjMjMyNzJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="voss logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzMiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="VOSS logo" class="brand-logo"></div><div class="brand-count"><span>10</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">VOSS</div><span class="gal-cat">Campagne &middot; Eau premium</span></div></div><span class="gal-num">V</span></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, double page" data-cat="Campagne &middot; Eau premium" data-desc="Double page magazine : packshot &agrave; gauche, silhouette &agrave; droite."><img src="images/voss-magazine.jpg" alt="VOSS, double page" width="1600" height="1130" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, le magazine" data-cat="Campagne &middot; Eau premium" data-desc="Le magazine en volume, pages ouvertes."><img src="images/voss-magazine-volume.jpg" alt="VOSS, le magazine" width="1600" height="1164" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, dans la rue" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille sort de la table dress&eacute;e : trottoir, pose longue sur le passant."><img src="images/voss-rue.jpg" alt="VOSS, dans la rue" width="1080" height="1440" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, de main en main" data-cat="Campagne &middot; Eau premium" data-desc="Le passage d'une main &agrave; l'autre, fond neutre."><img src="images/voss-passage.jpg" alt="VOSS, de main en main" width="1600" height="901" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, en poche" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille rang&eacute;e dans la parka : un objet qu'on emporte."><img src="images/voss-parka.jpg" alt="VOSS, en poche" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, de main en main" data-cat="Campagne &middot; Eau premium" data-desc="Le passage d’une main &agrave; l’autre, fond neutre."><img src="images/voss-passage.jpg" alt="VOSS, de main en main" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, en poche" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille rang&eacute;e dans la parka : un objet qu’on emporte."><img src="images/voss-parka.jpg" alt="VOSS, en poche" width="1600" height="901" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, contre-plong&eacute;e" data-cat="Campagne &middot; Eau premium" data-desc="Contre-plong&eacute;e sur ciel bleu, le verre tenu &agrave; bout de bras."><img src="images/voss-ciel.jpg" alt="VOSS, contre-plong&eacute;e" width="1600" height="1067" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, packshot studio" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille seule, verre fum&eacute; sous un halo de lumi&egrave;re."><img src="images/voss-studio.jpg" alt="VOSS, packshot studio" width="1600" height="901" loading="lazy" decoding="async"></div>
 <div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, la gorg&eacute;e" data-cat="Campagne &middot; Eau premium" data-desc="Plan serr&eacute; sur la gorg&eacute;e, les passants fil&eacute;s autour."><img src="images/voss-gorgee.jpg" alt="VOSS, la gorg&eacute;e" width="1600" height="901" loading="lazy" decoding="async"></div>
@@ -2838,14 +2856,14 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   <header class="fam-tete">
     <span class="fam-n">03</span>
     <h3 class="fam-t">Astrophotographie</h3>
-    <p class="fam-p">Poses longues, Voie lact&eacute;e, lumi&egrave;re des villages &agrave; l'horizon.</p>
+    <p class="fam-p">Poses longues, Voie lact&eacute;e, lumi&egrave;re des villages &agrave; l’horizon.</p>
     <span class="fam-c"><b>4</b> pi&egrave;ces</span>
   </header>
   <div class="gal-grille">
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Ciel étoilé, Toits" data-cat="Astrophotographie" data-desc="Nuit claire au-dessus des toits, pose longue. Traînées d'étoiles filantes visibles."><img src="images/nuit-1.jpg" alt="Ciel étoilé, Toits" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Ciel étoilé, Toits</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Lisière" data-cat="Astrophotographie" data-desc="Voie lactée saisie depuis la lisière, silhouette d'arbre en premier plan."><img src="images/nuit-2.jpg" alt="Voie lactée, Lisière" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Lisière</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Nuit claire, Grand arbre" data-cat="Astrophotographie" data-desc="Arbre isolé sous un ciel dégagé, lumière chaude des villages à l'horizon."><img src="images/nuit-3.jpg" alt="Nuit claire, Grand arbre" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Nuit claire, Grand arbre</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Feuillage" data-cat="Astrophotographie" data-desc="Feuillage éclairé au premier plan, Voie lactée en profondeur dans un ciel dégagé."><img src="images/nuit-4.jpg" alt="Voie lactée au-dessus d'un feuillage" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Feuillage</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Ciel étoilé, Toits" data-cat="Astrophotographie" data-desc="Nuit claire au-dessus des toits, pose longue. Traînées d’étoiles filantes visibles."><img src="images/nuit-1.jpg" alt="Ciel étoilé, Toits" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Ciel étoilé, Toits</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Lisière" data-cat="Astrophotographie" data-desc="Voie lactée saisie depuis la lisière, silhouette d’arbre en premier plan."><img src="images/nuit-2.jpg" alt="Voie lactée, Lisière" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Lisière</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Nuit claire, Grand arbre" data-cat="Astrophotographie" data-desc="Arbre isolé sous un ciel dégagé, lumière chaude des villages à l’horizon."><img src="images/nuit-3.jpg" alt="Nuit claire, Grand arbre" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Nuit claire, Grand arbre</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Feuillage" data-cat="Astrophotographie" data-desc="Feuillage éclairé au premier plan, Voie lactée en profondeur dans un ciel dégagé."><img src="images/nuit-4.jpg" alt="Voie lactée au-dessus d’un feuillage" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Feuillage</div><span class="gal-cat">Astrophotographie</span></div></div></div>
   </div>
 </section>
 
@@ -2857,7 +2875,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
     <span class="fam-c"><b>5</b> pi&egrave;ces</span>
   </header>
   <div class="gal-grille">
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/zON4zQJtES4" data-poster="images/videos/zON4zQJtES4.webp" data-title="M6 chez Talon Pointe" data-cat="Montage · Automobile" data-desc="Vidéo de présentation d'une BMW M6 mise en vente chez Talon Pointe.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/zON4zQJtES4" data-poster="images/videos/zON4zQJtES4.webp" data-title="M6 chez Talon Pointe" data-cat="Montage · Automobile" data-desc="Vidéo de présentation d’une BMW M6 mise en vente chez Talon Pointe.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/zON4zQJtES4.webp" alt="">
         
@@ -2866,7 +2884,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">M6 chez Talon Pointe</div><span class="gal-cat">Montage · Automobile</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/KzXvjpNioJA" data-poster="images/videos/KzXvjpNioJA.webp" data-title="BMW S1000RR, M1000RR et M4CS chez Talon Pointe" data-cat="Vidéo · Moto · Talon Pointe" data-desc="BMW S1000RR, M1000RR et M4CS présentées en concession Talon Pointe. Entre précision mécanique et caractère racing, une vidéo qui capture l'ADN de machines hors norme.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/KzXvjpNioJA" data-poster="images/videos/KzXvjpNioJA.webp" data-title="BMW S1000RR, M1000RR et M4CS chez Talon Pointe" data-cat="Vidéo · Moto · Talon Pointe" data-desc="BMW S1000RR, M1000RR et M4CS présentées en concession Talon Pointe. Entre précision mécanique et caractère racing, une vidéo qui capture l’ADN de machines hors norme.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/KzXvjpNioJA.webp" alt="">
         
@@ -2875,7 +2893,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW S1000RR, M1000RR & M4CS</div><span class="gal-cat">Vidéo · Moto · Talon Pointe</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/uSB3WaRY3vA" data-poster="images/videos/uSB3WaRY3vA.webp" data-title="Noël chez Talon Pointe" data-cat="Vidéo · Storytelling · Talon Pointe" data-desc="Vidéo de Noël pour Talon Pointe : univers cadeau, élégance et storytelling visuel pour habiller les fêtes d'une concession premium. Direction artistique et montage assurés en alternance.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/uSB3WaRY3vA" data-poster="images/videos/uSB3WaRY3vA.webp" data-title="Noël chez Talon Pointe" data-cat="Vidéo · Storytelling · Talon Pointe" data-desc="Vidéo de Noël pour Talon Pointe : univers cadeau, élégance et storytelling visuel pour habiller les fêtes d’une concession premium. Direction artistique et montage assurés en alternance.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/uSB3WaRY3vA.webp" alt="">
         
@@ -2915,7 +2933,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
       <div class="tape l"></div><div class="tape r"></div>
       <div class="sec-num" style="background:var(--ink);color:var(--paper);margin-bottom:1.5rem">05 / Contact</div>
       <h2 class="c-big">PRENEZ-MOI<span>EN ALTERNANCE.</span></h2><span class="sr-only">Prenez-moi en alternance.</span>
-      <p class="c-sub">Disponible dès maintenant en alternance, à Paris et en Île-de-France.<span class="c-sub-note">En recherche d'alternance · Master Direction Artistique, ESP Paris.</span></p>
+      <p class="c-sub">Disponible dès maintenant en alternance, à Paris et en Île-de-France.<span class="c-sub-note">En recherche d’alternance · Master Direction Artistique, ESP Paris.</span></p>
       <a href="mailto:maigretjaurys8@gmail.com" class="c-mail">maigretjaurys8@gmail.com</a>
     </div>
   </div>
@@ -3209,17 +3227,17 @@ var CAMPAIGNS = {
     cat: "Campagne · Recrutement",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYwIDQ4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjgwIiB5PSIzOCIgZm9udC1mYW1pbHk9IkFyaWFsIFJvdW5kZWQgTVQgQm9sZCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hdG9sPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne", "Secteur": "Optique / Recrutement", "Année": "2025" },
-    brief: "Brief réel d'Atol Les Opticiens sur le recrutement, traité en une semaine de compétition à l'ESP Paris. En équipe et sous contrainte de temps, j'ai pris la direction artistique : concept, visuels, déclinaisons. L'enjeu — incarner des valeurs humaines et accessibles dans un format immédiatement livrable.",
+    brief: "Brief réel d’Atol Les Opticiens sur le recrutement, traité en une semaine de compétition à l’ESP Paris. En équipe et sous contrainte de temps, j’ai pris la direction artistique : concept, visuels, déclinaisons. L’enjeu — incarner des valeurs humaines et accessibles dans un format immédiatement livrable.",
     videos: [],
     posterSlots: 0,
     videoSlots: 0
   },
   fiveguys: {
-    name: "Five Guys, campagne d'affichage",
-    cat: "Campagne d'affichage · Burger",
+    name: "Five Guys, campagne d’affichage",
+    cat: "Campagne d’affichage · Burger",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjYwIDYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEzMCIgeT0iNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=",
-    meta: { "Type": "Campagne d'affichage · 3 affiches A4", "Secteur": "Restauration / Burger", "Année": "2026 · M1 ESP Paris" },
-    brief: "Le brief : une campagne d'affichage pour une enseigne de burger, trois affiches A4 portrait. Un key visual qui met en valeur la qualité des ingrédients, puis deux déclinaisons : une affiche promotionnelle pour une offre saisonnière, une affiche ambiance « partagez un moment ». Sur les trois : accroche, image, body copy, call to action et logo, dans une composition et des emplacements identiques. Mon parti pris : revenir à l'essence de Five Guys, la générosité du produit brut, sans artifice. Chaque burger est détouré franc sur un blanc pur ; ce vide fait ressortir les textures par contraste direct avec le rouge de la marque. Une grille verrouillée tient la trilogie : damier rouge et blanc en bordure, logo fixe, accroche en typographie condensée massive, cartouche incliné en pied de page. Le key visual célèbre le produit nu, les déclinaisons introduisent le geste humain : les gants d'hiver pour le réconfort saisonnier, puis deux mains qui trinquent pour la convivialité.",
+    meta: { "Type": "Campagne d’affichage · 3 affiches A4", "Secteur": "Restauration / Burger", "Année": "2026 · M1 ESP Paris" },
+    brief: "Le brief : une campagne d’affichage pour une enseigne de burger, trois affiches A4 portrait. Un key visual qui met en valeur la qualité des ingrédients, puis deux déclinaisons : une affiche promotionnelle pour une offre saisonnière, une affiche ambiance « partagez un moment ». Sur les trois : accroche, image, body copy, call to action et logo, dans une composition et des emplacements identiques. Mon parti pris : revenir à l’essence de Five Guys, la générosité du produit brut, sans artifice. Chaque burger est détouré franc sur un blanc pur ; ce vide fait ressortir les textures par contraste direct avec le rouge de la marque. Une grille verrouillée tient la trilogie : damier rouge et blanc en bordure, logo fixe, accroche en typographie condensée massive, cartouche incliné en pied de page. Le key visual célèbre le produit nu, les déclinaisons introduisent le geste humain : les gants d’hiver pour le réconfort saisonnier, puis deux mains qui trinquent pour la convivialité.",
     videos: [],
     posterSlots: 0,
     videoSlots: 0
@@ -3229,7 +3247,7 @@ var CAMPAIGNS = {
     cat: "Campagne · Eau premium",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTQiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE4IiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne de marque", "Secteur": "Eau premium / Boisson", "Année": "2026" },
-    brief: "Campagne de marque VOSS : sortir l'eau premium de la table dressée pour la poser dans la rue. Même bouteille, même logo, aucun autre élément graphique — c'est le verre, la lumière et le geste qui portent la marque. Le dispositif court du studio à l'extérieur : packshot à contre-jour, double page magazine, carrousel social et deux films. Projet d'équipe mené à l'ESP Paris, sur un brief donné en début de semaine.",
+    brief: "Campagne de marque VOSS : sortir l’eau premium de la table dressée pour la poser dans la rue. Même bouteille, même logo, aucun autre élément graphique — c’est le verre, la lumière et le geste qui portent la marque. Le dispositif court du studio à l’extérieur : packshot à contre-jour, double page magazine, carrousel social et deux films. Projet d’équipe mené à l’ESP Paris, sur un brief donné en début de semaine.",
     videos: [
       {src:"https://youtu.be/Z0sWZ85BZWs",poster:"images/videos/Z0sWZ85BZWs.webp",label:"Le film",w:16,h:9},
       {src:"https://youtu.be/jALFTSEXKDU",poster:"images/voss-rue.jpg",label:"Format vertical",w:9,h:16}
@@ -3244,7 +3262,7 @@ var CAMPAIGNS = {
     cat: "Campagne · Transport",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VYmVyPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne", "Secteur": "Mobilité / Transport", "Année": "2025" },
-    brief: "Campagne de marque Uber : traduire en image une promesse de trajet plutôt qu'un service. Le principe — une destination vue du ciel, la signature « You're almost there » posée en bas de cadre — se décline sur Rio, Mexico et Monaco sans jamais rejouer le même plan. J'ai tenu le concept, la direction graphique et les déclinaisons, en restant dans l'identité d'Uber avec un regard personnel. Projet mené à l'ESP Paris.",
+    brief: "Campagne de marque Uber : traduire en image une promesse de trajet plutôt qu’un service. Le principe — une destination vue du ciel, la signature « You’re almost there » posée en bas de cadre — se décline sur Rio, Mexico et Monaco sans jamais rejouer le même plan. J’ai tenu le concept, la direction graphique et les déclinaisons, en restant dans l’identité d’Uber avec un regard personnel. Projet mené à l’ESP Paris.",
     posterSlots: 0,
     videoSlots: 0
   },
@@ -3253,7 +3271,7 @@ var CAMPAIGNS = {
     cat: "Campagne vidéo · Automobile · Halloween",
     logo: "images/logo-talon-pointe.svg",
     meta: { "Type": "Campagne vidéo · photo des coulisses", "Secteur": "Automobile / Luxe", "Année": "2025" },
-    brief: "Shooting photo et vidéo réalisé en alternance pour Talon Pointe autour d'une thématique Halloween. L'enjeu : créer des contenus percutants qui marient l'univers automobile premium de la marque avec une ambiance sombre et décalée. J'ai pris en charge le storyboard, la direction artistique du shooting (scénographie, ambiance visuelle, cadrage) et le montage des vidéos livrées pour les réseaux sociaux.",
+    brief: "Shooting photo et vidéo réalisé en alternance pour Talon Pointe autour d’une thématique Halloween. L’enjeu : créer des contenus percutants qui marient l’univers automobile premium de la marque avec une ambiance sombre et décalée. J’ai pris en charge le storyboard, la direction artistique du shooting (scénographie, ambiance visuelle, cadrage) et le montage des vidéos livrées pour les réseaux sociaux.",
     videos: [{src:"https://youtu.be/IUhv1eEnk74",poster:"images/videos/IUhv1eEnk74.webp",label:"Campagne",w:16,h:9}],
     posterSlots: 0,
     videoSlots: 0
