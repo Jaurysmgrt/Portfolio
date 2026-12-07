@@ -135,7 +135,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 @keyframes sc{0%{top:-100%}100%{top:100%}}
 
 /* MARQUEE */
-@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
 
 /* SECTIONS */
 .sec{padding:5rem 3rem;border-top:1px solid var(--border);overflow:hidden}
@@ -369,7 +369,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 
 footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
 .ft-logo{font-family:'Anton',sans-serif;font-size:1.1rem;color:rgba(240,234,216,.1)}
-.ft-copy,.ft-r{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,234,216,.5)}
+.ft-copy{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,234,216,.5)}
 
 /* REVEAL · la seule definition est plus bas, section PROFONDEUR.
    Il y en avait trois ici, qui s'ecrasaient l'une l'autre. */
@@ -432,7 +432,7 @@ footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-item
   .tl-item::before{left:0}
   .contact-grid{grid-template-columns:1fr}
   .cl{border-right:none;border-bottom:1px solid var(--border)}
-  footer{justify-content:center}.ft-r{display:none}
+  footer{justify-content:center}
 }
 @media(max-width:480px){
   .hn1 span,.hn2 span{font-size:clamp(3.5rem,13vw,5.5rem)}
@@ -500,7 +500,7 @@ footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-item
 
   /* Footer */
   footer{flex-direction:column;gap:1rem;text-align:center}
-  .ft-r{display:none}
+  
 
   /* Project page */
   .pp-bar{padding:.9rem 1.2rem;gap:.8rem}
@@ -598,7 +598,7 @@ body.loaded .hero-col-r{opacity:1;transform:none;transition-delay:.44s}
 body.loaded .hero-bottom{opacity:1;transform:none;transition-delay:.52s}
 body.loaded .hero-scroll{opacity:1;transform:none;transition-delay:.62s}
 /* avail dot */
-@keyframes availIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
 /* hero button magnetic shine */
 .hero-btn{position:relative;overflow:hidden}
 .hero-btn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .5s;transform:skewX(-20deg)}
@@ -628,10 +628,10 @@ body.loaded .hero-scroll{opacity:1;transform:none;transition-delay:.62s}
 /* ═══ CF ROWS · number counts ═══ */
 
 /* ═══ ADOBE · floating idle ═══ */
-@keyframes adFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
 
 /* ═══ VIDEO play button pulse ═══ */
-@keyframes btnRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.4);opacity:0}}
+
 
 /* ═══ TIMELINE dot pulse when in view ═══ */
 .tl-item.in::before{animation:dotPulse 2s ease-in-out infinite}
@@ -1156,7 +1156,7 @@ body.loaded .son{opacity:1}
 /* la page bat avec la musique : les pulsations suivent le temps */
 html.musique .avail-dot,html.musique .pouls{animation:none;transition:transform .55s cubic-bezier(.2,.8,.3,1),box-shadow .55s ease-out}
 html.musique.bat .avail-dot,html.musique.bat .pouls{transform:scale(1.35);box-shadow:0 0 0 4px rgba(255,68,51,.16);transition:none}
-html.musique.bat-fort .avail-dot,html.musique.bat-fort .pouls{transform:scale(1.6);box-shadow:0 0 0 6px rgba(255,68,51,.22);transition:none}
+
 html.musique .son[aria-pressed="true"] .son-onde i{animation:none}
 @media(prefers-reduced-motion:reduce){html.musique .avail-dot,html.musique .pouls{transform:none!important}}
 .son-onde{display:flex;align-items:flex-end;gap:2px;height:11px}
@@ -1658,7 +1658,7 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 @keyframes arrive{0%{transform:translate3d(120vw,0,0) skewX(-14deg)}70%{transform:translate3d(-2.5vw,0,0) skewX(5deg)}85%{transform:translate3d(.8vw,0,0) skewX(-1deg)}100%{transform:none}}
 @keyframes roule{from{transform:rotate(0)}to{transform:rotate(-1260deg)}}
 @keyframes repart{from{transform:none}to{transform:translate3d(-130vw,0,0) skewX(14deg)}}
-@keyframes roule2{from{transform:rotate(0)}to{transform:rotate(-900deg)}}
+
 /* les lignes de vitesse suivent la voiture */
 .recit.vivant .ch[data-i="4"] .ch-vis::before{top:auto;bottom:4%;height:34%;opacity:0;transition:opacity .4s}
 .recit.vivant .ch[data-i="4"].on .ch-vis::before{opacity:1;animation:vitesse 1.25s cubic-bezier(.16,1,.3,1) both}
@@ -1682,8 +1682,8 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 @keyframes tampon{from{opacity:0;scale:2.6}to{opacity:1;scale:1}}
 .recit:not(.vivant) .tampon{opacity:1}
 /* ESP : une selection de logiciel de graphisme se pose sur B3 */
-@keyframes fleche{0%{opacity:0;transform:translate3d(120px,90px,0)}20%{opacity:1}60%{opacity:1;transform:translate3d(0,0,0)}75%{transform:translate3d(0,0,0) scale(.85)}90%{transform:none}100%{opacity:1;transform:none}}
-@keyframes selec{from{opacity:0;clip-path:inset(100% 0 0 100%)}to{opacity:1;clip-path:inset(-10px)}}
+
+
 /* Master : la phrase s'ecrit a la machine, avec son curseur */
 @keyframes frappe{to{clip-path:inset(0 -2em 0 0)}}
 @keyframes curseur{0%{opacity:1}50%{opacity:0}}
@@ -1792,8 +1792,8 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 ::selection{background:var(--red2);color:#fff}
 html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#06070a}::-webkit-scrollbar-thumb{background:var(--red);border-radius:0}
-.ft-haut{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;transition:color .2s}
-.ft-haut:hover{color:var(--red2)}
+
+
 /* le contrat : la case vide se laisse cliquer */
 .ct-ici{position:relative;display:inline-flex;align-items:center;min-width:100%;min-height:1.3em;background:none;border:0;padding:0;cursor:pointer}
 .ct-bulle{position:absolute;left:1.4em;top:50%;transform:translate3d(-6px,-50%,0);opacity:0;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
@@ -1806,17 +1806,16 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .ch-voiture.phares .v-faisceau{animation:phares .7s steps(1) both}
 @keyframes phares{0%{opacity:1}15%{opacity:0}30%{opacity:1;filter:brightness(2.2)}45%{opacity:0}60%{opacity:1;filter:brightness(2.2)}100%{opacity:1}}
 /* le hero : une invitation si on reste immobile */
-.hint-scroll{position:fixed;left:50%;bottom:6vh;z-index:300;transform:translate3d(-50%,20px,0);opacity:0;pointer-events:none;
-  font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}
-.hint-scroll b{display:block;text-align:center;color:var(--red2);font-size:1rem;animation:rebond 1.4s ease-in-out infinite}
-.hint-scroll.vu{opacity:1;transform:translate3d(-50%,0,0)}
+
+
+
 @keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-@media(prefers-reduced-motion:reduce){.hint-scroll b,.ch-voiture.phares .v-faisceau{animation:none}}
+@media(prefers-reduced-motion:reduce){.ch-voiture.phares .v-faisceau{animation:none}}
 
 /* ═══ BTS : un billet Amiens -> Paris sort de la fente, puis il est poinconne ═══ */
-@keyframes imprime{from{transform:translate3d(0,-110%,0)}to{transform:none}}
-@keyframes poincon{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes secousse{0%,100%{transform:none}40%{transform:translate3d(0,3px,0) rotate(-.6deg)}}
+
+
+
 
 /* ═══ Petits details en plus ═══ */
 /* le point rouge du logo saute au survol */
@@ -1838,7 +1837,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .recit.vivant .ch[data-i="2"] .cal{position:relative;left:auto;top:auto;grid-column:1;grid-row:1;justify-self:center;width:clamp(220px,19vw,290px)}
 .recit.vivant .ch[data-i="2"] .cal-num{font-size:clamp(7rem,10vw,10rem)}
 .recit.vivant .ch[data-i="2"] .cal-ent{font-size:1.5rem}
-@keyframes tamponC2{from{opacity:0;transform:rotate(-14deg) scale(2.4)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+
 .cal-page{position:relative;background:#f3f5f8}
 .cal-arrache{position:absolute;left:0;right:0;top:0;pointer-events:none;background:#f3f5f8;transform-origin:20% 0;animation:arrache .9s cubic-bezier(.5,0,.7,.4) both;z-index:2}
 @keyframes arrache{0%{transform:none}25%{transform:rotate(-4deg)}100%{transform:translate3d(60px,130%,0) rotate(24deg);opacity:0}}
@@ -1862,7 +1861,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .avion{position:fixed;z-index:4000;pointer-events:none;width:34px;height:34px;color:var(--red2);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 
 /* entre deux familles : le libelle claque */
-@keyframes clap{0%{transform:rotate(-8deg);transform-origin:0 100%}60%{transform:rotate(2deg)}100%{transform:none}}
+
 
 /* ═══ Contact : la disponibilite a un pouls ═══ */
 .pouls{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red2);margin-right:.5em;vertical-align:.1em;box-shadow:0 0 0 0 rgba(255,68,51,.6);animation:pouls 1.8s ease-out infinite}
@@ -1886,8 +1885,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 /* Prologue : un tirage instantane qui se revele */
 .tirage{margin:0;background:#f4f1ea;padding:12px 12px 46px;width:min(300px,24vw);box-shadow:0 2px 0 rgba(0,0,0,.15),0 50px 80px -30px rgba(0,0,0,.95);transform:rotate(-4deg);position:relative}
 .tirage::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 38%);pointer-events:none}
-.ti-img{aspect-ratio:900/1353;overflow:hidden;background:#20262c}
-.ti-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+
 .tirage figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#3a4048}
 .recit.vivant .ch[data-i="0"] .ch-vis{clip-path:none}
 .recit.vivant .ch[data-i="0"] .tirage{transform:translate3d(0,40vh,0) rotate(6deg);transition:transform .9s cubic-bezier(.16,1,.3,1)}
@@ -1900,8 +1899,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 
 /* BTS : un billet qui sort du guichet, puis composte */
 .recit.vivant .ch[data-i="1"] .ch-vis{clip-path:none}
-@keyframes sortBillet{0%{transform:translate3d(0,-104%,0)}30%{transform:translate3d(0,-62%,0)}38%{transform:translate3d(0,-62%,0)}68%{transform:translate3d(0,-22%,0)}76%{transform:translate3d(0,-22%,0)}94%{transform:translate3d(0,1.5%,0)}100%{transform:none}}
-@keyframes compo{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.85;transform:rotate(-12deg) scale(1)}}
+
+
 
 /* ESP : une affiche se compose sous nos yeux */
 .affiche{position:relative;width:min(300px,23vw);aspect-ratio:1/1.414;background:#f3f1ec;color:#0b0e13;overflow:visible;box-shadow:0 50px 80px -30px rgba(0,0,0,.95)}
@@ -1909,10 +1908,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .recit.vivant .ch[data-i="3"] .affiche{opacity:0;transform:translate3d(0,30px,0) rotate(3deg);transition:opacity .4s,transform .9s cubic-bezier(.16,1,.3,1)}
 .recit.vivant .ch[data-i="3"].on .affiche{opacity:1;transform:rotate(-2deg)}
 @keyframes grille{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes grilleOff{to{opacity:0}}
+
 @keyframes bloc{from{transform:scaleY(0)}to{transform:none}}
 @keyframes titre{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
-@keyframes ligneAf{to{opacity:1;transform:none}}
+
 .recit.vivant .ch[data-i="3"].sort .affiche{opacity:0;transform:scale(.85) rotate(-8deg);transition:opacity .4s,transform .55s cubic-bezier(.5,0,.75,0)}
 @media(max-width:860px){
   .tirage{width:42vw;padding:8px 8px 30px}.tirage figcaption{bottom:9px;font-size:.5rem}
@@ -1967,7 +1966,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 
 /* ═══ Plus de mouvement : les objets vivent une fois poses ═══ */
 /* le tirage flotte et suit le defilement */
-.recit.vivant .ch[data-i="0"].on .ti-img{animation:none}
+
 .recit.vivant .ch[data-i="0"].on .tirage{animation:flotte 5s ease-in-out 1.2s infinite}
 @keyframes flotte{0%,100%{rotate:0deg;translate:0 0}50%{rotate:1.6deg;translate:0 -8px}}
 /* le calendrier se balance sur sa spirale */
@@ -1985,7 +1984,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .pn-lampe::before{content:'';position:absolute;left:50%;top:-14px;width:2px;height:14px;background:#2a313b}
 .pn-cone{position:absolute;left:50%;top:8px;width:260%;height:180px;transform:translateX(-50%);pointer-events:none;opacity:0;
   background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,236,200,.38),rgba(255,236,200,0) 70%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
-.pn-cadre{position:relative;width:100%;aspect-ratio:4/3;background:#1b2028;padding:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,.95),inset 0 0 0 1px #2f3743}
+
 .pn-face{position:relative;width:100%;height:100%;display:grid;grid-template-columns:44% 56%;overflow:hidden;background:#f3f1ec}
 .pn-g{display:flex;flex-direction:column;justify-content:space-between;padding:8% 8%;color:#0b0e13}
 .pn-g b{font-family:'Anton',sans-serif;font-weight:400;font-size:min(7.5rem,7vw);line-height:.82;letter-spacing:-.02em}
@@ -1998,7 +1997,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
   background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px)}
 .l1{left:0}.l2{left:33.3%}.l3{left:66.6%}
 .le::after{content:'';position:absolute;left:0;right:0;top:-10px;height:10px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55))}
-.pn-pied{width:14px;height:70px;background:linear-gradient(90deg,#1b2028,#2f3743,#1b2028)}
+
 .recit.vivant .ch[data-i="3"] .ch-vis{clip-path:none}
 .recit.vivant .ch[data-i="3"] .panneau{opacity:0;transform:translate3d(0,40px,0);transition:opacity .4s,transform .8s cubic-bezier(.16,1,.3,1)}
 .recit.vivant .ch[data-i="3"].on .panneau{opacity:1;transform:none}
@@ -2013,30 +2012,30 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .recit.vivant .ch[data-i="3"].on .pn-face::after{opacity:0}
 .recit.vivant .ch[data-i="3"].sort .panneau{opacity:0;transform:translate3d(0,-30px,0) scale(.94);transition:opacity .4s,transform .5s cubic-bezier(.5,0,.75,0)}
 .recit:not(.vivant) .le{display:none}
-@media(max-width:860px){.panneau{width:76vw}.pn-g b{font-size:16vw}.pn-d strong{font-size:5vw}.pn-pied{height:40px}}
+@media(max-width:860px){.panneau{width:76vw}.pn-g b{font-size:16vw}.pn-d strong{font-size:5vw}}
 @media(prefers-reduced-motion:reduce){.le{display:none}.pn-cone{opacity:1!important;animation:none!important}}
 
 /* Prologue : viseur, mise au point, flash, puis le tirage se developpe */
-.ti-img{position:relative}
+
 .recit.vivant .ch[data-i="0"] .ch-vis{position:relative}
-@keyframes vfIn{from{opacity:0;transform:scale(1.15)}to{opacity:.95;transform:none}}
-@keyframes vfOut{to{opacity:0}}
-.recit.vivant .ch[data-i="0"].on .ti-img img{animation:revele 2.2s cubic-bezier(.4,0,.2,1) 1.35s both}
-.recit.vivant .ch[data-i="0"] .ti-img img{filter:none}
+
+
+
+
 /* le son sur telephone : dans la barre du haut, a cote du menu */
 @media(max-width:860px){.son{display:flex!important;position:fixed!important;top:14px!important;right:66px!important;bottom:auto!important;left:auto!important;height:36px!important;max-height:36px;width:40px;opacity:.9!important;z-index:501;padding:0!important;align-items:center;justify-content:center;transform:none!important}.son .son-t{display:none}}
 /* Bachelor sur telephone : le panneau ne recouvre plus l'annee */
-@media(max-width:860px){.panneau{width:64vw}.pn-pied{height:22px}.pn-lampes{height:22px}}
+@media(max-width:860px){.panneau{width:64vw}.pn-lampes{height:22px}}
 
 /* ═══ Un peu d'humour ═══ */
 /* le tirage : « Souriez... » puis le nom apres le declic */
 .recit.vivant .ch[data-i="0"] figcaption{opacity:1!important}
-@keyframes capAv{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+
 /* la 991 : trois clics, elle klaxonne */
 .ch-voiture{position:relative}
-.bulle-991{position:absolute;left:46%;top:-18%;background:#fff;color:#0b0e13;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;padding:.45rem .7rem;white-space:nowrap;opacity:0;transform:translate3d(-50%,10px,0) scale(.8);pointer-events:none;box-shadow:0 10px 20px rgba(0,0,0,.5)}
-.bulle-991::after{content:'';position:absolute;left:30%;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
-.bulle-991.vu{animation:bulle 2.4s cubic-bezier(.3,1.6,.5,1) both}
+
+
+
 @keyframes bulle{0%{opacity:0;transform:translate3d(-50%,10px,0) scale(.8)}12%,82%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}100%{opacity:0;transform:translate3d(-50%,-6px,0) scale(1)}}
 .ch-voiture.klaxon svg{animation:sursaut .35s ease}
 @keyframes sursaut{0%,100%{transform:none}30%{transform:translate3d(0,-6px,0) scaleY(1.03)}60%{transform:translate3d(0,2px,0)}}
@@ -2063,12 +2062,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .lanyard{position:absolute;left:50%;top:-40vh;width:22px;height:calc(40vh + 18%);margin-left:-11px;background:repeating-linear-gradient(180deg,var(--red) 0 30px,#b8261a 30px 32px)}
 .badge{position:relative;margin-top:16%;width:62%;background:#f4f5f7;color:#0b0e13;padding:16% 8% 8%;text-align:center;box-shadow:0 40px 60px -24px rgba(0,0,0,.95);transform-origin:50% -40%;display:flex;flex-direction:column;align-items:center;gap:.45rem}
 .badge::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:var(--red)}
-.badge-trou{position:absolute;left:50%;top:5%;width:38px;height:8px;margin-left:-19px;border-radius:4px;background:#06070a}
-.badge-logo{background:#0b0e13;padding:.5rem .8rem;width:100%}
-.badge-logo img{max-width:100%;max-height:64px;width:auto;display:block;margin:0 auto}
-.badge-role{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:#0b0e13;padding:.25rem .5rem}
+
+
+
+
 .badge b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;text-transform:uppercase}
-.badge-pied{font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.14em;color:#6d7682}
+
 /* sequence : AGCO d'abord, puis le badge Tredelec tombe */
 .recit.vivant .ch[data-i="2"] .stv-agco{opacity:0;transform:scale(.8)}
 .recit.vivant .ch[data-i="2"].on:not(.b2) .stv-agco{opacity:1;transform:none}
@@ -2079,7 +2078,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 /* le nom de l'entreprise, en grand dans le texte */
 .st-ou{display:block;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red2)}
 .st-nom{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1;color:#fff;margin:.15rem 0 .35rem;text-transform:uppercase}
-@media(max-width:860px){.recit.vivant .stv{width:52vw;justify-self:start}.stv-leg b{font-size:1.8rem}.st-nom{font-size:2rem}.badge-logo img{max-height:40px}.badge b{font-size:1rem}}
+@media(max-width:860px){.recit.vivant .stv{width:52vw;justify-self:start}.stv-leg b{font-size:1.8rem}.st-nom{font-size:2rem}.badge b{font-size:1rem}}
 
 /* ═══ Clins d'oeil, partout, discrets ═══ */
 .clin{position:relative}
@@ -2094,10 +2093,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .nav-logo span.roule{animation:roule 1.4s cubic-bezier(.5,0,.5,1)}
 @keyframes roule{0%{transform:none}35%{transform:translate3d(60px,0,0) rotate(360deg)}50%{transform:translate3d(60px,-14px,0)}100%{transform:none}}
 /* la petite bulle qui parle */
-.murmure{position:fixed;left:1.5rem;bottom:1.6rem;z-index:600;max-width:min(320px,80vw);font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;line-height:1.5;
-  color:var(--cream);background:rgba(6,7,10,.92);border:1px solid var(--border);border-left:3px solid var(--red2);padding:.65rem .85rem;opacity:0;transform:translate3d(0,12px,0);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1)}
-.murmure.vu{opacity:1;transform:none}
-@media(max-width:860px){.murmure{left:1rem;bottom:1rem}}
+
+
+
 /* le point final du contact tombe et rebondit */
 .c-big .l.point{display:inline-block}
 .c-big.leve .l.point{animation:point 1s cubic-bezier(.3,1.6,.5,1) 1.3s both}
@@ -2153,7 +2151,7 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 .ti-punaise{position:absolute;left:50%;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;
   background:radial-gradient(circle at 35% 35%,#ff8a7a,#e0301e 45%,#8f1b10);box-shadow:0 5px 6px rgba(0,0,0,.55)}
 .recit.vivant .ch[data-i="0"] figcaption{opacity:1!important}
-.recit.vivant .ch[data-i="0"].on .ti-img img{animation:none!important;filter:none!important}
+
 .recit.vivant .ch[data-i="0"] .tirage{transform:translate3d(0,-30vh,0) rotate(-14deg);opacity:0;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .3s}
 .recit.vivant .ch[data-i="0"].on .tirage{transform:none;opacity:1;animation:vent 2.6s cubic-bezier(.3,0,.3,1) .9s both,brise 7s ease-in-out 3.5s infinite}
 .recit.vivant .ch[data-i="0"] .ti-punaise{transform:translate3d(0,-26px,0) scale(1.8);opacity:0}
@@ -2175,7 +2173,7 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
   body.avec-3d #ouverture .hero-actions{gap:.5rem}
   body.avec-3d #ouverture .hero-btn{padding:.75rem 1rem}
   body.avec-3d #ouverture .hero-btn2{padding:.65rem .5rem;min-height:44px}
-  .hint-scroll{display:none}
+  
 }
 @media(max-width:860px) and (max-height:600px){
   body.avec-3d #ouverture .hero-desc{display:none}
@@ -2300,9 +2298,9 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
   /* le badge tient dans sa zone : plus compact, cordon plus court */
   .recit.vivant .stv-tred .badge{margin-top:6%;width:62%;padding:13% 7% 6%;gap:.3rem}
   .badge::after{height:9vh}
-  .badge-logo{padding:.35rem .5rem}.badge-logo img{max-height:28px!important}
-  .badge-role{font-size:.4rem;letter-spacing:.12em;padding:.2rem .35rem}
-  .badge b{font-size:.82rem;line-height:1}.badge-pied{white-space:nowrap;font-size:.42rem}
+  
+  
+  .badge b{font-size:.82rem;line-height:1}
   .recit.vivant .ch[data-i="4"] .ch-vis{gap:.4rem}
   .recit.vivant .ch-logo-tp img{max-height:7vh}
   .ch-route{width:84vw}
@@ -2321,7 +2319,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 @media(max-width:860px){
   .recit.vivant .ch{padding-top:calc(var(--nav-h,64px) + 5.6rem)!important}
-  .panneau{width:58vw!important}.pn-pied{height:14px!important}
+  .panneau{width:58vw!important}
   .recit.vivant .ch[data-i="3"] .ch-vis{margin-bottom:.8rem}
 }
 @media(max-width:860px) and (max-height:700px){
@@ -4385,39 +4383,6 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   if(pp&&lec) pp.addEventListener('scroll',function(){
     var m=pp.scrollHeight-pp.clientHeight; lec.style.setProperty('--lu',m>0?(pp.scrollTop/m).toFixed(3):0);
   },{passive:true});
-})();
-</script>
-<script>
-// ═══ Le son de l'histoire : chaque objet a le sien ═══
-(function(){
-  var S=function(n){ if(window.__jmSon) window.__jmSon(n); };
-  var sec=document.getElementById('histoire'); if(!sec) return;
-  var minus=[];
-  function plus(f,ms){ minus.push(setTimeout(f,ms)); }
-  function stop(){ minus.forEach(clearTimeout); minus=[]; }
-  var scenes={
-    0:function(){ plus(function(){S('punaise');},750); plus(function(){S('balai');},900); },
-    1:function(){ [600,1200].forEach(function(t){ plus(function(){S('punaise');},t); }); },
-    2:function(){},
-    3:function(){ plus(function(){S('colle');},500); plus(function(){S('lampe');},1800); },
-    4:function(){},
-    5:function(){ plus(function(){S('touche');},350); plus(function(){S('touche');},650); plus(function(){S('tampon');},1300); }
-  };
-  var avant=-1;
-  new MutationObserver(function(){
-    var i=-1; sec.querySelectorAll('.ch').forEach(function(c,k){ if(c.classList.contains('on')) i=k; });
-    if(i===avant) return;
-    var sortant=avant; avant=i; stop();
-
-    if(i>=0){ if(sortant>=0 && sortant!==4) S('page'); scenes[i]&&scenes[i](); }
-  }).observe(sec,{subtree:true,attributes:true,attributeFilter:['class']});
-  // le calendrier : chaque feuille, l'arrachage, le tampon
-  var cal=sec.querySelector('.cal'), num=cal&&cal.querySelector('.cal-num'), dernier=0;
-  if(num) new MutationObserver(function(){ var t=performance.now(); if(t-dernier>55){ dernier=t; S('feuille'); } }).observe(num,{childList:true,characterData:true,subtree:true});
-  if(cal) new MutationObserver(function(m){
-    m.forEach(function(r){ r.addedNodes&&[].forEach.call(r.addedNodes,function(n){ if(n.classList&&n.classList.contains('cal-arrache')) S('arrache'); }); });
-  }).observe(cal,{childList:true});
-  if(cal) new MutationObserver(function(){ if(cal.classList.contains('fini')) setTimeout(function(){S('tampon');},80); }).observe(cal,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
