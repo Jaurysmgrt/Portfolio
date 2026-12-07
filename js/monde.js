@@ -304,7 +304,7 @@ export async function demarrer(opts = {}) {
     for (const [cu, cv, ww, hh] of [[0, H / 2 + bord / 2, W + bord * 2, bord], [0, -H / 2 - bord / 2, W + bord * 2, bord], [-W / 2 - bord / 2, 0, bord, H], [W / 2 + bord / 2, 0, bord, H]])
       boite(ww, hh, 0.035, matCadre, cu, cv, 0.0185, F);
     if (pp) { const fond = new THREE.Mesh(new THREE.PlaneGeometry(W, H), matPP); fond.position.z = 0.006; F.add(fond); }
-    const img = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: p.src ? texture(p.src) : null, roughness: 0.6 })); img.position.z = 0.0075; F.add(img);
+    const img = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: p.src ? texture(p.src) : null, roughness: 0.6, emissive: 0x000000 })); img.material.emissiveMap = img.material.map; img.position.z = 0.0075; F.add(img);
     const vt = new THREE.Mesh(new THREE.PlaneGeometry(W, H), matVerre); vt.position.z = 0.03; F.add(vt);
     return img;
   }
@@ -405,7 +405,8 @@ export async function demarrer(opts = {}) {
     const src = v.poster || (id ? 'images/videos/' + id + '.webp' : ''); if (src) { const im = new Image(); im.onload = () => { o.im = im; peindreEcrans(); }; im.src = src; } return o; });
   const idsVideos = vids.map(o => { const id = oeuvres.length; oeuvres.push({ p: { titre: o.v.titre, cat: o.v.cat, desc: o.v.desc, video: o.v.vsrc }, mesh: new THREE.Object3D() }); return id; });
   let vCourante = 0;
-  const imPs = image(prim('halloween').src), imsLr = [autos[0], autos[3], nuits[1], autos[1], prim('voss'), nuits[2]].filter(Boolean).map(p => image(p.src));
+  const idsNuit = nuits.map(p => oeuvre(Object.assign({}, p), new THREE.Object3D()));
+  const imPs = image(prim('halloween').src), imsLr = nuits.concat([autos[5], autos[3]]).filter(Boolean).slice(0, 6).map(p => image(p.src));
   const mkEcran = (w, h) => toile(w, h, (g) => { g.fillStyle = '#111'; g.fillRect(0, 0, w, h); });
   const eC = mkEcran(2100, 900), eG = mkEcran(1600, 900), eD = mkEcran(1600, 900);
   function peindreEcrans() {
@@ -429,6 +430,8 @@ export async function demarrer(opts = {}) {
   // le bureau, adosse au meuble bas ; les ecrans s'y posent quand il est la
   poser('metal_office_desk', xB, 0, -17.2, 0, 1, o => {
     const b0 = aTaille(o, { w: 1.7 }); o.position.z += -17.6 - b0.min.z; o.updateMatrixWorld(true);
+    // noir mat : il s'accorde au bois chaud, au lieu du gris de bureau d'entreprise
+    o.traverse(m => { if (!m.isMesh) return; m.material = m.material.clone(); m.material.color = new THREE.Color(0x1c1a18); m.material.metalness = 0.15; m.material.roughness = 0.62; m.material.needsUpdate = true; });
     const b = new THREE.Box3().setFromObject(o), yD = b.max.y, zE = b.min.z + 0.2;
     ombreSol(xB, (b.min.z + b.max.z) / 2, 2.0, 1.1, 0.45);
     const poserEcran = (tex, x, z, ry, w, nom, cat, faire) => poser('Ultrawide', x, yD, z, ry, 1, e => { aTaille(e, { w });
@@ -503,15 +506,15 @@ export async function demarrer(opts = {}) {
   const murHaut = mur(31.27, 0, Math.PI / 2);           // u = -z
   const idUber = oeuvre(prim('uber'), cadre(murHaut, -zS, 3.55, prim('uber'), 1.0, 1.6));
   // le fil de tirages devant la baie : ses photos, a contre-jour
-  const idsFil = [], idsNuit = [];
+  const idsFil = [];
   { const zF = -18.8, yF = 2.25, x0 = 31.55, x1 = 34.45;
     const fil = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, x1 - x0 + 0.2, 6), mat(0x222222, 0.6)); fil.rotation.z = Math.PI / 2; fil.position.set((x0 + x1) / 2, yF, zF); monde.add(fil);
-    const tirages = nuits.concat([autos[2], autos[4], autos[0]]).filter(Boolean);
-    tirages.forEach((p, k) => { const w = 0.34, h = w * p.h / p.w, x = x0 + 0.17 + k * (x1 - x0 - 0.34) / (tirages.length - 1);
+    const tirages = [autos[0], autos[2], autos[1], autos[4], autos[3]].filter(Boolean);
+    tirages.forEach((p, k) => { const w = 0.4, h = w * p.h / p.w, x = x0 + 0.2 + k * (x1 - x0 - 0.4) / (tirages.length - 1);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.02, h + 0.02), new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.9, side: THREE.DoubleSide })); t.position.set(x, yF - h / 2 - 0.025, zF);  monde.add(t);
       const im = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture(p.src), roughness: 0.5, emissive: 0xffffff, emissiveIntensity: 0.6 })); im.material.emissiveMap = im.material.map; im.position.z = 0.001; t.add(im);
       boite(0.016, 0.055, 0.01, mat(0xc9a36a, 0.6), x, yF, zF + 0.004);
-      const id = oeuvre(Object.assign({}, p), im); idsFil.push(id); if (/nuit-/.test(p.src)) idsNuit.push(id); }); }
+      const id = oeuvre(Object.assign({}, p), im); idsFil.push(id); }); }
 
   // ═══════════ le comptoir : le contact ═══════════
   // l'ilot de la cuisine (dessus a y = 0.893) : le CV, le telephone, un cafe, le caisson ALTERNANCE
@@ -558,9 +561,9 @@ export async function demarrer(opts = {}) {
   const arrets = [
     { cam: V(30.5, 1.62, -13.75), vise: V(28.6, 1.3, -17.5), ids: [], nom: 'Bienvenue', sous: 'Le salon · faites défiler pour avancer' },
     { cam: V(29.75, 1.58, -16.0), vise: V(27.15, 1.5, -15.95), ids: [idHall, idAtol, idVossRue], nom: 'Mes campagnes', sous: 'Cliquez sur un cadre pour l’ouvrir' },
-    { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
+    { cam: V(29.15, 1.58, -14.95), vise: V(29.2, 1.25, -17.9), ids: idsVideos.concat([idVoiture], idsPochettes, idsNuit), nom: 'Le bureau de montage', sous: 'Mes vidéos à l’écran, mes passions sur l’étagère' },
     { cam: V(34.4, 1.65, -15.85), vise: V(31.8, 1.45, -17.6), ids: [idVossP, idUber], nom: 'Le studio photo', sous: 'Le shooting VOSS · cliquez sur la bouteille', via: COULOIR },
-    { cam: V(33.0, 1.7, -17.0), vise: V(33.0, 1.95, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Ma série de nuit et mes voitures, au fil' },
+    { cam: V(33.0, 1.7, -17.0), vise: V(33.0, 1.95, -19.1), ids: idsFil, nom: 'Mes photos', sous: 'Mes photos de voitures, au fil' },
     { cam: V(32.85, 1.45, -15.45), vise: V(32.85, 1.0, -14.2), ids: [], nom: 'Me contacter', sous: 'Le CV, le téléphone, et un mail en un clic', fin: true },
   ];
   const STATIONS = [];
@@ -652,7 +655,7 @@ export async function demarrer(opts = {}) {
   }
 
   // ── la fiche ──
-  let ouverte = null;
+  let ouverte = null, foyer = null, zf = 0;
   function ouvrirFiche(id) {
     const o = oeuvres[id]; if (!o) return; vue(id);
     ouverte = id; bruitage('clac');
@@ -662,6 +665,9 @@ export async function demarrer(opts = {}) {
     const vis = $('ficheVis'); vis.innerHTML = '';
     if (p.groupe) pieces.filter(q => q.groupe === p.groupe && q.src !== p.src).slice(0, 4).forEach(q => {
       const im = document.createElement('img'); im.src = q.src; im.alt = q.titre || ''; im.loading = 'lazy'; vis.appendChild(im); });
+    else if (p.src && !p.video) { const im = document.createElement('img'); im.src = p.src; im.alt = p.titre || ''; im.style.gridColumn = '1 / -1'; vis.appendChild(im); }
+    // la camera s'approche de ce qu'on ouvre
+    foyer = null; if (o.mesh && o.mesh.parent) { o.mesh.updateMatrixWorld(true); foyer = new THREE.Vector3().setFromMatrixPosition(o.mesh.matrixWorld); }
     const go = $('ficheGo');
     if (p.video) { go.href = p.video; go.target = '_blank'; go.rel = 'noopener'; go.textContent = 'Voir la vidéo ↗'; }
     else { go.href = p.groupe ? 'index.html#p-' + p.groupe : 'index.html#selection'; go.removeAttribute('target'); go.textContent = 'Voir la fiche complète →'; }
@@ -769,6 +775,7 @@ export async function demarrer(opts = {}) {
 
   // pour verifier une vue precise : monde.html?vue=x,y,z,cx,cy,cz
   const VUE = (new URLSearchParams(location.search).get('vue') || '').split(',').map(Number).filter(n => !isNaN(n)).length === 6 ? new URLSearchParams(location.search).get('vue').split(',').map(Number) : null;
+  let tEntree = 0; const sobre = matchMedia('(prefers-reduced-motion:reduce)').matches, qFoyer = new THREE.Quaternion();
   const qRoute = new THREE.Quaternion(), qVue = new THREE.Quaternion(), mRoute = new THREE.Matrix4(), haut = new THREE.Vector3(0, 1, 0);
   const vTan = new THREE.Vector3(), vDev = new THREE.Vector3();
   const pCam = new THREE.Vector3(), pVise = new THREE.Vector3(), vTmp = new THREE.Vector3(), vLat = new THREE.Vector3();
@@ -815,6 +822,17 @@ export async function demarrer(opts = {}) {
     // un soupcon de parallaxe a la souris, rien de plus
     sourisL.lerp(souris, 1 - Math.exp(-dt * 3));
     cam.rotateY(-sourisL.x * 0.035); cam.rotateX(sourisL.y * 0.025);
+    // l'entree : un lent travelling avant sur le salon, a l'arrivee
+    if (dedans && !tEntree && tPret) tEntree = t;
+    if (tEntree && t - tEntree < 2600 && !sobre) { const u = (t - tEntree) / 2600, k = 1 - Math.pow(1 - u, 3);
+      vTmp.set(0, 0, 1).applyQuaternion(cam.quaternion); cam.position.addScaledVector(vTmp, 1.1 * (1 - k)); cam.position.y += 0.22 * (1 - k); }
+    // une oeuvre ouverte : la camera s'en approche, et la decale a gauche de la fiche
+    zf += ((ouverte !== null && foyer ? 1 : 0) - zf) * (1 - Math.exp(-dt * (ouverte !== null ? 2.6 : 3.4)));
+    if (foyer && zf > 0.002 && !sobre) { const k = zf * zf * (3 - 2 * zf);
+      vTmp.copy(foyer).sub(cam.position); const d = vTmp.length(); const av = Math.max(0, Math.min(d * 0.42, d - 1.15));
+      cam.position.addScaledVector(vTmp.normalize(), av * k);
+      vLat.set(1, 0, 0).applyQuaternion(cam.quaternion); vDev.copy(foyer).addScaledVector(vLat, innerWidth > 760 ? Math.min(0.55, d * 0.16) : 0);
+      qFoyer.setFromRotationMatrix(mRoute.lookAt(cam.position, vDev, haut)); cam.quaternion.slerp(qFoyer, k * 0.9); }
     if (VUE) { cam.position.set(VUE[0], VUE[1], VUE[2]); cam.lookAt(VUE[3], VUE[4], VUE[5]); }
 
     // l'arret courant : la chasse, le studio, la voiture, le bureau
@@ -847,6 +865,12 @@ export async function demarrer(opts = {}) {
       const touche = rayon.intersectObjects(cliquables, false);
       const n = touche.length && touche[0].distance < 14 ? touche[0].object : null;
       if (n !== survole) {
+        // (seulement les tirages qui ont deja leur carte d'emission : aucun shader a recompiler)
+        const allume = (m, on) => { if (!m || m.userData.oeuvre === undefined || !m.material || !m.material.emissive || !m.material.emissiveMap) return;
+          if (m.userData.e0 === undefined) { m.userData.e0 = m.material.emissiveIntensity || 0; m.userData.c0 = m.material.emissive.getHex(); }
+          if (on) { m.material.emissive.setHex(0xffffff); m.material.emissiveIntensity = (m.userData.c0 ? m.userData.e0 : 0) + 0.2; }
+          else { m.material.emissive.setHex(m.userData.c0); m.material.emissiveIntensity = m.userData.e0; } };
+        allume(survole, false); allume(n, true);
         survole = n; document.body.classList.toggle('vise', !!n); cv.style.cursor = n ? 'pointer' : '';
         if (n) { elCT.textContent = n.userData.clic.nom; elCC.textContent = n.userData.clic.cat || ''; if (elCA) elCA.style.display = n.userData.oeuvre !== undefined ? '' : 'none'; bruitage('tic'); }
       }

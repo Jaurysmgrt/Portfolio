@@ -574,7 +574,7 @@ button.visite:active{transform:translateX(-50%) scale(.97)}
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
   }
-  import('./js/monde.js?v=58').then(function(m){
+  import('./js/monde.js?v=59').then(function(m){
     return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
   }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);
