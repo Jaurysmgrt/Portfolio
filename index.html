@@ -2225,7 +2225,10 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 @media(max-width:860px) and (max-height:700px){.recit.vivant .stv{width:40vw}.recit.vivant .ch[data-i="2"] .stv-tred .badge{width:56%}}
 
 /* ═══ Textes de l'histoire : chiffre par chiffre, lettre par lettre, mot par mot (jamais coupes) ═══ */
-.recit.vivant .ch-tag.ln,.recit.vivant .ch-t.ln,.recit.vivant .ch-p.ln,.recit.vivant .ch-an.ln{opacity:1!important;transform:none!important}
+.recit.vivant .ch-an.ln,.recit.vivant .ch-p.st.ln{opacity:1!important;transform:none!important}
+/* les blocs de texte : un fondu court, sans grand deplacement */
+.recit.vivant .ch-tag.ln,.recit.vivant .ch-t.ln,.recit.vivant .ch-p.ln:not(.st){transform:translate3d(0,14px,0)}
+.recit.vivant .ch.on .ch-tag.ln,.recit.vivant .ch.on .ch-t.ln,.recit.vivant .ch.on .ch-p.ln:not(.st){transform:none}
 /* l'annee reste alignee sur le texte : plus de glissement lateral au defilement */
 .recit.vivant .ch-an > span{opacity:1!important;transform:none!important}
 .tx{display:inline-block;white-space:nowrap}
@@ -2446,6 +2449,9 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .avail-pill,.hero-sub{font-size:max(11.5px,.72rem)!important}
 .avail-pill{white-space:nowrap;width:max-content;max-width:100%}
 .sel-fams button{font-size:11px!important;letter-spacing:.1em}
+/* typographie : pas de mot orphelin en fin de paragraphe, titres equilibres */
+p,.hero-desc,.ch-p,.pp-brief-txt{text-wrap:pretty}
+h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
 /* ═══ Allegement : moins de decor, plus d'air autour du travail ═══
    (rien n'est supprime : le decor est simplement masque) */
 .rc-num{display:none!important}                 /* les chiffres geants derriere chaque chapitre */
@@ -2628,7 +2634,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
     </div>
   </div>
   <div class="hero-bottom">
-    <p class="hero-desc">Créatif, curieux, impliqué. Je crée des visuels qui racontent quelque chose. Publicité, graphisme, photo, vidéo.</p>
+    <p class="hero-desc">De l’affiche au montage vidéo, j’aime tout faire. Mon truc : trouver l’idée simple qui accroche, et la soigner jusqu’au bout.</p>
     <div class="hero-actions">
       <a href="#contact" class="hero-btn" id="ctaContact" onclick="openContact(event)">Me contacter →</a>
       <a href="#portfolio" class="hero-btn2">Voir les projets ↓</a>
@@ -4020,41 +4026,7 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
 })();
 </script>
 <script>
-// ═══ LE DEFILEMENT LISSE ═══
-// La molette donne des crans : on les adoucit en animant le vrai defilement
-// de la page (pas une couche decalee), donc les elements fixes restent
-// fixes et rien ne tremble. Clavier, barre et tactile restent natifs.
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.documentElement.style.scrollBehavior='auto';
-  var cur=0, cible=0, actif=false, raf=0, tPrec=0;
-  function ailleurs(t){
-    return !!(t && t.closest && t.closest('.pp.on,.lb,.vmodal,.cmod.on,.nav-mob,textarea,select,[data-natif]'));
-  }
-  function maxY(){ return document.documentElement.scrollHeight-innerHeight; }
-  function pas(t){
-    var dt=Math.min(50,t-tPrec); tPrec=t;
-    cur+=(cible-cur)*(1-Math.exp(-dt/85));
-    if(Math.abs(cible-cur)<.4){ cur=cible; actif=false; }
-    window.scrollTo(0,cur);
-    if(actif) raf=requestAnimationFrame(pas);
-  }
-  addEventListener('wheel',function(e){
-    if(e.ctrlKey || e.defaultPrevented || ailleurs(e.target)) return;
-    if(document.body.style.overflow==='hidden') return;
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    var d=e.deltaY*(e.deltaMode===1?40:(e.deltaMode===2?innerHeight:1));
-    if(!actif){ cur=window.scrollY; cible=cur; }
-    cible=Math.max(0,Math.min(maxY(),cible+d));
-    if(!actif){ actif=true; tPrec=performance.now(); raf=requestAnimationFrame(pas); }
-  },{passive:false});
-  // un autre moyen a fait defiler (ancre, clavier, barre) : on lui laisse la main
-  addEventListener('scroll',function(){
-    if(actif && Math.abs(window.scrollY-cur)>4){ actif=false; cancelAnimationFrame(raf); }
-  },{passive:true});
-})();
+// Le defilement reste celui du systeme : pas d'effet de glisse ajoute.
 
 // ═══ LES MOUVEMENTS ═══
 // Une seule boucle : elle lit la position une fois par image et donne a
@@ -4194,7 +4166,7 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
 (function(){
   var k=0;
   document.querySelectorAll('.hero .hn > span').forEach(function(sp,ligne){
-    var mot=sp.textContent; sp.setAttribute('aria-label',mot); sp.textContent='';
+    var mot=sp.textContent; sp.setAttribute('role','img'); sp.setAttribute('aria-label',mot); sp.textContent='';
     mot.split('').forEach(function(ch,j){
       var l=document.createElement('span'); l.className='lt'; l.setAttribute('aria-hidden','true'); l.textContent=ch;
       l.style.setProperty('--i',k++);
@@ -4515,10 +4487,10 @@ setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length
     })(el);
   }
   sec.querySelectorAll('.ch').forEach(function(ch){
-    decouper(ch.querySelector('.ch-tag'),'lettre',.05);
+    // seule l'annee garde son entree lettre par lettre : c'est la signature du chapitre.
+    // Les autres textes arrivent d'un bloc, plus lisibles (sauf les stages, qui s'echangent mot a mot)
     decouper(ch.querySelector('.ch-an > span'),'lettre',.12);
-    decouper(ch.querySelector('.ch-t'),'lettre',.35);
-    var d=.55; ch.querySelectorAll('.ch-p').forEach(function(p){ decouper(p,'mot',d); d+=.18; });
+    var d=.55; ch.querySelectorAll('.ch-p.st').forEach(function(p){ decouper(p,'mot',d); d+=.18; });
   });
 })();
 </script>

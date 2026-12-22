@@ -342,6 +342,15 @@ body.fiche-ouverte .menu,body.fiche-ouverte .rail{opacity:0;pointer-events:none;
 #veine,.hud{touch-action:none}
 .guide{pointer-events:none}
 
+/* l'ecran de chargement lisible : contraste AA, rien sous 11 px */
+.ch-tete{font-size:.72rem;letter-spacing:.12em}
+.ch-etapes{font-size:.72rem;letter-spacing:.08em}
+.ch-etapes li{color:rgba(236,232,225,.74)}
+.ch-etapes small{font-size:.7rem;color:rgba(236,232,225,.74)}
+.ch-conseils b{font-size:.7rem;letter-spacing:.12em;color:var(--red2)}
+.ch-conseils div{font-size:.82rem;color:rgba(236,232,225,.82)}
+.in-hud{font-size:.7rem;letter-spacing:.14em;color:rgba(236,232,225,.78)}
+.in-passer{font-size:.7rem;letter-spacing:.12em;color:rgba(236,232,225,.74)}
 /* ═══ Le verre : les commandes flottent au-dessus de l'appartement ═══ */
 .verre{background:rgba(14,16,20,.46);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
   border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#f4f1ea;text-shadow:none;
@@ -574,7 +583,7 @@ button.visite:active{transform:translateX(-50%) scale(.97)}
     document.body.classList.add('dedans');
     setTimeout(function(){ intro.remove(); }, 1000);
   }
-  import('./js/monde.js?v=59').then(function(m){
+  import('./js/monde.js?v=60').then(function(m){
     return m.demarrer({ progres: progres, pret: estPret, visible: function(){ return parti; } });
   }).catch(function(e){ console.error(e); document.getElementById('repli').classList.add('on'); });
   document.getElementById('entrer').addEventListener('click', entrer);
