@@ -280,8 +280,6 @@ void main(){float s=uV*0.0035;
   vec4 c=vec4(texture2D(uMap,vUv+vec2(s,0.)).r,texture2D(uMap,vUv).g,texture2D(uMap,vUv-vec2(s,0.)).b,1.);
   c.rgb=mix(vec3(0.06,0.07,0.09),c.rgb,uOk);
   c.rgb*=mix(0.55,1.0,uFocus);
-  float e=smoothstep(0.0,0.012,vUv.x)*smoothstep(1.0,0.988,vUv.x)*smoothstep(0.0,0.012,vUv.y)*smoothstep(1.0,0.988,vUv.y);
-  c.rgb=mix(vec3(1.0,0.23,0.14)*uFocus,c.rgb,e);
   gl_FragColor=c;}`;
 
   const H = 3.1, ECART = 0.55;
@@ -402,7 +400,7 @@ void main(){float s=uV*0.0035;
 
   function taille() {
     const [w, h] = tailleCadre(canvas); if (w === w0 && h === h0 && qv === Q.v) return; w0 = w; h0 = h; qv = Q.v; r.setPixelRatio(dpr()); c.setPixelRatio(dpr());
-    r.setSize(w, h, false); c.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 62 : 42; cam.updateProjectionMatrix();
+    r.setSize(w, h, false); c.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 53 : 42; cam.updateProjectionMatrix();
   }
 
   let dernierDefil = performance.now(), pose = true;
@@ -427,7 +425,7 @@ void main(){float s=uV*0.0035;
     angle += (p * total - angle) * 0.2;
     arc.rotation.y = angle;
     cam.position.set(mx * 0.35, -0.2 - my * 0.2 + Math.min(0.3, Math.abs(vit) * 0.4), RECUL + Math.min(1.2, Math.abs(vit) * 1.6));
-    cam.lookAt(0, -0.38, -R);
+    cam.lookAt(0, cam.aspect < 1 ? 0.12 : -0.38, -R);   // sur telephone, les images descendent sous les onglets
     let best = 0, bd = 9;
     plans.forEach((pl, i) => {
       const d = Math.abs(pl.ang + angle);

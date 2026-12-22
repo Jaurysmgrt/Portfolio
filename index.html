@@ -2485,11 +2485,91 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
 /* la fiche projet : le brief se lit comme un texte d'edition, pas dans une plaque */
 .pp-brief{background:none!important;border:0!important;border-left:2px solid var(--red)!important;box-shadow:none!important;padding:.2rem 0 .2rem 1.8rem!important;margin-bottom:3.2rem}
 .pp-brief-txt{color:rgba(241,246,251,.78)!important;font-size:1rem;line-height:1.8}
+/* ═══ Recomposition : le travail d'abord ═══ */
+/* l'accueil : le nom plein a gauche, une affiche entiere a droite */
+.hn2 span{-webkit-text-stroke:0!important;color:var(--cream)!important}
+body.avec-3d #ouverture{height:145vh}
+.sel-lbl{white-space:nowrap}
+@media(min-width:861px) and (max-width:1340px){.sel-aide{display:none}}
+body.avec-3d #ouverture .colle{background:#06070a}
+.hero-title-block{align-items:flex-start;text-align:left;gap:.1em}
+.hero-rule{margin:1.6rem 0 0;transform-origin:0 50%}
+.hero-rule .hr-txt{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.15rem,1.9vw,1.8rem)!important;letter-spacing:.03em!important;color:var(--cream);line-height:1.1}
+.hero-rule .hr-line{background:linear-gradient(to right,var(--red),transparent)}
+.hero-title-block .hero-col-l{gap:1rem;margin-top:1.2rem}
+.hero-sub{color:rgba(226,236,246,.78)}
+.hero-desc{color:rgba(226,236,246,.8)}
+.hero-col-r{flex-direction:row;align-items:flex-end;gap:2rem}
+.hero-stats{display:flex;flex-direction:column;gap:1.6rem}
+.hero-stats .hstat{text-align:left}
+.hero-visuel{display:block;line-height:0;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.hero-visuel img{display:block;width:auto;height:min(60vh,44vw)}
+.hero-visuel:focus-visible{outline:2px solid var(--red2);outline-offset:6px}
+@media(hover:hover){.hero-visuel:hover{transform:translateY(-6px)}}
+@media(min-width:861px){
+  .hero-body{grid-template-columns:minmax(0,1fr) auto;gap:3rem;padding-top:calc(var(--nav-h,70px) + 1rem)}
+  .hero .hn1 span,.hero .hn2 span{font-size:min(12.5vw,25vh)}
+  body.avec-3d #ouverture .cv-3d{left:20vw}
+  .hero-bottom{padding:1.1rem 0 1.8rem}
+}
+@media(max-width:860px){
+  .hero-title-block{width:100%}
+  .hero-rule{margin-top:.7rem}
+  body.avec-3d #ouverture .hero-body{align-items:stretch}
+  body.avec-3d #ouverture .hn1 span,body.avec-3d #ouverture .hn2 span{font-size:min(23vw,12.4svh)}
+  body.avec-3d #ouverture .hero-col-r,.hero-col-r{justify-content:flex-start;align-items:flex-end;gap:1.4rem;margin-top:.9rem;flex-direction:row}
+  .hero-visuel img{height:min(29svh,74vw)}
+  .hero-stats{gap:.9rem}
+}
+/* les projets choisis */
+#phares{position:relative;z-index:1;background:#06070a;padding:calc(var(--nav-h,70px) + 4vh) 6vw 14vh;scroll-margin-top:0}
+body.avec-3d #phares{margin-top:-100vh}
+.ph-titre{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1;text-transform:uppercase;color:var(--cream);margin:0 0 4vh}
+.ph a{color:inherit;text-decoration:none;display:block}
+.ph img{display:block;width:100%;height:auto}
+.ph h3{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(3rem,7.5vw,7.5rem);line-height:.92;text-transform:uppercase;color:var(--cream);margin:0}
+.ph-quoi{font-size:1.05rem;font-weight:600;color:var(--cream);margin:1.1rem 0 .5rem}
+.ph-p{font-size:1.05rem;line-height:1.6;color:rgba(226,236,246,.78);max-width:44ch;margin:0}
+.ph-voir{display:inline-block;margin-top:1.5rem;font-weight:600;font-size:1.05rem;color:var(--cream);padding-bottom:.25rem;background:linear-gradient(var(--red2),var(--red2)) 0 100%/2.2rem 2px no-repeat;transition:background-size .3s cubic-bezier(.16,1,.3,1)}
+.ph a:hover .ph-voir,.ph a:focus-visible .ph-voir{background-size:100% 2px}
+.ph a:focus-visible{outline:2px solid var(--red2);outline-offset:10px}
+.ph+.ph,.ph-duo{margin-top:16vh}
+.ph-tout{display:inline-flex;align-items:center;min-height:52px;margin-top:12vh;padding:0 1.8rem;border:1px solid rgba(226,236,246,.35);font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cream);text-decoration:none;transition:border-color .2s,background .2s}
+.ph-tout:hover,.ph-tout:focus-visible{border-color:var(--red2);background:rgba(212,42,27,.15)}
+@media(min-width:861px){
+  .ph-fiveguys a{display:grid;grid-template-columns:min(54vw,76vh) minmax(0,1fr);gap:4vw;align-items:end}
+  .ph-voss .ph-txt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5vw;margin-top:2rem}
+  .ph-voss h3{grid-row:1/4}
+  .ph-voss .ph-quoi{margin-top:.4rem}
+  .ph-voss .ph-voir{justify-self:start}
+  /* memes hauteurs, images entieres : les largeurs suivent les proportions */
+  .ph-duo{display:grid;grid-template-columns:min(44vw,56vh) min(38.6vw,49.1vh);justify-content:space-between}
+  .ph-duo .ph+.ph{margin-top:0}
+  .ph-duo h3{font-size:clamp(2.6rem,5vw,5rem);margin-top:1.8rem}
+}
+@media(max-width:860px){
+  #phares{padding-left:5vw;padding-right:5vw;padding-bottom:10vh}
+  .ph+.ph,.ph-duo{margin-top:9vh}
+  .ph h3{margin-top:1.2rem;font-size:clamp(2.8rem,15vw,4.4rem)}
+  .ph-quoi{margin-top:.7rem}
+  .ph-tout{margin-top:8vh;width:100%;justify-content:center;box-sizing:border-box}
+}
+/* l'histoire vient apres : elle ne passe plus sous la 3D */
+body.avec-3d #histoire{margin-top:0;background:#06070a}
+/* textes secondaires plus grands et plus clairs */
+.ch-p,.recit.vivant .ch-p{color:rgba(226,236,246,.8)}
+.ch-tag{font-size:.78rem}
+.sel-fam{font-size:.8rem;letter-spacing:.12em;margin-bottom:.7rem}
+.sel-c{font-size:.85rem;letter-spacing:.06em;color:rgba(226,236,246,.78);margin-top:.9rem}
+.sel-tot{font-size:.8rem;letter-spacing:.1em;color:rgba(226,236,246,.78);margin-top:.4rem}
+/* au doigt, une seule consigne (les deux versions s'affichaient l'une apres l'autre) */
+@media(max-width:860px){.sel-aide{font-size:0!important}.sel-aide::before{font-size:11px}}
+@media(max-width:860px){.recit.vivant .ch-p{font-size:.92rem}.sel-fam{font-size:.72rem}.sel-c{font-size:.75rem}}
 </style>
 </head>
 <body>
 
-<a class="skip" href="#selection">Aller aux projets</a>
+<a class="skip" href="#phares">Aller aux projets</a>
 
 
 
@@ -2609,8 +2689,8 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
 <nav id="nav">
   <a href="#" class="nav-logo">J<span>.</span>M</a>
   <div class="nav-links">
+    <a href="#phares">Projets</a>
     <a href="#histoire">Mon histoire</a>
-    <a href="#portfolio">Projets</a>
     <a href="#contact" class="nav-dispo" onclick="openContact(event)"><i></i>Recherche alternance</a>
     <a href="#contact" class="nav-cta" onclick="openContact(event)">Contact</a>
   </div>
@@ -2618,8 +2698,8 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
 </nav>
 <a href="#contact" class="dispo-mob" onclick="openContact(event)"><i></i>Recherche alternance</a>
 <div class="nav-mob" id="navMob">
+  <a href="#phares" class="nm">Projets</a>
   <a href="#histoire" class="nm">Mon histoire</a>
-  <a href="#portfolio" class="nm">Projets</a>
   <a href="#contact" class="nm" onclick="openContact(event)">Contact</a>
   <a href="CV-Jaurys-Maigret.pdf" class="nm" download>CV · PDF</a>
   <a href="https://www.linkedin.com/in/jaurys-maigret" class="nm" target="_blank" rel="noopener">LinkedIn</a>
@@ -2640,32 +2720,89 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
     <span>ESP Paris · Master DA</span>
   </div>
   <div class="hero-body">
-    <div class="hero-col-l">
-      <div class="avail-pill"><span class="avail-dot"></span>4 jours en entreprise · 1 à l’école</div>
-      <div class="hero-sub">Publicité · Graphisme<br>Création visuelle</div>
-    </div>
     <div class="hero-title-block">
       <div class="hn hn1"><span>JAURYS</span></div>
-      <div class="hero-rule"><div class="hr-line"></div><div class="hr-txt">Direction<br>Artistique</div><div class="hr-line"></div></div>
       <div class="hn hn2"><span>MAIGRET</span></div>
+      <div class="hero-rule"><div class="hr-txt">Direction artistique</div><div class="hr-line"></div></div>
+      <div class="hero-col-l">
+        <div class="hero-sub">Publicité · Graphisme · Création visuelle</div>
+        <div class="avail-pill"><span class="avail-dot"></span>4 jours en entreprise · 1 à l’école</div>
+      </div>
     </div>
     <div class="hero-col-r">
-      <div class="hstat"><span class="hstat-n">22</span><span class="hstat-l">Ans</span></div>
-      <div class="hstat"><span class="hstat-n">3</span><span class="hstat-l">Expériences</span></div>
-      <div class="hstat"><span class="hstat-n">10+</span><span class="hstat-l">Projets</span></div>
+      <a class="hero-visuel" href="#p-fiveguys" data-projet="fiveguys" aria-label="Ouvrir le projet Five Guys">
+        <img src="images/five-guys-produit.jpg" alt="Affiche Five Guys « Pas besoin d’en faire trop »" width="1600" height="2263" fetchpriority="high" decoding="async">
+      </a>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">22</span><span class="hstat-l">Ans</span></div>
+        <div class="hstat"><span class="hstat-n">3</span><span class="hstat-l">Expériences</span></div>
+        <div class="hstat"><span class="hstat-n">10+</span><span class="hstat-l">Projets</span></div>
+      </div>
     </div>
   </div>
   <div class="hero-bottom">
     <p class="hero-desc">De l’affiche au montage vidéo, j’aime tout faire. Mon truc : trouver l’idée simple qui accroche, et la soigner jusqu’au bout.</p>
     <div class="hero-actions">
       <a href="#contact" class="hero-btn" id="ctaContact" onclick="openContact(event)">Me contacter →</a>
-      <a href="#portfolio" class="hero-btn2">Voir les projets ↓</a>
+      <a href="#phares" class="hero-btn2">Voir les projets ↓</a>
       <a href="CV-Jaurys-Maigret.pdf" class="hero-btn2" download>CV · PDF</a>
     </div>
   </div>
   <div class="hero-scroll"><span class="hs-lbl">Scroll</span><div class="hs-line"></div></div>
 </section>
 </div></div>
+
+<!-- PROJETS PHARES : quatre projets en grand, juste apres l'accueil -->
+<section id="phares" aria-labelledby="phT">
+  <h2 class="ph-titre" id="phT">Projets choisis</h2>
+  <article class="ph ph-fiveguys">
+    <a href="#p-fiveguys" data-projet="fiveguys" aria-label="Ouvrir le projet Five Guys">
+      <img src="images/mockups/five-guys-grille.jpg" alt="Les trois affiches Five Guys côte à côte" width="1600" height="1600" loading="lazy" decoding="async">
+      <div class="ph-txt">
+        <h3>Five Guys</h3>
+        <p class="ph-quoi">Campagne d’affichage · 2026</p>
+        <p class="ph-p">Trois affiches, une même composition : le burger seul, l’offre d’hiver et le moment à partager.</p>
+        <span class="ph-voir">Voir le projet</span>
+      </div>
+    </a>
+  </article>
+  <article class="ph ph-voss">
+    <a href="#p-voss" data-projet="voss" aria-label="Ouvrir le projet VOSS">
+      <img src="images/voss-silhouette.jpg" alt="VOSS, silhouette à contre-jour" width="1600" height="1067" loading="lazy" decoding="async">
+      <div class="ph-txt">
+        <h3>VOSS</h3>
+        <p class="ph-quoi">Campagne de marque · 2026</p>
+        <p class="ph-p">Sortir l’eau premium de la table dressée pour la poser dans la rue. Photos, double page magazine, carrousel et deux films.</p>
+        <span class="ph-voir">Voir le projet</span>
+      </div>
+    </a>
+  </article>
+  <div class="ph-duo">
+  <article class="ph ph-atol">
+    <a href="#p-atol" data-projet="atol" aria-label="Ouvrir le projet Atol">
+      <img src="images/atol-chloe.jpg" alt="Affiche de recrutement Atol, Chloé" width="770" height="1200" loading="lazy" decoding="async">
+      <div class="ph-txt">
+        <h3>Atol</h3>
+        <p class="ph-quoi">Campagne de recrutement · 2025</p>
+        <p class="ph-p">Un brief réel d’Atol Les Opticiens, traité en une semaine de compétition à l’ESP Paris.</p>
+        <span class="ph-voir">Voir le projet</span>
+      </div>
+    </a>
+  </article>
+  <article class="ph ph-halloween">
+    <a href="#p-halloween" data-projet="halloween" aria-label="Ouvrir le projet Halloween">
+      <img src="images/halloween-talon-pointe.jpg" alt="Coulisses du tournage Halloween chez Talon Pointe" width="675" height="1200" loading="lazy" decoding="async">
+      <div class="ph-txt">
+        <h3>Halloween</h3>
+        <p class="ph-quoi">Campagne vidéo · Talon Pointe · 2025</p>
+        <p class="ph-p">Storyboard, direction artistique du shooting et montage, réalisés en alternance.</p>
+        <span class="ph-voir">Voir le projet</span>
+      </div>
+    </a>
+  </article>
+  </div>
+  <a class="ph-tout" href="#portfolio">Voir tous les projets</a>
+</section>
 
 <!-- MON HISTOIRE : le parcours raconte en chapitres, au fil du defilement -->
 <section id="histoire" class="recit" aria-label="Mon histoire">
@@ -2807,7 +2944,7 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
   <div class="colle">
     <canvas class="cv-3d" aria-hidden="true"></canvas>
     <div class="sel-couche">
-      <div class="sel-tete"><h2 class="sel-lbl">Projets</h2><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l’image centrale pour l’ouvrir</span></div>
+      <div class="sel-tete"><h2 class="sel-lbl">Tous les projets</h2><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l’image centrale pour l’ouvrir</span></div>
       <div class="sel-bas">
         <div class="sel-info" aria-live="polite"><div class="sel-fam"></div><div class="sel-num"></div><div class="sel-t"></div><div class="sel-c"></div></div>
         <div class="sel-cpt"><div class="sel-x"></div><div class="sel-tot"></div></div>
@@ -2888,24 +3025,9 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
   </div>
 </section>
 
-<section class="fam" data-fam="nuit">
-  <header class="fam-tete">
-    <span class="fam-n">03</span>
-    <h3 class="fam-t">Astrophotographie</h3>
-    <p class="fam-p">Poses longues, Voie lact&eacute;e, lumi&egrave;re des villages &agrave; l’horizon.</p>
-    <span class="fam-c"><b>4</b> pi&egrave;ces</span>
-  </header>
-  <div class="gal-grille">
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Ciel étoilé, Toits" data-cat="Astrophotographie" data-desc="Nuit claire au-dessus des toits, pose longue. Traînées d’étoiles filantes visibles."><img src="images/nuit-1.jpg" alt="Ciel étoilé, Toits" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Ciel étoilé, Toits</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Lisière" data-cat="Astrophotographie" data-desc="Voie lactée saisie depuis la lisière, silhouette d’arbre en premier plan."><img src="images/nuit-2.jpg" alt="Voie lactée, Lisière" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Lisière</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Nuit claire, Grand arbre" data-cat="Astrophotographie" data-desc="Arbre isolé sous un ciel dégagé, lumière chaude des villages à l’horizon."><img src="images/nuit-3.jpg" alt="Nuit claire, Grand arbre" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Nuit claire, Grand arbre</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Feuillage" data-cat="Astrophotographie" data-desc="Feuillage éclairé au premier plan, Voie lactée en profondeur dans un ciel dégagé."><img src="images/nuit-4.jpg" alt="Voie lactée au-dessus d’un feuillage" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Feuillage</div><span class="gal-cat">Astrophotographie</span></div></div></div>
-  </div>
-</section>
-
 <section class="fam" data-fam="video">
   <header class="fam-tete">
-    <span class="fam-n">04</span>
+    <span class="fam-n">03</span>
     <h3 class="fam-t">Vid&eacute;o &amp; montage</h3>
     <p class="fam-p">Tournage, montage et post-production.</p>
     <span class="fam-c"><b>5</b> pi&egrave;ces</span>
@@ -2958,6 +3080,21 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
     </div>
 </div>
 
+</section>
+
+<section class="fam" data-fam="nuit">
+  <header class="fam-tete">
+    <span class="fam-n">04</span>
+    <h3 class="fam-t">Astrophotographie</h3>
+    <p class="fam-p">Poses longues, Voie lact&eacute;e, lumi&egrave;re des villages &agrave; l’horizon.</p>
+    <span class="fam-c"><b>4</b> pi&egrave;ces</span>
+  </header>
+  <div class="gal-grille">
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Ciel étoilé, Toits" data-cat="Astrophotographie" data-desc="Nuit claire au-dessus des toits, pose longue. Traînées d’étoiles filantes visibles."><img src="images/nuit-1.jpg" alt="Ciel étoilé, Toits" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Ciel étoilé, Toits</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Lisière" data-cat="Astrophotographie" data-desc="Voie lactée saisie depuis la lisière, silhouette d’arbre en premier plan."><img src="images/nuit-2.jpg" alt="Voie lactée, Lisière" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Lisière</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Nuit claire, Grand arbre" data-cat="Astrophotographie" data-desc="Arbre isolé sous un ciel dégagé, lumière chaude des villages à l’horizon."><img src="images/nuit-3.jpg" alt="Nuit claire, Grand arbre" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Nuit claire, Grand arbre</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+<div class="gal-item gal-astro" data-c="photo nuit" data-title="Voie lactée, Feuillage" data-cat="Astrophotographie" data-desc="Feuillage éclairé au premier plan, Voie lactée en profondeur dans un ciel dégagé."><img src="images/nuit-4.jpg" alt="Voie lactée au-dessus d’un feuillage" width="1616" height="1080" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Voie lactée, Feuillage</div><span class="gal-cat">Astrophotographie</span></div></div></div>
+  </div>
 </section>
 </div>
 </section>
@@ -3595,6 +3732,7 @@ window.addEventListener('popstate',function(){
   var g=location.hash.indexOf('#p-')===0 ? location.hash.slice(3) : '';
   if(g && CAMPAIGNS[g]){ history.replaceState(null,'','#portfolio'); setTimeout(function(){ openProject(g); },300); }
 })();
+document.querySelectorAll('a[data-projet]').forEach(function(a){ a.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); openProject(a.dataset.projet); }); });
 document.getElementById('ppBack').addEventListener('click',function(){closeProject();});
 // lightbox projet : navigation
 document.getElementById('ppLbX').addEventListener('click',closePpLb);
@@ -3955,7 +4093,8 @@ document.querySelectorAll('.gal-astro').forEach(function(el){
       var el=document.querySelector(a.getAttribute('href'));
       // une cible cachee (la grille, remplacee par l'arc 3D) : on va aux projets visibles
       if(el && !el.offsetHeight){ var alt=document.getElementById('selection'); if(alt && alt.offsetHeight) el=alt; }
-      if(el && el.id==='histoire' && document.body.classList.contains('avec-3d')){ e.preventDefault(); var yh=el.getBoundingClientRect().top+window.scrollY+innerHeight*.6; window.scrollTo({top:yh,behavior:'smooth'}); return; }
+      if(el && el.id==='phares'){ e.preventDefault(); window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+2,behavior:'smooth'}); return; }   // la 3D doit avoir fini de s'effacer
+      if(el && el.id==='histoire' && document.body.classList.contains('avec-3d')){ e.preventDefault(); var yh=el.getBoundingClientRect().top+window.scrollY+innerHeight*.1; window.scrollTo({top:yh,behavior:'smooth'}); return; }
       if(!el) return;
       e.preventDefault();
       // le menu mobile se referme avant le cut
@@ -4149,7 +4288,7 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   var chs=[].slice.call(sec.querySelectorAll('.ch')), n=chs.length;
   var rail=[].slice.call(sec.querySelectorAll('.rc-rail button'));
   var num=sec.querySelector('.rc-num'), barre=sec.querySelector('.rc-barre i');
-  var PAR=matchMedia('(hover:none)').matches?230:150;  // au doigt, un geste parcourt plus vite : on allonge. Hauteur de defilement d'un chapitre, en vh : de quoi voir chaque animation en entier
+  var PAR=matchMedia('(hover:none)').matches?165:105;  // au doigt, un geste parcourt plus vite : on allonge. Hauteur de defilement d'un chapitre, en vh : de quoi voir chaque animation en entier
   sec.classList.add('vivant');
   // certains chapitres durent plus longtemps (data-poids) : on y lit plus
   var poids=chs.map(function(c){ return +c.dataset.poids||1; }), cum=[0];
@@ -4163,7 +4302,7 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   rail.forEach(function(b){ b.addEventListener('click',function(){ aller(+b.dataset.i); }); });
   function image(){
     var y=window.scrollY;
-    var dedans = y>top+(document.body.classList.contains('avec-3d')?innerHeight*.5:-innerHeight*.3) && y<top+course+innerHeight*.5;
+    var dedans = y>top-innerHeight*.3 && y<top+course+innerHeight*.5;
     sec.classList.toggle('arrive',dedans);
     if(!dedans && cur>=0){
       clearTimeout(minuterie); clearTimeout(menage);
@@ -4547,7 +4686,7 @@ setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length
   }).observe(sec,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
-<script type="module" src="js/experiences.js?v=36" onerror="window.__pret3d&&window.__pret3d()"></script>
+<script type="module" src="js/experiences.js?v=37" onerror="window.__pret3d&&window.__pret3d()"></script>
 <script>
 /* le stylo signe : quand le chapitre Master s'ouvre, la plume vient sur la ligne,
    trace la signature (l'encre suit exactement la pointe), se leve, puis se repose */
