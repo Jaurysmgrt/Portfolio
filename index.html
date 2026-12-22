@@ -2452,6 +2452,24 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 /* typographie : pas de mot orphelin en fin de paragraphe, titres equilibres */
 p,.hero-desc,.ch-p,.pp-brief-txt{text-wrap:pretty}
 h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
+/* ═══ Une seule transition entre les chapitres de l'histoire ═══
+   le chapitre qui part monte et s'efface, le trait rouge traverse l'ecran,
+   le suivant monte en place ; chaque objet garde ensuite sa propre animation */
+.recit.vivant .ch .ch-vis,.recit.vivant .ch[data-i] .ch-vis{clip-path:none!important;opacity:0!important;transform:translate3d(0,28px,0)!important;
+  transition:opacity .45s ease .14s,transform .6s cubic-bezier(.16,1,.3,1) .14s!important}
+.recit.vivant .ch.on .ch-vis,.recit.vivant .ch[data-i].on .ch-vis{opacity:1!important;transform:none!important}
+.recit.vivant .ch.sort .ch-vis,.recit.vivant .ch[data-i].sort .ch-vis{opacity:0!important;transform:translate3d(0,-28px,0)!important;
+  transition:opacity .28s ease,transform .35s cubic-bezier(.5,0,.75,0)!important}
+.recit.vivant .ch[data-i="5"].on .ch-vis{transform:rotate(-1.5deg)!important}
+.recit.vivant .ch[data-i="4"] .ch-vis::before{display:none!important}
+.rc-trait{display:none}
+.recit.vivant .rc-trait{display:block;position:absolute;left:0;top:50%;width:45%;height:1px;z-index:4;pointer-events:none;opacity:0;transform:translate3d(-110%,0,0);
+  background:linear-gradient(90deg,transparent,var(--red2) 35%,#fff 50%,var(--red2) 65%,transparent);box-shadow:0 0 14px rgba(255,68,51,.55)}
+.recit.vivant .rc-trait.passe{animation:traitPasse .62s cubic-bezier(.65,0,.35,1)}
+/* l'ancien texte part vite : il ne croise jamais le nouveau */
+.recit.vivant .ch.sort .ln{transition:opacity .18s ease,transform .26s cubic-bezier(.5,0,.75,0)!important;transition-delay:0s!important}
+@keyframes traitPasse{from{opacity:1;transform:translate3d(-110%,0,0)}to{opacity:1;transform:translate3d(240%,0,0)}}
+@media(prefers-reduced-motion:reduce){.recit.vivant .rc-trait{display:none}}
 /* ═══ Allegement : moins de decor, plus d'air autour du travail ═══
    (rien n'est supprime : le decor est simplement masque) */
 .rc-num{display:none!important}                 /* les chiffres geants derriere chaque chapitre */
@@ -2774,6 +2792,7 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
       </div></div>
   </article>
   <div class="rc-barre"><i></i></div>
+  <i class="rc-trait" aria-hidden="true"></i>
  </div>
 </section>
 
@@ -4492,6 +4511,19 @@ setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length
     decouper(ch.querySelector('.ch-an > span'),'lettre',.12);
     var d=.55; ch.querySelectorAll('.ch-p.st').forEach(function(p){ decouper(p,'mot',d); d+=.18; });
   });
+})();
+</script>
+<script>
+// le trait rouge passe a chaque changement de chapitre
+(function(){
+  var sec=document.getElementById('histoire'), tr=sec&&sec.querySelector('.rc-trait'); if(!tr) return;
+  var avant=-1;
+  new MutationObserver(function(){
+    var c=sec.querySelector('.ch.on'); if(!c) return;      // entre deux chapitres : on attend le suivant
+    var i=+c.dataset.i; if(i===avant) return; var etait=avant; avant=i;
+    if(etait<0) return;
+    tr.classList.remove('passe'); void tr.offsetWidth; tr.classList.add('passe');
+  }).observe(sec,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script type="module" src="js/experiences.js?v=36" onerror="window.__pret3d&&window.__pret3d()"></script>
