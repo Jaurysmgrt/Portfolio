@@ -69,3 +69,9 @@ Jaquette de GTA VI (Rockstar Games) : utilisée comme clin d'œil, dans un portf
 ## Le duplex (version actuelle)
 - `Duplex.glb` : « Duplex » par crispimrafael — https://sketchfab.com/3d-models/duplex-70ab4f4164b54afbad87f174f8b285c1 (CC BY 4.0 ; lumière précalculée conservée, texture agrandie en WebP, maillage compressé)
 - Vue par la baie : panorama « Stuttgart Suburbs » (Poly Haven, CC0), `images/appart/vue-jour.webp`.
+
+## Appartement — matières (Poly Haven, CC0)
+- `images/appart/grain-noyer.webp` : « Walnut Veneer », Jenelle van Heerden
+- `images/appart/grain-enduit.webp` : « Clay Plaster », Amal Kumar
+- `images/appart/grain-pierre.webp` : « Concrete Floor 02 »
+- `images/appart/laine.webp` : « Poly Wool Herringbone », colormass et Rico Cilliers

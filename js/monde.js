@@ -94,8 +94,8 @@ export async function demarrer(opts = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = false;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PETIT ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;           // rien ne bouge : les ombres sont calculees une fois
   const majOmbres = () => { renderer.shadowMap.needsUpdate = true; };
 
@@ -217,7 +217,7 @@ export async function demarrer(opts = {}) {
     roughnessMap: metalness > 0.5 ? texBrosse : texGrainR, bumpMap: texGrainB, bumpScale: metalness > 0.5 ? 0.15 : 0.35 }, extra));
   const acier = mat(0x1d1e21, 0.35, 0.85);
   const noirMat = mat(0x0b0b0c, 0.6, 0.2);
-  function boite(w, h, d, m, x, y, z, parent) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; (parent || monde).add(b); return b; }
+  function boite(w, h, d, m, x, y, z, parent) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.receiveShadow = true; (parent || monde).add(b); return b; }
 
   // ═══════════ l'appartement ═══════════
   // Un duplex en bois et beton, en plein jour. Sa lumiere est peinte une fois
@@ -234,6 +234,13 @@ export async function demarrer(opts = {}) {
   renderer.toneMappingExposure = 1.0;
   monde.add(new THREE.HemisphereLight(0xfff3e6, 0x7a6450, 1.05));
   const soleil = new THREE.DirectionalLight(0xfff1dc, 1.1); soleil.position.set(33, 7, -25); soleil.target.position.set(30, 0, -15); monde.add(soleil); monde.add(soleil.target);
+  // les ombres portees des objets : un jour doux qui tombe de haut, calcule une seule fois
+  soleil.position.set(32.6, 9, -20.2); soleil.target.position.set(31.2, 0, -16.2); soleil.castShadow = true;
+  { const o = soleil.shadow, T = PETIT ? 1024 : 2048; o.mapSize.set(T, T); o.radius = 5; o.bias = -0.0006; o.normalBias = 0.012;
+    Object.assign(o.camera, { left: -5.4, right: 5.4, top: 4, bottom: -4, near: 2, far: 14 }); o.camera.updateProjectionMatrix(); }
+  const solOmbre = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.ShadowMaterial({ color: 0x120a05, opacity: 0.34, depthWrite: false }));
+  solOmbre.rotation.x = -Math.PI / 2; solOmbre.position.set(31.3, 0.003, -16.1); solOmbre.receiveShadow = true; monde.add(solOmbre);
+  const ombrer = o => o.traverse(m => { if (!m.isMesh) return; const t = [].concat(m.material).some(x => x.transparent); m.castShadow = !t && !(o.position.z < -17.6 && o.position.y > 0.6); m.receiveShadow = !t; });   // ce qui est sur l'etagere garde son ombre sur l'etagere
 
   // ═══════════ les objets cliquables ═══════════
   const cliquables = [];
@@ -266,7 +273,7 @@ export async function demarrer(opts = {}) {
   }
   function poser(nom, x, y, z, ry, ech, apres) {
     const pr = modele(nom).then(sc => { const o = sc.clone(true); o.position.set(x, y, z); o.rotation.y = ry || 0; o.scale.setScalar(ech || 1);
-      monde.add(o); if (apres) apres(o); return o; }).catch(e => { console.warn('modele', nom, e && e.message); return null; });
+      monde.add(o); if (apres) apres(o); ombrer(o); majOmbres(); return o; }).catch(e => { console.warn('modele', nom, e && e.message); return null; });
     suivi.meubles[1]++; maj(); pr.then(() => { suivi.meubles[0]++; maj(); });
     chargements.push(pr); return pr;
   }
@@ -275,12 +282,96 @@ export async function demarrer(opts = {}) {
     o.scale.setScalar(h ? h / t.y : w / Math.max(t.x, t.z)); o.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(o); o.position.y += o.position.y - b.min.y; o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o); };
 
+  // ── les matieres du duplex : sa lumiere est peinte dans une seule image, trop petite
+  // pour porter le grain. On garde cette lumiere, et on y pose de vraies matieres
+  // (noyer, enduit, pierre : Poly Haven, CC0), a leur taille reelle, en metres ──
+  function habiller(carte) {
+    const grain = n => { const t = texture('images/appart/grain-' + n + '.webp', null, true); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+    const u = { gBois: { value: grain('noyer') }, gEnduit: { value: grain('enduit') }, gPierre: { value: grain('pierre') } };
+    // au telephone : pas de second grain ni de reflets, et un filtrage plus leger
+    const fin = PETIT ? 2 : Math.min(aniso, 4);
+    carte.anisotropy = fin; Object.values(u).forEach(x => { x.value.anisotropy = fin; });
+    const m = new THREE.MeshBasicMaterial({ map: carte });
+    if (PETIT) m.defines = { LEGER: 1 };
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, u);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMonde; varying vec3 vNorm;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvMonde = (modelMatrix * vec4(transformed, 1.0)).xyz; vNorm = mat3(modelMatrix) * normal;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vMonde; varying vec3 vNorm;
+uniform sampler2D gBois, gEnduit, gPierre;
+// un rectangle de lumiere vu dans une surface polie, aux bords plus ou moins flous
+float fenetre(vec3 p, vec3 d, float flou) {
+  if (d.z > -0.02) return 0.0;
+  float t = (-19.15 - p.z) / d.z; if (t < 0.0) return 0.0;
+  vec2 q = p.xy + d.xy * t; float f = flou * (0.25 + t);
+  return smoothstep(31.4 - f, 31.4 + f, q.x) * (1.0 - smoothstep(35.0 - f, 35.0 + f, q.x)) * smoothstep(0.95 - f, 0.95 + f, q.y) * (1.0 - smoothstep(3.0 - f, 3.0 + f, q.y));
+}`).replace('#include <map_fragment>', `#include <map_fragment>
+{
+  vec3 n = normalize(vNorm), a = abs(n), P = vMonde;
+  vec3 base = diffuseColor.rgb, large = texture2D(map, vMapUv, 2.5).rgb;
+  float hi = max(large.r, max(large.g, large.b)), lo = min(large.r, min(large.g, large.b)), sat = (hi - lo) / max(hi, 1e-3);
+  bool plat = a.y > 0.8;
+  vec2 q = plat ? vec2(P.z, P.x) : (a.x > a.z ? vec2(P.z, P.y) : vec2(P.x, P.y));
+  float bois = smoothstep(0.66, 0.8, sat);
+  float sol = plat && n.y > 0.0 && P.y < 0.08 ? 1.0 : 0.0;
+  bool ilot = P.x > 30.9 && P.x < 34.8 && P.z > -14.75 && P.z < -13.7;
+  bool cuisine = P.x > 30.9 && P.z > -13.7 && P.y > 0.8 && P.y < 1.55;
+  float pierre = (ilot && P.y > 0.82 && P.y < 0.95) || (cuisine && bois < 0.5 && (plat || n.z < -0.5)) ? 1.0 : 0.0;
+  if (pierre > 0.5 || sol > 0.5) bois = 0.0;
+  if (n.y < -0.8) bois *= 1.0 - smoothstep(0.1, 0.2, hi);          // le plafond reste enduit
+  // on ne lit que la matiere utile en ce point
+  float gb = 0.0, ge = 0.0, gp = 0.0, mineral = max(sol, pierre);
+  vec2 qx = dFdx(q), qy = dFdy(q), ux = dFdx(vMapUv) * 11.0, uy = dFdy(vMapUv) * 11.0;
+  if (mineral > 0.5) gp = textureGrad(gPierre, q / 1.3, qx / 1.3, qy / 1.3).r - 0.5;
+#ifndef LEGER
+  if (mineral > 0.5) gp += (textureGrad(gPierre, q.yx / 0.43, qx.yx / 0.43, qy.yx / 0.43).r - 0.5) * 0.5;
+#endif
+  if (mineral > 0.5) {}
+  else {
+    if (bois > 0.01) gb = textureGrad(gBois, q / 1.5, qx / 1.5, qy / 1.5).r - 0.5;
+    if (bois < 0.99) ge = textureGrad(gEnduit, q / 1.1, qx / 1.1, qy / 1.1).r - 0.5;
+#ifndef LEGER
+    if (bois < 0.99) ge += (textureGrad(gEnduit, q / 0.31, qx / 0.31, qy / 0.31).r - 0.5) * 0.6;
+#endif
+  }
+  // la pierre du comptoir : l'image d'origine y est trouble, on n'en garde que la lumiere
+  if (pierre > 0.5) base = mix(base, textureGrad(map, vMapUv, ux, uy).rgb, 0.85);
+  float d = mix(ge * 0.5, gp * mix(0.75, 0.95, pierre), max(sol, pierre));
+  d = mix(d, gb * 1.7, bois);
+  base *= max(0.0, 1.0 + d);
+  base.b *= 1.0 - bois * max(0.0, -gb) * 0.25;
+  // le devant de l'ilot : des lames de noyer cannelees
+  if (ilot && a.y < 0.5 && P.y < 0.82) {
+    float k = n.z < -0.5 ? fract(P.x / 0.034) * 2.0 - 1.0 : 0.85, rond = sqrt(max(0.0, 1.0 - k * k * 0.96));
+    base = vec3(0.115, 0.055, 0.028) * (1.0 + (texture2D(gBois, vec2(P.x * 0.9 + floor(P.x / 0.034) * 0.37, P.y / 1.4)).r - 0.5) * 1.6)
+      * mix(0.18, 1.35, rond) * (0.75 + 0.3 * k) * smoothstep(0.86, 0.4, P.y) * 1.25;
+  }
+#ifndef LEGER
+  // l'eclat : seulement sur ce qui est poli
+  float poli = max(bois * 0.5, max(sol * 0.8, pierre));
+  if (poli > 0.02) {
+  // la baie et le plafond se refletent, plus fort en rasant
+  float micro = mix(ge, mix(gb, gp, max(sol, pierre)), max(bois, max(sol, pierre)));
+  vec3 nn = normalize(n + 0.05 * micro * vec3(1.0, a.y > 0.8 ? 0.0 : 1.0, 1.0));
+  vec3 vue = normalize(P - cameraPosition), rf = reflect(vue, nn);
+  float fr = 0.04 + 0.96 * pow(1.0 - clamp(-dot(vue, nn), 0.0, 1.0), 5.0);
+  if (P.x > 31.25) base += vec3(0.62, 0.70, 0.80) * fenetre(P, rf, mix(0.16, 0.07, pierre)) * fr * poli * 1.6 * (1.0 + micro);
+  base += vec3(0.42, 0.30, 0.20) * smoothstep(0.1, 0.9, rf.y) * fr * poli * 0.35;
+  }
+#endif
+  diffuseColor.rgb = base;
+}`);
+    };
+    return m;
+  }
+
   // ── le duplex lui-meme : sa lumiere est dans sa texture ──
   suivi.lieu = 0.5; maj();
   { let fin; attentes.push(new Promise(ok => { fin = ok; })); suivi.meubles[1]++; maj();
     gltf.loadAsync('modeles/Duplex.glb').then(g => {
       g.scene.traverse(o => { if (!o.isMesh) return; const m = o.material;
-        if (m.emissiveMap) o.material = new THREE.MeshBasicMaterial({ map: m.emissiveMap });
+        if (m.emissiveMap) o.material = habiller(m.emissiveMap);
         else { o.material = new THREE.MeshBasicMaterial({ color: 0xdfe8ef, transparent: true, opacity: 0.06, depthWrite: false }); o.renderOrder = 3; } });
       monde.add(g.scene); suivi.meubles[0]++; maj(); fin(); }).catch(e => { console.warn('duplex', e && e.message); suivi.meubles[0]++; maj(); fin(); }); }
 
@@ -329,12 +420,12 @@ export async function demarrer(opts = {}) {
   const idHall = oeuvre(pHall, cadre(murBlanc, 16.1, 1.58, prim('halloween'), 1.36, 0.9));
   const idAtol = oeuvre(prim('atol'), cadre(murBois, 17.3, 1.58, prim('atol'), 0.84, 0.6));
   const idVossRue = oeuvre(piece(/voss-rue/), cadre(murBois, 14.9, 1.58, piece(/voss-rue/), 0.84, 0.62));
-  // un tapis de laine, bord rouge : il pose le coin bureau
-  const texTapis = toile(1024, 640, (g, w, h) => { g.fillStyle = '#b9ab98'; g.fillRect(0, 0, w, h);
-    for (let k = 0; k < 26000; k++) { const v = 140 + Math.random() * 60; g.fillStyle = `rgba(${v},${v - 10},${v - 24},.35)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
-    g.strokeStyle = '#a3261b'; g.lineWidth = 9; g.strokeRect(34, 34, w - 68, h - 68); g.strokeStyle = 'rgba(40,30,24,.55)'; g.lineWidth = 4; g.strokeRect(62, 62, w - 124, h - 124); });
-  const tapis = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshStandardMaterial({ map: texTapis, color: 0xa89c8c, roughness: 1, bumpMap: texToileB, bumpScale: 0.8 }));
-  tapis.rotation.x = -Math.PI / 2; tapis.position.set(28.4, 0.006, -16.25); monde.add(tapis);
+  // un tapis de laine tissee (Poly Haven, CC0), epais d'un centimetre, bord rouge
+  { const laine = (l, p) => { const t = texture('images/appart/laine.webp'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(l / 0.27, p / 0.27); return t; };
+    const pose = (l, p, x, z, e, c) => { const t = laine(l, p); const m = new THREE.Mesh(new THREE.BoxGeometry(l, e, p), new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 1.6, color: c, roughness: 1, envMapIntensity: 0.4 }));
+      m.position.set(28.4 + x, e / 2 + 0.001, -16.25 + z); m.receiveShadow = true; monde.add(m); };
+    pose(2.4, 1.6, 0, 0, 0.01, 0xb3a591);
+    for (const k of [-1, 1]) { pose(2.24, 0.022, 0, k * 0.72, 0.0112, 0xa3261b); pose(0.022, 1.462, k * 1.109, 0, 0.0112, 0xa3261b); } }
   ombreSol(28.4, -16.25, 2.7, 1.9, 0.18);
   poser('Monstera', 27.55, 0, -13.95, 0.6, 1, o => aTaille(o, { h: 1.3 }));
   ombreSol(27.55, -13.95, 0.9, 0.9, 0.45);
@@ -448,7 +539,9 @@ export async function demarrer(opts = {}) {
   ombreSol(xB + 0.1, -16.45, 0.75, 0.75, 0.4);
   poser('Setup', 29.42, 0, -17.3, 0, 1, o => aTaille(o, { h: 0.48 }));
   // le mood board au-dessus des ecrans : liege, tirages epingles, nuancier, post-it
-  const texBoard = toile(1600, 700, (g, w, h) => { g.fillStyle = '#b98a5e'; g.fillRect(0, 0, w, h); for (let k = 0; k < 9000; k++) { g.fillStyle = `rgba(${90 + hasard(k) * 60},${55 + hasard(k * 1.7) * 40},30,.35)`; g.fillRect(hasard(k * 2.3) * w, hasard(k * 3.1) * h, 2, 2); } });
+  const texBoard = toile(1600, 700, (g, w, h) => { g.fillStyle = '#b98a5e'; g.fillRect(0, 0, w, h); // le liege : des grains de tailles et de tons differents, serres
+    for (let k = 0; k < 15000; k++) { const c = hasard(k * 1.7), t = 1.5 + hasard(k * 4.9) * 4; g.fillStyle = c < 0.07 ? 'rgba(96,60,34,.34)' : c < 0.5 ? 'rgba(156,110,70,.32)' : 'rgba(206,162,116,.3)';
+      g.beginPath(); g.ellipse(hasard(k * 2.3) * w, hasard(k * 3.1) * h, t, t * (0.4 + hasard(k * 7.3) * 0.6), hasard(k * 9.1) * 3, 0, 7); g.fill(); } });
   const boardImgs = [piece(/voss-ciel/), prim('atol'), autos[1], nuits[3], prim('fiveguys'), prim('uber')].filter(Boolean).map(p => image(p.src));
   const peindreBoard = () => { const g = texBoard.image.getContext('2d');
     boardImgs.forEach((im, k) => { if (!im.naturalWidth) return; const x = 50 + k * 205, y = 60 + (k % 2) * 90, r = 190 / Math.max(im.naturalWidth, im.naturalHeight);
@@ -473,8 +566,13 @@ export async function demarrer(opts = {}) {
     const forme = new THREE.CatmullRomCurve3(courbe); const prof = forme.getPoints(60); const larg = 2.4, geo = new THREE.BufferGeometry(); const pos = [], idx = [];
     prof.forEach((p, i) => { pos.push(-larg / 2, p.y, p.z, larg / 2, p.y, p.z); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    { const uv = []; prof.forEach((p, i) => { const v = i / (prof.length - 1); uv.push(0, v, 1, v); }); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); }
+    // la lumiere de la boite tombe au centre et s'eteint vers les bords ; le papier garde quelques ondes
+    const texPapier = toile(512, 1024, (g, w, h) => { g.fillStyle = '#b3aea6'; g.fillRect(0, 0, w, h);
+      const d = g.createRadialGradient(w * 0.56, h * 0.42, 20, w * 0.52, h * 0.44, h * 0.62); d.addColorStop(0, 'rgba(255,253,248,1)'); d.addColorStop(0.45, 'rgba(244,240,232,.8)'); d.addColorStop(1, 'rgba(160,154,146,0)'); g.fillStyle = d; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 9; k++) { const x = hasard(k * 5.3) * w, l = 30 + hasard(k * 2.1) * 70, o = g.createLinearGradient(x - l, 0, x + l, 0), v = k % 2 ? '255,255,255' : '70,62,54'; o.addColorStop(0, `rgba(${v},0)`); o.addColorStop(0.5, `rgba(${v},.05)`); o.addColorStop(1, `rgba(${v},0)`); g.fillStyle = o; g.fillRect(x - l, 0, l * 2, h); } });
     const G = new THREE.Group(); G.position.set(xS + 0.57, 0, zS); G.rotation.y = Math.PI / 2; monde.add(G);
-    const papier = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xe2ded8, roughness: 0.95, side: THREE.DoubleSide })); G.add(papier);
+    const papier = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texPapier, roughness: 0.95, side: THREE.DoubleSide })); papier.receiveShadow = true; G.add(papier);
     const rouleau = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 24), mat(0xf2f0ec, 0.9)); rouleau.rotation.z = Math.PI / 2; rouleau.position.set(0, 2.82, -0.52); G.add(rouleau);
     for (const s of [-1, 1]) boite(0.03, 2.95, 0.03, mat(0x111111, 0.5, 0.3), s * 1.3, 1.475, -0.5, G);
     ombreSol(xS + 0.9, zS, 1.4, 2.7, 0.22); }

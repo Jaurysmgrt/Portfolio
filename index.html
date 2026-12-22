@@ -2565,6 +2565,85 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 /* au doigt, une seule consigne (les deux versions s'affichaient l'une apres l'autre) */
 @media(max-width:860px){.sel-aide{font-size:0!important}.sel-aide::before{font-size:11px}}
 @media(max-width:860px){.recit.vivant .ch-p{font-size:.92rem}.sel-fam{font-size:.72rem}.sel-c{font-size:.75rem}}
+/* ═══ Le grand format : fiches projet, projets choisis, contact ═══ */
+/* legendes et etiquettes : une seule voix, lisible, sans capitales espacees */
+.pp-visual-cap{font-family:'IBM Plex Sans',sans-serif!important;font-size:.92rem!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4;color:rgba(226,236,246,.72)!important;padding-top:.75rem!important}
+.pp-vis-label{font-family:'Anton',sans-serif!important;font-weight:400!important;font-size:clamp(1.3rem,2vw,1.8rem)!important;letter-spacing:.01em!important;text-transform:none;color:var(--cream)!important;margin-bottom:1.4rem}
+.pp-vis-label::after{display:none}
+.pp-mk-note{font-family:'IBM Plex Sans',sans-serif;font-size:.95rem;letter-spacing:0;margin-left:.2rem}
+.pp-meta-i label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.85rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(226,236,246,.62)!important}
+.pp-meta-i span{font-size:1.02rem;font-weight:400}
+.pp-cat{font-family:'IBM Plex Sans',sans-serif!important;font-size:.85rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;padding:.35rem .7rem}
+.pp-brief-label{display:none}
+.pp-brief{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;padding:0!important}
+.pp-brief::before,.pp-brief::after{display:none!important}
+.pp-brief-title{color:var(--cream)}
+.pp-brief-txt{font-size:1.06rem!important;line-height:1.7!important;color:rgba(226,236,246,.84)!important;max-width:60ch}
+.pp-next-lbl,.pp-next-cat,.pp-foot-a{font-family:'IBM Plex Sans',sans-serif!important;font-size:.95rem!important;letter-spacing:0!important;text-transform:none!important}
+.pp-foot-a{min-height:44px;color:rgba(226,236,246,.8)!important}
+.pp-corps>.pp-vis-label:not(:first-child){margin-top:4.5rem}
+.pp-corps .ig{margin-bottom:0}
+@media(min-width:1000px){
+  .pp-wrap{max-width:1360px;padding:4.5rem 5vw 6rem}
+  .pp-title{font-size:clamp(3.2rem,5.4vw,5.6rem)}
+  .pp-tete{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5vw;align-items:end;margin-bottom:5rem}
+  .pp-head,.pp-brief{margin-bottom:0}
+  .pp-visuals{gap:24px!important}
+  /* un mur d'images : chacune a sa hauteur, sans trou */
+  .pp-visuals.pp-mur{display:block;columns:2;column-gap:24px}
+  .pp-visuals.pp-mur .pp-visual{break-inside:avoid;margin-bottom:28px}
+  .pp-visuals.pp-trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ig{width:min(540px,100%)}
+  /* un seul visuel : l'affiche en grand a droite, le texte l'accompagne a gauche */
+  .pp-seul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46vw,calc(1.05*(100vh - 150px))));gap:6vw;align-items:start}
+  .pp-seul .pp-tete{display:block;position:sticky;top:6.5rem;margin:0}
+  .pp-seul .pp-head{margin-bottom:2.6rem}
+  .pp-seul .pp-title{font-size:clamp(3rem,4.6vw,5rem)}
+  .pp-seul .pp-visuals.solo{grid-template-columns:minmax(0,1fr)}
+  .pp-seul .pp-corps>.pp-vis-label:first-child{display:none}
+  .pp-seul .pp-visual img:not(.pp-vposter){width:auto!important;max-width:100%;max-height:calc(100vh - 150px);margin-inline:auto}
+  .pp-seul .pp-visual:not(.pp-vid) .pp-visual-fr{width:fit-content;margin-left:auto}
+  .pp-seul .pp-visual:not(.pp-vid) .pp-visual-cap{text-align:right}
+  .pp-next{margin-top:7rem}
+}
+/* les projets choisis : VOSS tient dans l'ecran, texte a gauche, en miroir de Five Guys */
+@media(min-width:861px){
+  .ph-voss a{display:grid;grid-template-columns:minmax(0,1fr) min(60vw,112vh);gap:4vw;align-items:end}
+  .ph-voss .ph-txt{display:block;margin-top:0;order:-1}
+  .ph-voss h3{font-size:clamp(3rem,7.5vw,7.5rem)}
+  .ph-voss .ph-quoi{margin-top:1.1rem}
+}
+/* Atol et Halloween : les textes occupent l'espace entre les deux images */
+@media(min-width:1200px) and (min-aspect-ratio:14/9){
+  .ph-duo{grid-template-columns:53vh 46.5vh;--entre:calc(88vw - 99.5vh)}
+  .ph-duo .ph{position:relative}
+  .ph-duo .ph-txt{position:absolute;width:min(calc(var(--entre) - 4vw),23rem)}
+  .ph-duo h3{margin-top:0;font-size:min(4.6vw,5.2rem,calc((var(--entre) - 4vw)*.23))}
+  .ph-duo .ph-quoi,.ph-duo .ph-p{text-wrap:balance}
+  .ph-atol .ph-txt{left:calc(100% + 2vw);bottom:0}
+  /* colle a sa photo : on sait tout de suite a qui le titre appartient */
+  .ph-halloween .ph-txt{right:calc(100% + 2vw);top:0;text-align:right}
+  .ph-halloween .ph-p{margin-left:auto}
+  .ph-halloween .ph-voir{background-position:100% 100%}
+}
+.ph-voir{min-height:1.6rem}
+/* navigation et reperes */
+.nav-links a:not(.nav-cta):not(.nav-dispo){font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(226,236,246,.82)}
+.nav-links .nav-dispo,.nav-links .nav-cta{font-family:'IBM Plex Sans',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none}
+@media(min-width:861px){.sel-aide{font-family:'IBM Plex Sans',sans-serif;font-size:.9rem!important;letter-spacing:0!important;text-transform:none;line-height:1.35;max-width:17rem!important;min-width:0!important;color:rgba(226,236,246,.72)}}
+.sel-fams button{letter-spacing:.04em}
+/* contact : la phrase d'abord, en tres grand */
+.cl{display:flex;flex-direction:column;justify-content:center}
+.c-paper{border:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+.c-paper.torn .sec-num{display:none}
+.c-big{font-size:clamp(2.7rem,5.6vw,6rem)}
+.c-sub{font-size:1.08rem;color:rgba(226,236,246,.84)!important}
+.c-sub-note{color:rgba(226,236,246,.66)!important;font-size:.98rem!important}
+.c-mail{font-size:clamp(1.15rem,2vw,1.7rem)}
+.c-mail::before{display:none}
+.ci label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.9rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(226,236,246,.62)!important}
+.ci p,.ci a{font-size:1.12rem;font-weight:400}
+@media(max-width:860px){.c-paper{padding-left:0!important;padding-right:0!important}}
 </style>
 </head>
 <body>
@@ -2809,7 +2888,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 <h2 class="sr-only">Mon histoire</h2>
  <div class="colle">
   <div class="rc-fond" aria-hidden="true"><span class="rc-num">00</span></div>
-  <div class="rc-tete"><span class="rc-lbl">Mon histoire <a href="#selection" class="rc-passer">Passer aux projets &darr;</a></span><ol class="rc-rail"><li><button type="button" data-i="0">Prologue</button></li><li><button type="button" data-i="1">2023 · BTS</button></li><li><button type="button" data-i="2">2024 · Stages</button></li><li><button type="button" data-i="3">2025 · Bachelor</button></li><li><button type="button" data-i="4">2025 · Talon Pointe</button></li><li><button type="button" data-i="5">2026 · Master</button></li></ol></div>
+  <div class="rc-tete"><span class="rc-lbl">Mon histoire <a href="#selection" class="rc-passer">Tous les projets &darr;</a></span><ol class="rc-rail"><li><button type="button" data-i="0">Prologue</button></li><li><button type="button" data-i="1">2023 · BTS</button></li><li><button type="button" data-i="2">2024 · Stages</button></li><li><button type="button" data-i="3">2025 · Bachelor</button></li><li><button type="button" data-i="4">2025 · Talon Pointe</button></li><li><button type="button" data-i="5">2026 · Master</button></li></ol></div>
   <article class="ch" data-i="0" data-poids="1">
     <div class="ch-txt">
       <span class="ch-tag ln">Prologue</span>
@@ -3488,6 +3567,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeContact
 var ppImgs=[];
 var camSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M15 10l4.553-2.554A1 1 0 0121 8.382v7.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>';
 var imgSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+// dans l'entete, le logo s'aligne sur le bord gauche du titre (il est centre dans la barre)
+function logoGauche(src){
+  var m=/^data:image\/svg\+xml;base64,(.+)$/.exec(src); if(!m) return src;
+  try{ return 'data:image/svg+xml;base64,'+btoa(atob(m[1]).replace(/<text x="\d+"/,'<text x="0"').replace('text-anchor="middle"','text-anchor="start"')); }catch(e){ return src; }
+}
 function openProject(group){
   var c=CAMPAIGNS[group];
   if(!c)return;
@@ -3538,7 +3622,7 @@ function openProject(group){
   var hasVis = imgs.length;
   var visSection = hasVis
     ? '<div class="pp-vis-label">'+(imgs.length===1?'Le visuel':'Les visuels')+'</div>'
-      +'<div class="pp-visuals'+(imgs.length===1?' solo':'')+'">'+visHtml+'</div>'
+      +'<div class="pp-visuals'+(imgs.length===1?' solo':imgs.length===3?' pp-trois':imgs.length>3?' pp-mur':'')+'">'+visHtml+'</div>'
     : '';
   // ── les mises en situation (mockups), apres les visuels a plat ──
   var mks=c.mockups||[], mkHtml='';
@@ -3596,9 +3680,11 @@ function openProject(group){
     +'</div>';
   }
 
+  // un seul visuel : l'affiche et le texte cote a cote ; sinon, l'entete puis les visuels
+  var seul = imgs.length===1 && !mks.length && !carSection;
   ppWrap.innerHTML=
-    '<div class="pp-head">'
-      +'<img class="pp-logo-big" src="'+c.logo+'" alt="'+c.name+'">'
+    '<div class="'+(seul?'pp-seul':'pp-large')+'"><div class="pp-tete"><div class="pp-head">'
+      +'<img class="pp-logo-big" src="'+logoGauche(c.logo)+'" alt="'+c.name+'">'
       +'<h1 class="pp-title">'+c.name+'</h1>'
       +'<span class="pp-cat">'+c.cat+'</span>'
       +'<div class="pp-meta">'+metaHtml+'</div>'
@@ -3607,11 +3693,12 @@ function openProject(group){
       +'<div class="pp-brief-label">Le brief</div>'
       +'<div class="pp-brief-title">Contexte & démarche</div>'
       +'<div class="pp-brief-txt">'+c.brief+'</div>'
-    +'</div>'
+    +'</div></div><div class="pp-corps">'
     +carSection
     +visSection
     +mkSection
     +vidSection
+    +'</div></div>'
     +nextHtml;
   pp.classList.add('on');
   document.body.style.overflow='hidden';
