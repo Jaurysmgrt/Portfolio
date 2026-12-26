@@ -2644,6 +2644,37 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 .ci label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.9rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(226,236,246,.62)!important}
 .ci p,.ci a{font-size:1.12rem;font-weight:400}
 @media(max-width:860px){.c-paper{padding-left:0!important;padding-right:0!important}}
+/* ═══ Les animations, revues : peu de mouvements, chacun a sa raison ═══ */
+/* un seul voyant clignote sur le site : « Recherche alternance » */
+.avail-pill,.avail-dot,.pouls,.tl-item.in::before,body.loaded .hero-ghost,.chg-in b span{animation:none!important}
+/* le nom : les lettres montent et se posent, sans rebond ni rotation */
+.hn .lt{transform:translate3d(0,45%,0)}
+/* de l'accueil aux projets : l'ecran noir se leve comme un rideau, plus de fondu qui bave sur les affiches */
+body.avec-3d #ouverture .colle{opacity:1;clip-path:inset(0 0 calc(var(--tc,0) * 100%) 0)}
+body.avec-3d #ouverture .cv-3d{transform:none}
+/* les projets choisis : l'image entiere se pose, le texte la suit */
+@media(prefers-reduced-motion:no-preference){
+  .ph.attend img{opacity:0;translate:var(--de,0) 9vh}
+  .ph.attend .ph-txt{opacity:0;translate:0 5vh}
+  .ph.pose img{transition:opacity .5s ease,translate 1s cubic-bezier(.16,1,.3,1)}
+  .ph.pose .ph-txt{transition:opacity .5s ease .16s,translate 1s cubic-bezier(.16,1,.3,1) .16s}
+  .ph-duo .ph+.ph.pose img{transition-delay:.12s}.ph-duo .ph+.ph.pose .ph-txt{transition-delay:.28s}
+}
+@media(min-width:861px){.ph-voss{--de:5vw}}
+/* la barre de progression ne recalcule plus la page a chaque image */
+.sel-barre i{width:100%;transform-origin:0 50%;transform:scaleX(0)}
+/* l'ouverture d'un projet va plus vite */
+.pp-intro.joue{animation-duration:.95s}
+.pp-intro.joue b{animation-duration:.4s}
+.pp-intro.joue i{animation-duration:.35s;animation-delay:.1s}
+/* le nom et le reste de l'accueil ne se dispersent plus : le rideau se leve sur un ecran intact */
+body.avec-3d #ouverture .hn1,body.avec-3d #ouverture .hn2{transform:none!important}
+body.avec-3d #ouverture .hn{opacity:1;scale:none}
+body.avec-3d #ouverture .hn .lt{translate:none;rotate:none}
+body.avec-3d.loaded #ouverture .hn .lt{opacity:1}
+body.avec-3d #ouverture .hero-rule{scale:none}
+body.avec-3d.loaded #ouverture .hero-topbar,body.avec-3d.loaded #ouverture .hero-col-l,body.avec-3d.loaded #ouverture .hero-col-r,
+body.avec-3d.loaded #ouverture .hero-bottom,body.avec-3d.loaded #ouverture .hero-rule,body.avec-3d.loaded #ouverture .hero-scroll{opacity:1}
 </style>
 </head>
 <body>
@@ -3224,7 +3255,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   window.__pret3d=function(){ window.__pret3d=null; etape(); };
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(etape);
   if(document.readyState==='complete') etape(); else addEventListener('load',etape,{once:true});
-  setTimeout(function(){ if(!fini && ch) ch.classList.add('vu'); },450);   // visible seulement si c'est lent
+  setTimeout(function(){ if(!fini && ch) ch.classList.add('vu'); },900);   // visible seulement si c'est lent
   setTimeout(pret,9000);                                                     // jamais bloque plus de 9 s
   return;
 
@@ -4052,37 +4083,6 @@ if(heroBtn){
 
 // (parallax retiré sur la galerie pour afficher les images en entier)
 
-// COUNT-UP hero stats
-var statsAnimated=false;
-function animateStats(){
-  if(statsAnimated)return;
-  statsAnimated=true;
-  document.querySelectorAll('.hstat-n').forEach(function(el){
-    var txt=el.textContent;
-    var hasPlus=txt.includes('+');
-    var target=parseInt(txt);
-    if(isNaN(target))return;
-    if(el.closest('.hstat.clin'))return;   // l'age ne defile pas : « 6 ans » le temps d'un instant, ca ne fait pas serieux
-    var cur=0;
-    var step=Math.max(1,Math.ceil(target/20));
-    var t=setInterval(function(){
-      cur+=step;
-      if(cur>=target){cur=target;clearInterval(t)}
-      el.textContent=cur+(hasPlus?'+':'');
-    },40);
-  });
-}
-// déclenchement : seulement une fois le loader disparu,
-// sinon le décompte se joue derrière et personne ne le voit.
-(function(){
-  function start(){setTimeout(animateStats,350);}
-  if(document.body.classList.contains('loaded'))return start();
-  var mo=new MutationObserver(function(){
-    if(document.body.classList.contains('loaded')){mo.disconnect();start();}
-  });
-  mo.observe(document.body,{attributes:true,attributeFilter:['class']});
-  setTimeout(animateStats,7000); // filet de sécurité
-})();
 
 // Photo de profil : filet de sécurité indépendant de l'événement error.
 // naturalWidth===0 sur une image "complete" = chargement échoué.
@@ -4443,6 +4443,16 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   });
 })();
 
+// Les projets choisis se posent quand on arrive dessus (le premier est deja la, derriere le rideau)
+(function(){
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var ph=[].slice.call(document.querySelectorAll('#phares .ph')).slice(1);
+  var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; o.unobserve(e.target);
+    e.target.classList.add('pose'); e.target.classList.remove('attend'); }); },{threshold:.12});
+  ph.forEach(function(a){ if(a.getBoundingClientRect().top>innerHeight*.9){ a.classList.add('attend'); o.observe(a); } });
+  document.getElementById('phares').addEventListener('focusin',function(){ ph.forEach(function(a){ a.classList.remove('attend'); }); });
+})();
+
 // Avec la 3D, « Projets » mene a l'arc ; sans, a la grille.
 (function(){
   function maj(){
@@ -4770,7 +4780,7 @@ setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length
   }).observe(sec,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
-<script type="module" src="js/experiences.js?v=37" onerror="window.__pret3d&&window.__pret3d()"></script>
+<script type="module" src="js/experiences.js?v=40" onerror="window.__pret3d&&window.__pret3d()"></script>
 <script>
 /* le stylo signe : quand le chapitre Master s'ouvre, la plume vient sur la ligne,
    trace la signature (l'encre suit exactement la pointe), se leve, puis se repose */

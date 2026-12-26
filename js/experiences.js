@@ -203,7 +203,7 @@ vec3 objectTangent=vec3(tangent.xyz);
     // la typographie accompagne : le nom s'ecarte, le reste du hero s'efface
     if (hero) { hero.style.pointerEvents = p1 > 0.6 ? 'none' : ''; hero.style.setProperty('--o1', p1.toFixed(3)); hero.style.setProperty('--o2', p2.toFixed(3)); }
     // la transition « le trait » : un filet rouge traverse l'ecran, puis le monde se referme dessus
-    const tl = 0, tc = doux(clamp((pBrut - 0.72) / 0.28)), tf = 0;
+    const tl = 0, tc = doux(clamp((pBrut - 0.22) / 0.76)), tf = 0;
     el.style.setProperty('--tl', tl.toFixed(3)); el.style.setProperty('--tc', tc.toFixed(3)); el.style.setProperty('--tf', tf.toFixed(3));
     // une fois effacee, la scene ne se dessine plus (et ne bloque plus l'affichage)
     const colle = el.querySelector('.colle');
@@ -447,10 +447,10 @@ void main(){float s=uV*0.0035;
         elFam.dataset.f = pr.fam; elFam.textContent = pr.famNum + ' · ' + pr.famNom;
         if (puces) puces.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.f === pr.fam));
         if (puces) { const on = puces.querySelector('button.on'); if (on) puces.scrollTo({ left: Math.max(0, on.offsetLeft - puces.offsetLeft - 4), behavior: 'smooth' }); }
-        elFam.animate([{ opacity: 0, letterSpacing: '.5em' }, { opacity: 1, letterSpacing: '.26em' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
+        elFam.animate([{ opacity: 0, transform: 'translateY(60%)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
       }
     }
-    if (elB) elB.style.width = (p * 100).toFixed(2) + '%';
+    if (elB) elB.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     if (tc && el.classList.contains('sur-video')) {
       const f = Math.floor(s * 25), pad = n => String(n).padStart(2, '0');
       tc.textContent = pad(Math.floor(f / 90000) % 24) + ':' + pad(Math.floor(f / 1500) % 60) + ':' + pad(Math.floor(f / 25) % 60) + ':' + pad(f % 25);
