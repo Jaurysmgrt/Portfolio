@@ -34,7 +34,7 @@
 <meta name="twitter:title" content="Jaurys Maigret · Directeur artistique en alternance">
 <meta name="twitter:description" content="Directeur artistique en Master à l'ESP Paris, disponible en alternance. Campagnes, affiches, photographie automobile et vidéo.">
 
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -42,13 +42,13 @@
      aucun contraste, tout partait en bouillie. Ici le noir est profond MAIS la
      lumiere existe : plaques nettement plus claires que le fond, blancs francs,
      aretes qui accrochent. Le rouge reste l'unique accent. */
-  --bg:#06070a;--bg2:#0b0e13;
-  --paper:#1a212a;--paper2:#232c37;--paper3:#141a22;   /* plaques metal */
-  --ink:#f1f6fb;                                        /* texte sur plaque */
+  --bg:#0e0e0e;--bg2:#161616;
+  --paper:#1f1f1f;--paper2:#292929;--paper3:#181818;   /* plaques metal */
+  --ink:#f4f4f0;                                        /* texte sur plaque */
   --red:#d42a1b;--red2:#ff4433;
   --cream:#ffffff;                                      /* titres, blanc franc */
-  --muted:rgba(226,236,246,.56);--border:rgba(190,210,230,.17);
-  --chrome:#a9b7c6;--chrome-hi:#dde6ef;
+  --muted:rgba(244,244,240,.56);--border:rgba(255,255,255,.17);
+  --chrome:#b9b9b4;--chrome-hi:#e6e6e2;
   --edge:rgba(255,255,255,.12);                         /* arete qui capte la lumiere */
 }
 html{scroll-behavior:smooth;overflow-x:clip;width:100%}
@@ -77,7 +77,7 @@ nav.compact{padding:.9rem 3rem}
 .nav-logo{font-family:'Anton',sans-serif;font-size:1.6rem;letter-spacing:.05em;color:var(--cream);text-decoration:none}
 .nav-logo span{color:var(--red2)}
 .nav-links{display:flex;align-items:center;gap:2rem}
-.nav-links a{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a{font-size:.7rem;font-weight:700;letter-spacing:0;color:var(--muted);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:var(--cream)}
 .nav-cta{background:var(--red)!important;color:#fff!important;padding:.5rem 1.2rem;box-shadow:2px 2px 0 rgba(0,0,0,.3);transition:background .2s!important}
 .nav-cta:hover{background:var(--red2)!important}
@@ -103,13 +103,13 @@ nav.compact{padding:.9rem 3rem}
 .hero{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:0 3rem}
 .hero-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(240,234,216,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(240,234,216,.04) 1px,transparent 1px);background-size:70px 70px}
 .hero-ghost{position:absolute;font-family:'Anton',sans-serif;font-size:55vw;line-height:1;color:rgba(240,234,216,.022);letter-spacing:-.02em;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;user-select:none;max-width:100vw;overflow:hidden}
-.hero-topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:5.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border);font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(240,234,216,.22)}
+.hero-topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:5.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border);font-size:.6rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.22)}
 .hero-body{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;flex:1;padding:2rem 0}
 .hero-col-l{display:flex;flex-direction:column;gap:1.8rem;align-items:flex-start}
-.avail-pill{display:inline-flex;align-items:center;gap:.7rem;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);background:rgba(200,40,26,.07);border:1px solid rgba(200,40,26,.2);padding:.5rem 1.1rem}
+.avail-pill{display:inline-flex;align-items:center;gap:.7rem;font-size:.65rem;font-weight:700;letter-spacing:0;color:var(--red2);background:rgba(200,40,26,.07);border:1px solid rgba(200,40,26,.2);padding:.5rem 1.1rem}
 .avail-dot{width:7px;height:7px;border-radius:50%;background:var(--red2);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,50,34,.5)}50%{box-shadow:0 0 0 6px rgba(224,50,34,0)}}
-.hero-sub{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,234,216,.28);line-height:1.9}
+.hero-sub{font-size:.72rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.28);line-height:1.9}
 .hero-title-block{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
 .hn{font-family:'Anton',sans-serif;line-height:.88;overflow:hidden;display:block}
 .hn span{display:block;transform:translateY(110%);transition:transform .72s cubic-bezier(.2,.86,.18,1)}
@@ -119,17 +119,17 @@ body.loaded .hn1 span{transition-delay:.14s;transform:translateY(0)}
 body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .hero-rule{display:flex;align-items:center;gap:1rem;width:100%;margin:.3rem 0}
 .hr-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--red),transparent)}
-.hr-txt{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,234,216,.3);white-space:nowrap;text-align:center;line-height:1.7}
+.hr-txt{font-size:.62rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.3);white-space:nowrap;text-align:center;line-height:1.7}
 .hero-col-r{display:flex;flex-direction:column;gap:2rem;align-items:flex-end}
 .hstat{text-align:right}
 .hstat-n{font-family:'Anton',sans-serif;font-size:2.5rem;color:var(--cream);line-height:1;display:block}
-.hstat-l{font-size:.55rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:.15rem}
+.hstat-l{font-size:.55rem;font-weight:700;letter-spacing:0;color:var(--muted);display:block;margin-top:.15rem}
 .hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0 3rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
 .hero-desc{font-size:.92rem;line-height:1.7;color:rgba(240,234,216,.4);max-width:380px}
-.hero-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.1em;text-decoration:none;padding:.7rem 2rem;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.hero-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.02em;text-decoration:none;padding:.7rem 2rem;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .hero-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
 .hero-scroll{position:absolute;bottom:1.2rem;left:calc(50% - .6rem);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem}
-.hs-lbl{font-size:.52rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-lr}
+.hs-lbl{font-size:.52rem;font-weight:700;letter-spacing:0;color:var(--muted);writing-mode:vertical-lr}
 .hs-line{width:1px;height:44px;background:rgba(240,234,216,.12);overflow:hidden;position:relative}
 .hs-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--red2);animation:sc 2s ease-in-out infinite 3s}
 @keyframes sc{0%{top:-100%}100%{top:100%}}
@@ -139,7 +139,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 
 /* SECTIONS */
 .sec{padding:5rem 3rem;border-top:1px solid var(--border);overflow:hidden}
-.sec-num{display:inline-block;font-family:'Anton',sans-serif;font-size:.9rem;letter-spacing:.2em;background:var(--paper2);color:var(--ink);padding:.2rem .8rem;transform:rotate(-1deg);box-shadow:2px 2px 8px rgba(0,0,0,.35);margin-bottom:1.5rem}
+.sec-num{display:inline-block;font-family:'Anton',sans-serif;font-size:.9rem;letter-spacing:.02em;background:var(--paper2);color:var(--ink);padding:.2rem .8rem;transform:rotate(-1deg);box-shadow:2px 2px 8px rgba(0,0,0,.35);margin-bottom:1.5rem}
 .sec-title{font-family:'Anton',sans-serif;font-size:clamp(3rem,6vw,6rem);line-height:1.06;color:var(--cream);padding-bottom:.08em}
 .sec-title em{font-style:normal;-webkit-text-stroke:1.5px rgba(240,234,216,.15);color:transparent}
 
@@ -152,7 +152,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .pf-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem}
 .pf-desc{max-width:240px;font-size:.88rem;line-height:1.85;color:var(--muted)}
 .filter{display:flex;gap:.4rem;margin-bottom:2.5rem;flex-wrap:wrap}
-.ft{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;border:1px solid rgba(240,234,216,.14);color:var(--muted);background:transparent;cursor:pointer;font-family:'IBM Plex Sans',system-ui,sans-serif;transition:all .2s}
+.ft{font-size:.62rem;font-weight:700;letter-spacing:0;padding:.4rem .9rem;border:1px solid rgba(240,234,216,.14);color:var(--muted);background:transparent;cursor:pointer;font-family:'IBM Plex Sans',system-ui,sans-serif;transition:all .2s}
 .ft.on,.ft:hover{background:var(--red);border-color:var(--red);color:#fff}
 
 /* GALLERY · masonry, items masqués = display:none via JS */
@@ -169,18 +169,18 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .gal-item:hover .gal-paper{transform:none}
 .gal-paper::before{content:'';position:absolute;top:-7px;left:0;right:0;height:9px;background:var(--paper);clip-path:polygon(0% 100%,2% 20%,4% 80%,6% 10%,8% 75%,10% 25%,12% 85%,14% 10%,16% 72%,18% 28%,20% 85%,22% 8%,24% 75%,26% 25%,28% 88%,30% 10%,32% 72%,34% 28%,36% 90%,38% 8%,40% 75%,42% 22%,44% 85%,46% 10%,48% 78%,50% 25%,52% 85%,54% 8%,56% 72%,58% 30%,60% 88%,62% 8%,64% 75%,66% 22%,68% 85%,70% 8%,72% 72%,74% 28%,76% 90%,78% 8%,80% 75%,82% 22%,84% 88%,86% 8%,88% 72%,90% 25%,92% 85%,94% 8%,96% 72%,98% 28%,100% 85%,100% 100%)}
 .gal-title{font-family:'Anton',sans-serif;font-size:1rem;color:var(--ink);letter-spacing:.03em;line-height:1}
-.gal-cat{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--red);color:#fff;display:inline-block;padding:.15rem .48rem;margin-top:.4rem}
-.gal-num{position:absolute;top:.6rem;right:.7rem;font-size:.58rem;font-weight:700;letter-spacing:.08em;color:rgba(240,234,216,.25)}
+.gal-cat{font-size:.58rem;font-weight:700;letter-spacing:0;background:var(--red);color:#fff;display:inline-block;padding:.15rem .48rem;margin-top:.4rem}
+.gal-num{position:absolute;top:.6rem;right:.7rem;font-size:.58rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.25)}
 
 /* ---- Regroupement par campagne (affiches) ---- */
 .brand-secondary{display:none!important} /* visuels secondaires masqués dans la grille */
 .brand-badge{position:absolute;top:.7rem;left:.7rem;background:rgba(13,13,11,.78);backdrop-filter:blur(6px);padding:.45rem .8rem;border-radius:3px;z-index:3;border:1px solid rgba(240,234,216,.12);transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s}
 .brand-logo{height:18px;width:auto;display:block;filter:none}
-.brand-count{position:absolute;top:.7rem;right:.7rem;background:var(--red);color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:3px;z-index:3;display:flex;align-items:center;gap:.25rem}
+.brand-count{position:absolute;top:.7rem;right:.7rem;background:var(--red);color:#fff;font-size:.55rem;font-weight:700;letter-spacing:0;padding:.3rem .6rem;border-radius:3px;z-index:3;display:flex;align-items:center;gap:.25rem}
 .brand-count span{font-family:'Anton',sans-serif;font-size:.85rem;line-height:1}
 .gal-item:hover .brand-badge{transform:translateY(-2px)}
 /* small "voir la campagne" hint appears on brand thumbs */
-.brand-thumb .gal-paper::after{content:'Voir la campagne →';display:block;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:.45rem}
+.brand-thumb .gal-paper::after{content:'Voir la campagne →';display:block;font-size:.55rem;font-weight:700;letter-spacing:0;color:var(--red);margin-top:.45rem}
 
 /* ---- Carte de marque (logo sur fond coloré) ---- */
 /* On montre le travail. Le logo devient une signature discrète
@@ -226,31 +226,31 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .pp.on .pp-head{opacity:1;transform:none;transition-delay:.25s}
 .pp-bg{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");pointer-events:none}
 .pp-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 3rem;background:rgba(13,13,11,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.pp-back{display:flex;align-items:center;gap:.6rem;background:none;border:none;color:var(--cream);font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.08em;cursor:pointer;transition:color .25s;text-transform:uppercase}
+.pp-back{display:flex;align-items:center;gap:.6rem;background:none;border:none;color:var(--cream);font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.02em;cursor:pointer;transition:color .25s;text-transform:uppercase}
 .pp-back:hover{color:var(--red2)}
 .pp-back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}
 .pp-back:hover svg{transform:translateX(-4px)}
 .pp-barlogo{height:22px;width:auto;opacity:.9}
 .pp-wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
 .pp-head{margin-bottom:2.5rem}
-.pp-cat{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--red);color:#fff;display:inline-block;padding:.3rem .8rem;margin-top:.6rem;margin-bottom:1.2rem}
+.pp-cat{font-size:.6rem;font-weight:700;letter-spacing:0;background:var(--red);color:#fff;display:inline-block;padding:.3rem .8rem;margin-top:.6rem;margin-bottom:1.2rem}
 .pp-logo-big{height:42px;width:auto;margin-bottom:.8rem;display:block;text-decoration:none}
 .pp-title{font-family:'Anton',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);color:var(--cream);line-height:.98;letter-spacing:.01em}
 .pp-meta{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--border)}
 .pp-meta-i{display:flex;flex-direction:column;gap:.3rem}
-.pp-meta-i label{font-size:.55rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,234,216,.35)}
+.pp-meta-i label{font-size:.55rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.35)}
 .pp-meta-i span{font-size:.9rem;color:var(--cream);font-weight:300}
 /* brief paper card */
 .pp-brief{background:var(--paper);padding:2rem 2.5rem;position:relative;margin-bottom:3rem;transform:rotate(-.2deg);box-shadow:4px 6px 26px rgba(0,0,0,.5)}
 .pp-brief .tape{position:absolute;width:90px;height:30px;background:rgba(240,234,216,.5);top:-14px;backdrop-filter:blur(1px);box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .pp-brief .tape.l{left:8%;transform:rotate(-4deg)}
 .pp-brief .tape.r{right:8%;transform:rotate(3deg)}
-.pp-brief-label{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem}
+.pp-brief-label{font-size:.6rem;font-weight:700;letter-spacing:0;color:var(--red);margin-bottom:.8rem}
 .pp-brief-title{font-family:'Anton',sans-serif;font-size:1.4rem;color:var(--ink);margin-bottom:1rem;letter-spacing:.02em}
 .pp-brief-txt{font-size:.92rem;line-height:1.85;color:rgba(28,20,8,.7);white-space:pre-line}
 .pp-brief-txt em{font-style:italic;color:rgba(28,20,8,.45)}
 /* visuels : grille compacte de vignettes (clic = agrandir) */
-.pp-vis-label{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,234,216,.4);margin-bottom:1.3rem;display:flex;align-items:center;gap:1rem}
+.pp-vis-label{font-size:.6rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.4);margin-bottom:1.3rem;display:flex;align-items:center;gap:1rem}
 /* respiration entre une grille de visuels et le titre de section suivant */
 .pp-visuals+.pp-vis-label{margin-top:3.5rem}
 .pp-vis-label::after{content:'';flex:1;height:1px;background:var(--border)}
@@ -267,7 +267,7 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .pp-visual:not(.pp-slot):hover .pp-zoom{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .pp-zoom svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2}
 /* légende discrète en bas */
-.pp-visual-cap{position:absolute;left:0;bottom:0;right:0;padding:.55rem .7rem;font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,234,216,.9);background:linear-gradient(to top,rgba(13,13,11,.8),transparent);z-index:1}
+.pp-visual-cap{position:absolute;left:0;bottom:0;right:0;padding:.55rem .7rem;font-size:.55rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.9);background:linear-gradient(to top,rgba(13,13,11,.8),transparent);z-index:1}
 /* emplacements à venir, même format carré compact */
 .pp-slot{background:rgba(240,234,216,.02);border:1.5px dashed rgba(240,234,216,.18);display:flex;align-items:center;justify-content:center}
 /* vraies vidéos de campagne (cliquables) */
@@ -286,13 +286,13 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .pp-lb.on{display:flex;opacity:1}
 .pp-lb-img{max-width:min(88vw,720px);max-height:78vh;width:auto;height:auto;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:ppLbPop .4s cubic-bezier(.16,1,.3,1)}
 @keyframes ppLbPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-.pp-lb-x{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--cream);font-family:'Anton',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;z-index:5;transition:color .25s}
+.pp-lb-x{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--cream);font-family:'Anton',sans-serif;font-size:.8rem;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;z-index:5;transition:color .25s}
 .pp-lb-x:hover{color:var(--red2)}
 .pp-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(200,40,26,.92);border:none;color:#fff;font-family:'Anton',sans-serif;font-size:1.7rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;transition:background .25s,transform .25s;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .pp-lb-nav:hover{background:var(--red2)}
 .pp-lb-prev{left:2rem}.pp-lb-prev:hover{transform:translateY(-50%) scale(1.1)}
 .pp-lb-next{right:2rem}.pp-lb-next:hover{transform:translateY(-50%) scale(1.1)}
-.pp-lb-info{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.2rem;color:rgba(240,234,216,.7);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pp-lb-info{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.2rem;color:rgba(240,234,216,.7);font-size:.7rem;font-weight:700;letter-spacing:0;}
 .pp-lb-count{color:var(--red2)}
 
 /* LIGHTBOX */
@@ -304,11 +304,11 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .lb img{max-width:100%;max-height:80vh;object-fit:contain;display:block}
 .lb-info{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;background:var(--paper)}
 .lb-info::before{content:'';position:absolute;left:-8px;top:0;bottom:0;width:10px;background:var(--paper);clip-path:polygon(100% 0%,20% 1%,80% 2%,10% 3%,75% 4%,25% 5%,85% 6%,12% 7%,78% 8%,22% 9%,82% 10%,15% 11%,72% 12%,28% 13%,88% 14%,8% 15%,75% 16%,30% 17%,88% 18%,12% 19%,72% 20%,5% 21%,78% 22%,28% 23%,88% 24%,12% 25%,72% 26%,22% 27%,85% 28%,8% 29%,72% 30%,28% 31%,90% 32%,15% 33%,75% 34%,5% 35%,82% 36%,32% 37%,88% 38%,18% 39%,72% 40%,8% 41%,78% 42%,28% 43%,90% 44%,12% 45%,75% 46%,20% 47%,82% 48%,22% 49%,88% 50%,8% 51%,72% 52%,28% 53%,88% 54%,5% 55%,78% 56%,32% 57%,88% 58%,18% 59%,72% 60%,8% 61%,82% 62%,38% 63%,92% 64%,12% 65%,75% 66%,22% 67%,82% 68%,8% 69%,72% 70%,28% 71%,88% 72%,18% 73%,78% 74%,5% 75%,82% 76%,32% 77%,92% 78%,12% 79%,72% 80%,22% 81%,88% 82%,8% 83%,72% 84%,38% 85%,92% 86%,18% 87%,78% 88%,5% 89%,82% 90%,28% 91%,88% 92%,12% 93%,72% 94%,22% 95%,82% 96%,8% 97%,68% 98%,32% 99%,88% 100%)}
-.lb-info-cat{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--red);color:#fff;display:inline-block;padding:.25rem .7rem;margin-bottom:1.2rem;width:fit-content}
+.lb-info-cat{font-size:.62rem;font-weight:700;letter-spacing:0;background:var(--red);color:#fff;display:inline-block;padding:.25rem .7rem;margin-bottom:1.2rem;width:fit-content}
 .lb-info-title{font-family:'Anton',sans-serif;font-size:2.2rem;color:var(--ink);letter-spacing:.02em;line-height:1;margin-bottom:1.2rem}
 .lb-info-desc{font-size:.92rem;line-height:1.85;color:rgba(28,20,8,.65);margin-bottom:2rem}
-.lb-count{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(28,20,8,.4)}
-.lb-x{position:absolute;top:1.5rem;right:1.5rem;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,234,216,.5);cursor:pointer;font-family:'IBM Plex Sans',system-ui,sans-serif;background:none;border:none;padding:.5rem;transition:color .2s;z-index:10}
+.lb-count{font-size:.6rem;font-weight:700;letter-spacing:0;color:rgba(28,20,8,.4)}
+.lb-x{position:absolute;top:1.5rem;right:1.5rem;font-size:.68rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.5);cursor:pointer;font-family:'IBM Plex Sans',system-ui,sans-serif;background:none;border:none;padding:.5rem;transition:color .2s;z-index:10}
 .lb-x:hover{color:var(--red2)}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-family:'Anton',sans-serif;font-size:1.8rem;color:var(--cream);cursor:pointer;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:rgba(200,40,26,.9);border:none;border-radius:50%;transition:background .25s,transform .25s;line-height:1;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .lb-nav:hover{background:var(--red2)}
@@ -322,19 +322,19 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .vm-inner{position:relative;width:auto;max-width:90vw;display:flex;flex-direction:column;align-items:center}
 .vm-inner video{max-width:90vw;max-height:82vh;width:auto;height:auto;display:block;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#000;opacity:0;transition:opacity .4s ease}
 .vm-inner video.ready{opacity:1}
-.vm-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.7rem;color:rgba(240,234,216,.6);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.vm-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.7rem;color:rgba(240,234,216,.6);font-size:.7rem;font-weight:700;letter-spacing:0;}
 .vm-spin{width:22px;height:22px;border:2px solid rgba(240,234,216,.2);border-top-color:var(--red2);border-radius:50%;animation:vmSpin .8s linear infinite}
 @keyframes vmSpin{to{transform:rotate(360deg)}}
 .vm-fallback{display:none;padding:4rem 2rem;text-align:center;color:rgba(240,234,216,.6);font-size:.85rem;letter-spacing:.05em;border:1.5px dashed rgba(240,234,216,.18);border-radius:3px}
-.vm-fb-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Anton',sans-serif;font-size:.8rem;letter-spacing:.1em;text-decoration:none;padding:.7rem 1.8rem;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
+.vm-fb-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Anton',sans-serif;font-size:.8rem;letter-spacing:.02em;text-decoration:none;padding:.7rem 1.8rem;box-shadow:3px 3px 0 rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
 .vm-fb-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
 .vm-fb-thumb{width:min(70vw,340px);aspect-ratio:16/9;object-fit:cover;display:block;margin:0 auto 1.5rem;border-radius:2px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .vm-fb-txt{margin-bottom:1.4rem;color:rgba(240,234,216,.55)}
-.vm-fb-sub{margin-top:.6rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,234,216,.28)}
+.vm-fb-sub{margin-top:.6rem;font-size:.7rem;letter-spacing:0;color:rgba(240,234,216,.28)}
 #vmytWrap{width:min(90vw,1100px);max-height:82vh}
 #vmyt{width:100%;aspect-ratio:16/9;height:auto;border-radius:2px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #vmyt iframe{width:100%;height:100%;border:none;display:block}
-.vm-x{position:absolute;top:-2.5rem;right:0;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);cursor:pointer;font-family:'Anton',sans-serif;background:none;border:none;transition:color .2s;z-index:5}
+.vm-x{position:absolute;top:-2.5rem;right:0;font-size:.6rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--cream);cursor:pointer;font-family:'Anton',sans-serif;background:none;border:none;transition:color .2s;z-index:5}
 .vm-x:hover{color:var(--red2)}
 
 /* COMPÉTENCES */
@@ -363,13 +363,13 @@ body.loaded .hn2 span{transition-delay:.06s;transform:translateY(0)}
 .c-mail:hover{color:var(--red)}
 .cr{padding:5rem 3rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg2)}
 .ci{padding:1.3rem 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
-.ci label{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,234,216,.35)}
+.ci label{font-size:.58rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.35)}
 .ci p,.ci a{font-size:1rem;font-weight:300;color:var(--cream);text-decoration:none;transition:color .2s;text-align:left;margin:0}
 .ci a:hover{color:var(--red2)}
 
 footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
 .ft-logo{font-family:'Anton',sans-serif;font-size:1.1rem;color:rgba(240,234,216,.1)}
-.ft-copy{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,234,216,.5)}
+.ft-copy{font-size:.55rem;font-weight:700;letter-spacing:0;color:rgba(240,234,216,.5)}
 
 /* REVEAL · la seule definition est plus bas, section PROFONDEUR.
    Il y en avait trois ici, qui s'ecrasaient l'une l'autre. */
@@ -466,7 +466,7 @@ footer{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-item
     align-items:flex-start;margin-top:.4rem}
   .hstat{text-align:center}
   .hstat-n{font-size:2rem}
-  .hstat-l{font-size:.5rem;letter-spacing:.14em}
+  .hstat-l{font-size:.5rem;letter-spacing:0}
   .hero-btn{padding:.9rem 1.8rem;font-size:.7rem;width:100%;text-align:center;justify-content:center;display:flex}
   .hero-bottom{gap:1.2rem;padding-bottom:3rem}
   .hero-body{padding:2rem 0 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
@@ -662,7 +662,7 @@ body.loaded .hero-scroll{opacity:1;transform:none;transition-delay:.62s}
 .cmod-box{position:relative;z-index:1;background:var(--bg2);border:1px solid var(--border);max-width:480px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:translateY(18px) scale(.97);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow:hidden}
 .cmod.on .cmod-box{transform:none}
 .cmod-top{background:var(--red);padding:1.4rem 2rem;display:flex;align-items:center;justify-content:space-between}
-.cmod-top h2{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.06em;color:#fff}
+.cmod-top h2{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.02em;color:#fff}
 .cmod-x{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.4rem;cursor:pointer;line-height:1;padding:0;transition:color .2s}
 .cmod-x:hover{color:#fff}
 .cmod-body{padding:2rem}
@@ -675,7 +675,7 @@ body.loaded .hero-scroll{opacity:1;transform:none;transition-delay:.62s}
 .cmod-val{font-size:.95rem;color:var(--cream);text-decoration:none;transition:color .2s;overflow-wrap:normal}
 .cmod-mail{font-size:clamp(.8rem,3.6vw,.95rem)}
 a.cmod-val:hover{color:var(--red2)}
-.cmod-copy{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;cursor:pointer;transition:all .2s;flex-shrink:0}
+.cmod-copy{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);font-size:.55rem;font-weight:700;letter-spacing:0;padding:.35rem .7rem;cursor:pointer;transition:all .2s;flex-shrink:0}
 .cmod-copy:hover{border-color:var(--red2);color:var(--red2)}
 .cmod-copy.copied{border-color:var(--red);color:var(--red)}
 .cmod-link{text-decoration:none;transition:background .2s}
@@ -741,8 +741,8 @@ footer a:hover::after{width:100%}
    qui titre la photo juste en dessous. */
 .has-card::after{
   content:'Voir la campagne →';position:absolute;left:0;right:0;bottom:0;z-index:2;
-  padding:.7rem .7rem .55rem;font-size:.5rem;font-weight:700;letter-spacing:.16em;
-  text-transform:uppercase;color:rgba(255,255,255,.95);text-align:center;
+  padding:.7rem .7rem .55rem;font-size:.5rem;font-weight:700;letter-spacing:0;
+  color:rgba(255,255,255,.95);text-align:center;
   background:linear-gradient(to top,rgba(10,10,8,.62),rgba(10,10,8,.28) 55%,transparent);
   text-shadow:0 1px 3px rgba(0,0,0,.5)}
 /* le libelle du survol ferait doublon */
@@ -826,12 +826,12 @@ footer a:hover::after{width:100%}
 /* -- Repères chiffrés : relevés de mesure -- */
 .sec-num,.gal-num,.gal-cat,.pp-meta-i label,
 .hero-topbar,.hstat-l,.cmod-label,.ci label{
-  font-family:'IBM Plex Mono',ui-monospace,monospace!important;
+  font-family:'IBM Plex Sans',ui-monospace,monospace!important;
 }
 .sec-num{
   background:transparent!important;color:var(--chrome)!important;
   border:1px solid var(--border);box-shadow:none!important;
-  transform:none!important;padding:.3rem .75rem;font-weight:500;letter-spacing:.16em;
+  transform:none!important;padding:.3rem .75rem;font-weight:500;letter-spacing:0;
 }
 .sec-num::after{background:var(--red)}
 
@@ -888,9 +888,9 @@ footer a:hover::after{width:100%}
 .tzi:hover .tzi-fr::after{border-color:rgba(200,40,26,.6)}
 .tzi:hover .tzi-fr img{filter:brightness(1.07)}
 .tzi-cap{display:flex;align-items:baseline;gap:.7rem;margin-top:.7rem;max-width:34ch}
-.tzi-n{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.56rem;letter-spacing:.14em;color:var(--red);flex:0 0 auto}
+.tzi-n{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.56rem;letter-spacing:0;color:var(--red);flex:0 0 auto}
 .tzi-t{font-size:.68rem;font-weight:500;letter-spacing:.04em;color:var(--chrome);line-height:1.5}
-.tzi-c{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.18rem}
+.tzi-c{display:block;font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.52rem;letter-spacing:0;color:var(--muted);margin-top:.18rem}
 .tz-end{flex:1 1 170px;min-width:150px;height:clamp(220px,34vh,390px);box-sizing:border-box;
   display:flex;flex-direction:column;justify-content:flex-end;gap:.45rem;padding:1.3rem;
   text-decoration:none;border:1px solid var(--border);
@@ -901,8 +901,8 @@ footer a:hover::after{width:100%}
   transition-delay:var(--td,0ms)}
 .tz-end:hover{border-color:rgba(200,40,26,.6)}
 .tz-end-n{font-family:'Anton',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:.9;color:var(--cream)}
-.tz-end-t{font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--chrome);line-height:1.6}
-.tz-end-a{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);margin-top:.3rem}
+.tz-end-t{font-size:.6rem;font-weight:600;letter-spacing:0;color:var(--chrome);line-height:1.6}
+.tz-end-a{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.56rem;letter-spacing:0;color:var(--red2);margin-top:.3rem}
 @media(max-width:900px){.tz-end{flex:0 0 160px}}
 @media(max-width:600px){
   .tzi-fr img{height:clamp(200px,42vh,320px)}
@@ -936,8 +936,8 @@ footer a:hover::after{width:100%}
 #loader.ouvre .lo-stage{opacity:0}
 
 /* relevés d'instrument aux quatre coins */
-.lo-hud{position:absolute;font-family:'IBM Plex Mono',ui-monospace,monospace;
-  font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--chrome);
+.lo-hud{position:absolute;font-family:'IBM Plex Sans',ui-monospace,monospace;
+  font-size:.56rem;letter-spacing:0;color:var(--chrome);
   opacity:0;transform:translateY(6px);transition:opacity .38s ease,transform .38s ease}
 .lo-hud b{font-weight:500;color:var(--cream)}
 #loader.allume .lo-hud{opacity:.75;transform:none}
@@ -949,14 +949,14 @@ footer a:hover::after{width:100%}
 /* le nom : l'approche se resserre, comme partout ailleurs sur le site */
 .lo-name span{position:absolute;left:0;right:0;text-align:center;
   font-family:'Anton',sans-serif;font-size:clamp(2rem,7.5vw,4.6rem);line-height:.9;
-  color:var(--cream);letter-spacing:.34em;opacity:0;transform:translateY(14px);
+  color:var(--cream);letter-spacing:.02em;opacity:0;transform:translateY(14px);
   transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),letter-spacing .68s cubic-bezier(.2,.8,.2,1)}
 #loader.allume .lo-name span{opacity:1;transform:none;letter-spacing:0}
 #loader.allume .lo-name span:nth-child(1){transition-delay:.20s}
 #loader.allume .lo-name span:nth-child(2){transition-delay:.28s}
 
 @media(max-width:600px){
-  .lo-hud{font-size:.5rem;letter-spacing:.18em}
+  .lo-hud{font-size:.5rem;letter-spacing:0}
   .lo-tl,.lo-tr{top:1.3rem} .lo-bl,.lo-br{bottom:1.3rem}
   .lo-tl,.lo-bl{left:1.3rem} .lo-tr,.lo-br{right:1.3rem}
 }
@@ -983,12 +983,12 @@ footer a:hover::after{width:100%}
   background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 30%,rgba(8,9,11,.72) 52%,rgba(8,9,11,.18) 78%,rgba(8,9,11,0))}
 .pp-next-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
   gap:.45rem;padding:0 clamp(1.4rem,4vw,2.6rem)}
-.pp-next-lbl{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.56rem;
-  letter-spacing:.24em;text-transform:uppercase;color:var(--red2)}
+.pp-next-lbl{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.56rem;
+  letter-spacing:0;color:var(--red2)}
 .pp-next-name{font-family:'Anton',sans-serif;font-size:clamp(1.5rem,4vw,2.6rem);
   line-height:1;color:var(--cream);letter-spacing:.01em}
-.pp-next-cat{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.54rem;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--chrome)}
+.pp-next-cat{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.54rem;
+  letter-spacing:0;color:var(--chrome)}
 .pp-next-go{position:absolute;right:clamp(1.4rem,4vw,2.6rem);top:50%;transform:translateY(-50%);
   font-family:'Anton',sans-serif;font-size:1.6rem;color:var(--cream);
   transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s}
@@ -996,8 +996,8 @@ footer a:hover::after{width:100%}
 .pp-next-foot{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between;
   margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--border)}
 .pp-foot-a{background:none;border:none;padding:0;cursor:pointer;
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.58rem;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--chrome);transition:color .25s}
+  font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.58rem;
+  letter-spacing:0;color:var(--chrome);transition:color .25s}
 .pp-foot-a:hover{color:var(--red2)}
 @media(max-width:600px){
   .pp-next{margin-top:3rem}
@@ -1014,7 +1014,7 @@ footer a:hover::after{width:100%}
 .pp-mks .pp-mk-large{grid-column:1/-1}
 @media (min-width:761px){.pp-visuals.pp-mks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #ppLbCount{white-space:nowrap}
-.pp-mk-note{margin-left:.6rem;font-weight:400;letter-spacing:.08em;color:var(--muted);text-transform:none}
+.pp-mk-note{margin-left:.6rem;font-weight:400;letter-spacing:0;color:var(--muted);text-transform:none}
 .pp-visual{background:transparent!important;overflow:visible!important}
 .pp-visual-fr{position:relative;display:block;overflow:hidden;background:var(--paper3);
   border:1px solid var(--border);box-shadow:inset 0 1px 0 var(--edge),0 18px 40px -24px rgba(0,0,0,.9);
@@ -1031,8 +1031,8 @@ footer a:hover::after{width:100%}
 .pp-visual:not(.pp-slot):hover .pp-visual-fr::after{background:rgba(8,9,11,.22)}
 /* legende sous la piece, elle ne mange plus la typo de l'affiche */
 .pp-visual-cap{position:static!important;background:none!important;
-  padding:.55rem 0 0!important;font-family:'IBM Plex Mono',ui-monospace,monospace;
-  font-size:.52rem!important;font-weight:400!important;letter-spacing:.14em!important;
+  padding:.55rem 0 0!important;font-family:'IBM Plex Sans',ui-monospace,monospace;
+  font-size:.52rem!important;font-weight:400!important;letter-spacing:0!important;
   color:var(--chrome)!important}
 .pp-slot{min-height:220px}
 @media(max-width:600px){
@@ -1045,8 +1045,8 @@ footer a:hover::after{width:100%}
 .pp-visual.pp-ko img,.pp-visual.pp-ko .pp-zoom{display:none}
 .pp-visual.pp-ko{pointer-events:none}
 .pp-visual.pp-ko .pp-visual-fr::before{content:'Visuel indisponible';
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.54rem;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.54rem;
+  letter-spacing:0;color:var(--muted)}
 
 /* ===== Accessibilite clavier : on voit toujours ou on est ===== */
 :focus{outline:none}
@@ -1056,8 +1056,8 @@ footer a:hover::after{width:100%}
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;top:0;left:50%;transform:translate(-50%,-120%);z-index:9000;
   background:var(--red);color:#fff;padding:.7rem 1.4rem;text-decoration:none;
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.6rem;
-  letter-spacing:.16em;text-transform:uppercase;transition:transform .25s}
+  font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.6rem;
+  letter-spacing:0;transition:transform .25s}
 .skip:focus-visible{transform:translate(-50%,0);outline-offset:-4px}
 
 /* ===== Lightbox photo : la piece prend la place qu'elle merite ===== */
@@ -1152,8 +1152,8 @@ body.voyage .sec,body.voyage .porte{
   display:flex;align-items:center;gap:.55rem;
   background:rgba(10,13,18,.6);border:1px solid var(--border);
   padding:.55rem .85rem;cursor:pointer;backdrop-filter:blur(10px);
-  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.5rem;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--chrome);
+  font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.5rem;
+  letter-spacing:0;color:var(--chrome);
   opacity:0;transition:opacity .8s ease .6s,color .25s,border-color .25s}
 body.loaded .son{opacity:1}
 .son:hover,.son:focus-visible{color:var(--cream);border-color:var(--red2)}
@@ -1178,7 +1178,7 @@ html.musique .son[aria-pressed="true"] .son-onde i{animation:none}
 /* ============ ERGONOMIE DES ELEMENTS FLOTTANTS ============ */
 /* Le fil et le bouton son passaient par-dessus les visuels, illisibles.
    Ils ont maintenant leur propre fond, calme, qui ne mange pas l'image. */
-.son{background:rgba(6,7,10,.78)}
+.son{background:rgba(14,14,14,.78)}
 
 /* ============ RESPIRATION ============ */
 /* Le haut des sections etait trop loin de la barre : beaucoup de vide
@@ -1188,7 +1188,7 @@ html.musique .son[aria-pressed="true"] .son-onde i{animation:none}
   .sec-title{margin-bottom:1rem}
   /* le bouton son rejoint la reglette : plus rien ne flotte sur le contenu */
   .son{position:fixed;left:auto;right:.7rem;bottom:calc(3.9rem + env(safe-area-inset-bottom,0px));
-    padding:.4rem .6rem;background:rgba(6,7,10,.88)}
+    padding:.4rem .6rem;background:rgba(14,14,14,.88)}
   .son span:last-child{display:none}
 }
 @media(max-width:600px){
@@ -1314,13 +1314,13 @@ body.loaded .son{opacity:.45}
 .fam-tete{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;
   gap:.9rem 1.5rem;padding-bottom:1.1rem;margin-bottom:1.8rem;
   border-bottom:1px solid var(--border);box-shadow:0 1px 0 var(--edge)}
-.fam-n{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.6rem;
-  letter-spacing:.2em;color:var(--red2)}
+.fam-n{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.6rem;
+  letter-spacing:0;color:var(--red2)}
 .fam-t{font-family:'Anton',sans-serif;font-size:clamp(1.25rem,2.6vw,2rem);
   color:var(--cream);letter-spacing:.02em;line-height:1;text-transform:uppercase}
 .fam-p{grid-column:2;font-size:.78rem;color:var(--muted);margin:0;max-width:42ch}
-.fam-c{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.54rem;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--chrome);white-space:nowrap;
+.fam-c{font-family:'IBM Plex Sans',ui-monospace,monospace;font-size:.54rem;
+  letter-spacing:0;color:var(--chrome);white-space:nowrap;
   grid-row:1;grid-column:3}
 .fam-c b{color:var(--cream);font-weight:500}
 /* le titre de famille est decouvert par un bord qui descend */
@@ -1396,20 +1396,20 @@ body.avec-3d.loaded #ouverture .hero-rule,body.avec-3d.loaded #ouverture .hero-s
 .sel-couche{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--nav-h,70px) + 3vh) 6vw 7vh}
 .sel-tete{display:flex;justify-content:space-between;align-items:baseline;gap:2rem}
 .sel-lbl{font-family:'Anton',sans-serif;font-weight:400;line-height:1;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;color:var(--cream)}
-.sel-aide{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
+.sel-aide{font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:var(--muted);text-align:right}
 .sel-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
 /* le titre de la piece passe devant la ligne d'horizon de l'arc : un fondu sombre derriere le texte */
 .sel-bas{position:relative}
 .sel-bas::before{content:'';position:absolute;left:-6vw;right:-6vw;top:-2.6rem;bottom:-7vh;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(6,7,10,0),#06070a 1.6rem)}
+  background:linear-gradient(to bottom,rgba(14,14,14,0),#0e0e0e 1.6rem)}
 @media(max-width:600px){.sel-bas{gap:1rem}.sel-t{font-size:clamp(1.7rem,9vw,2.4rem);overflow-wrap:anywhere}.sel-x{font-size:2.2rem}}
-.sel-fam{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--red2);margin-bottom:.6rem}
-.sel-num{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--chrome)}
+.sel-fam{font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;color:var(--red2);margin-bottom:.6rem}
+.sel-num{font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;color:var(--chrome)}
 .sel-t{font-family:'Anton',sans-serif;font-size:clamp(2.4rem,7vw,6.5rem);line-height:.9;text-transform:uppercase;color:var(--cream);margin:.3rem 0}
-.sel-c{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sel-c{font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;color:var(--muted)}
 .sel-cpt{text-align:right}
 .sel-x{font-family:'Anton',sans-serif;font-size:3.2rem;line-height:1;color:var(--cream)}
-.sel-tot{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--muted)}
+.sel-tot{font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;color:var(--muted)}
 .sel-barre{position:absolute;left:6vw;right:6vw;bottom:4vh;height:1px;background:var(--border)}
 .sel-barre i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red2)}
 #selection .cv-3d{cursor:pointer}
@@ -1419,7 +1419,7 @@ body.avec-3d.loaded #ouverture .hero-rule,body.avec-3d.loaded #ouverture .hero-s
 /* ═══ Retour d'usage ═══ */
 /* le hero : trois actions claires */
 .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:flex-end}
-.hero-btn2{display:inline-flex;align-items:center;font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);text-decoration:none;padding:.65rem 1.4rem;border:1px solid rgba(255,255,255,.35);transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
+.hero-btn2{display:inline-flex;align-items:center;font-family:'Anton',sans-serif;font-size:.85rem;letter-spacing:.02em;text-transform:uppercase;color:var(--cream);text-decoration:none;padding:.65rem 1.4rem;border:1px solid rgba(255,255,255,.35);transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
 .hero-btn2:hover,.hero-btn2:focus-visible{border-color:var(--red2);color:#fff;background:rgba(212,42,27,.15)}
 @media(max-width:700px){.hero-actions{width:100%;justify-content:stretch}.hero-actions .hero-btn{flex:1 1 100%}.hero-btn2{flex:1;justify-content:center;font-size:.72rem;padding:.8rem .6rem}}
 /* au doigt, pas de survol : les titres des pieces restent visibles */
@@ -1461,7 +1461,7 @@ footer{padding-right:max(1.5rem,7rem)}
   /* deux colonnes : les legendes se font plus petites pour tenir */
   .gallery.maconnerie .fam:not([data-fam="video"]) .gal-title{font-size:.78rem;line-height:1.15}
   .gallery.maconnerie .fam:not([data-fam="video"]) .gal-cat{display:none}
-  .gallery.maconnerie .fam:not([data-fam="video"]) .gal-ov{background:linear-gradient(to top,rgba(6,7,10,.85),rgba(6,7,10,.35) 40%,transparent 70%)}
+  .gallery.maconnerie .fam:not([data-fam="video"]) .gal-ov{background:linear-gradient(to top,rgba(14,14,14,.85),rgba(14,14,14,.35) 40%,transparent 70%)}
   .gallery.maconnerie .fam:not([data-fam="video"]) .gal-paper{background:transparent;padding:.5rem .55rem;transform:none;box-shadow:none;border:0}
   .gallery.maconnerie .fam:not([data-fam="video"]) .gal-paper::before,.gallery.maconnerie .fam:not([data-fam="video"]) .gal-paper::after{display:none}
   .gallery.maconnerie .fam:not([data-fam="video"]) .gal-title{color:#fff;font-size:.74rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
@@ -1470,7 +1470,7 @@ footer{padding-right:max(1.5rem,7rem)}
   .gallery.maconnerie .fam:not([data-fam="video"]) .brand-badge .brand-logo{max-height:14px}
   .gallery.maconnerie .fam:not([data-fam="video"]) .brand-count{top:.4rem;right:.4rem;padding:.2rem .4rem;font-size:.42rem}
   .gallery.maconnerie .fam:not([data-fam="video"]) .brand-count span{font-size:.7rem}
-  .gallery.maconnerie .fam:not([data-fam="video"]) .has-card::after{font-size:.44rem;letter-spacing:.1em;padding:.6rem .3rem .45rem}
+  .gallery.maconnerie .fam:not([data-fam="video"]) .has-card::after{font-size:.44rem;letter-spacing:0;padding:.6rem .3rem .45rem}
 }
 
 /* ═══════════ LES MOUVEMENTS : un effet par section, tous lies au defilement ═══════════
@@ -1512,28 +1512,28 @@ footer{padding-right:max(1.5rem,7rem)}
 .recit .colle{position:relative;padding:calc(var(--nav-h,70px) + 2rem) 6vw 4rem}
 .rc-fond,.rc-barre{display:none}
 .rc-tete{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;margin-bottom:2rem}
-.rc-lbl{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--red2)}
+.rc-lbl{font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;color:var(--red2)}
 .rc-rail{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
-.rc-rail button{background:none;border:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:.6rem .55rem;position:relative;transition:color .3s}
+.rc-rail button{background:none;border:0;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;color:var(--muted);padding:.6rem .55rem;position:relative;transition:color .3s}
 .rc-rail button::after{content:'';position:absolute;left:.55rem;right:.55rem;bottom:.3rem;height:1px;background:var(--red2);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .rc-rail button.on{color:var(--cream)}
 .rc-rail button.on::after{transform:scaleX(1)}
 .ch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4vw;align-items:center;padding:3rem 0;border-bottom:1px solid var(--border)}
-.ch-tag{display:block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red2);margin-bottom:1rem}
+.ch-tag{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;color:var(--red2);margin-bottom:1rem}
 .ch-an{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(4.5rem,13vw,13rem);line-height:.86;text-transform:uppercase;color:var(--cream);margin:0;letter-spacing:-.01em}
 .ch-an span{display:inline-block}
 .ch-t{font-family:'Anton',sans-serif;font-size:clamp(1.4rem,2.6vw,2.4rem);text-transform:uppercase;color:var(--chrome);margin:.6rem 0 1.4rem;line-height:1}
 .ch-p{font-size:clamp(.9rem,1.05vw,1.05rem);line-height:1.7;color:var(--muted);max-width:52ch;margin:0 0 .9rem}
 .ch-p strong{color:var(--cream);font-weight:600}
-.ch-mini{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.08em;line-height:1.8}
+.ch-mini{font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;line-height:1.8}
 .ch-tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 0}
-.ch-tags li{border:1px solid var(--border);padding:.35rem .7rem;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.ch-tags li{border:1px solid var(--border);padding:.35rem .7rem;font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:var(--cream)}
 .ch-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
 .ch-vis{display:flex;align-items:center;justify-content:center;min-height:40vh}
 .ch-duo{display:flex;flex-direction:column;gap:2.4rem;align-items:center}
 .ch-nom{font-family:'Anton',sans-serif;font-size:clamp(4rem,9vw,8rem);line-height:.9;color:var(--cream);letter-spacing:.04em}
 .ch-logo img{display:block;max-width:min(320px,60vw);max-height:22vh;width:auto;height:auto}
-.ch-et{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--red2);letter-spacing:.2em}
+.ch-et{font-family:'IBM Plex Sans',sans-serif;font-size:.8rem;color:var(--red2);letter-spacing:0}
 .ch-nom-c{color:transparent;-webkit-text-stroke:2px var(--chrome)}
 .ch-logo-tp img{filter:brightness(0) invert(1);max-width:min(420px,70vw)}
 
@@ -1589,7 +1589,7 @@ body.avec-3d #portfolio{display:none}
 #selection.sur-carte .sel-c{visibility:hidden}
 #selection{scroll-margin-top:0}
 .sel-fams{display:flex;flex-wrap:wrap;gap:.4rem;pointer-events:auto;margin-left:auto;margin-right:1.4rem}
-.sel-fams button{background:rgba(6,7,10,.6);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;padding:.55rem .8rem;cursor:pointer;transition:color .25s,border-color .25s,background .25s;min-height:36px}
+.sel-fams button{background:rgba(14,14,14,.6);border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Sans',sans-serif;font-size:.56rem;letter-spacing:0;padding:.55rem .8rem;cursor:pointer;transition:color .25s,border-color .25s,background .25s;min-height:36px}
 .sel-fams button:hover{color:var(--cream);border-color:rgba(255,255,255,.35)}
 .sel-fams button.on{color:#fff;border-color:var(--red2);background:rgba(212,42,27,.18)}
 @media(max-width:860px){.sel-tete{flex-wrap:wrap}.sel-fams{margin:0;width:100%;order:3;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sel-fams::-webkit-scrollbar{display:none}.sel-fams button{font-size:.5rem;padding:.45rem .6rem;white-space:nowrap;flex:0 0 auto}}
@@ -1678,7 +1678,7 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 @keyframes declic{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
 /* Stages : un tampon « 1 mois » sur chaque nom */
 .ch-nom{position:relative}
-.tampon{position:absolute;right:0;top:-1.6em;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:clamp(.85rem,1.4vw,1.2rem);background:rgba(6,7,10,.85);letter-spacing:.2em;text-transform:uppercase;
+.tampon{position:absolute;right:0;top:-1.6em;font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:clamp(.85rem,1.4vw,1.2rem);background:rgba(14,14,14,.85);letter-spacing:0;
   color:var(--red2);border:2px solid var(--red2);padding:.35em .6em;-webkit-text-stroke:0;line-height:1;transform:rotate(-12deg);opacity:0;white-space:nowrap}
 .tampon.t2{right:auto;left:0;transform:rotate(7deg)}
 .recit.vivant .ch[data-i="2"].on .tampon{animation:tampon .45s cubic-bezier(.3,1.6,.5,1) 1s both}
@@ -1693,7 +1693,7 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 @keyframes curseur{0%{opacity:1}50%{opacity:0}}
 /* Projets : un curseur qui dit ce que fait le clic */
 .sel-curseur{position:fixed;left:0;top:0;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;border:1px solid var(--red2);background:rgba(212,42,27,.16);
-  backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;
+  backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans',sans-serif;font-size:.56rem;letter-spacing:0;
   pointer-events:none;z-index:900;opacity:0;scale:.4;transition:opacity .25s,scale .35s cubic-bezier(.16,1,.3,1)}
 .sel-curseur.vu{opacity:1;scale:1}
 @media(hover:hover) and (pointer:fine){body.avec-3d #selection .cv-3d{cursor:none}}
@@ -1744,14 +1744,14 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
   box-shadow:0 40px 80px -30px rgba(0,0,0,.95)}
 .ct-tete{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--red2);padding-bottom:.7rem;margin-bottom:.6rem}
 .ct-tete b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;text-transform:uppercase;color:var(--cream)}
-.ct-tete span{font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);white-space:nowrap}
+.ct-tete span{font-family:'IBM Plex Sans',sans-serif;font-size:.56rem;letter-spacing:0;color:var(--red2);white-space:nowrap}
 .ct-l{display:grid;grid-template-columns:6.5rem 1fr;gap:.8rem;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.12)}
-.ct-l span{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ct-l span{font-family:'IBM Plex Sans',sans-serif;font-size:.55rem;letter-spacing:0;color:var(--muted)}
 .ct-l em{font-style:normal;font-size:.86rem;color:var(--cream);min-height:1.2em}
 .ct-vide em{border-bottom:1px solid var(--red2);color:var(--red2)}
 .ct-curseur{display:inline-block;width:.5em;height:1em;background:var(--red2);vertical-align:-.15em}
 .ct-sign em{height:1.8rem;border-bottom:1px solid rgba(255,255,255,.3)}
-.ct-tampon{position:absolute;right:1.2rem;bottom:1.6rem;font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red2);
+.ct-tampon{position:absolute;right:1.2rem;bottom:1.6rem;font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.02em;text-transform:uppercase;color:var(--red2);
   border:3px solid var(--red2);padding:.2rem .7rem;transform:rotate(-10deg);opacity:0;mix-blend-mode:screen}
 .recit.vivant .ch[data-i="5"] .ch-vis{transform:translate3d(0,24vh,0) rotate(5deg);clip-path:none;opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .4s}
 .recit.vivant .ch[data-i="5"].on .ch-vis{transform:rotate(-1.5deg);opacity:1}
@@ -1794,13 +1794,13 @@ body.avec-3d.loaded #ouverture .hn .lt{opacity:calc(1 - var(--o1,0) * 1.8);trans
 
 /* ═══ Clins d'oeil ═══ */
 ::selection{background:var(--red2);color:#fff}
-html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
-::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#06070a}::-webkit-scrollbar-thumb{background:var(--red);border-radius:0}
+html{scrollbar-width:thin;scrollbar-color:var(--red) #0e0e0e}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#0e0e0e}::-webkit-scrollbar-thumb{background:var(--red);border-radius:0}
 
 
 /* le contrat : la case vide se laisse cliquer */
 .ct-ici{position:relative;display:inline-flex;align-items:center;min-width:100%;min-height:1.3em;background:none;border:0;padding:0;cursor:pointer}
-.ct-bulle{position:absolute;left:1.4em;top:50%;transform:translate3d(-6px,-50%,0);opacity:0;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.ct-bulle{position:absolute;left:1.4em;top:50%;transform:translate3d(-6px,-50%,0);opacity:0;font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;color:var(--red2);white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
 .ct-ici:hover .ct-bulle,.ct-ici:focus-visible .ct-bulle,.recit.vivant .ch[data-i="5"].on .ct-bulle{opacity:1;transform:translate3d(0,-50%,0)}
 .recit.vivant .ch[data-i="5"].on .ct-bulle{transition-delay:2.6s}
 /* la 991 : on peut lui faire un appel de phares */
@@ -1873,10 +1873,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 @media(prefers-reduced-motion:reduce){.pouls{animation:none!important}}
 
 /* ═══ Page projet : un rideau-titre a l'ouverture ═══ */
-.pp-intro{position:fixed;inset:0;z-index:1700;background:#06070a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;pointer-events:none;visibility:hidden}
+.pp-intro{position:fixed;inset:0;z-index:1700;background:#0e0e0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;pointer-events:none;visibility:hidden}
 .pp-intro b{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(3rem,10vw,9rem);line-height:.9;text-transform:uppercase;color:#fff;text-align:center;padding:0 6vw}
 .pp-intro i{display:block;height:2px;width:min(40vw,420px);background:var(--red2);transform:scaleX(0)}
-.pp-intro span{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--red2)}
+.pp-intro span{font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;color:var(--red2)}
 .pp-intro.joue{visibility:visible;animation:rideau 1.35s cubic-bezier(.7,0,.3,1) both}
 .pp-intro.joue b{animation:titreIn .6s cubic-bezier(.16,1,.3,1) both}
 .pp-intro.joue i{animation:trait .5s cubic-bezier(.16,1,.3,1) .2s both}
@@ -1891,7 +1891,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .tirage::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 38%);pointer-events:none}
 
 
-.tirage figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#3a4048}
+.tirage figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'IBM Plex Sans',sans-serif;font-size:.62rem;letter-spacing:0;color:#3a4048}
 .recit.vivant .ch[data-i="0"] .ch-vis{clip-path:none}
 .recit.vivant .ch[data-i="0"] .tirage{transform:translate3d(0,40vh,0) rotate(6deg);transition:transform .9s cubic-bezier(.16,1,.3,1)}
 .recit.vivant .ch[data-i="0"].on .tirage{transform:translate3d(0,calc((.5 - var(--t,.5)) * 3vh),0) rotate(-4deg)}
@@ -1937,8 +1937,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
   box-shadow:0 2px 0 rgba(0,0,0,.08),0 26px 30px -18px rgba(0,0,0,.9);background:linear-gradient(170deg,#f6f1e4,#ebe3d0)}
 .note-in::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,rgba(0,0,0,.06),transparent)}
 .note b{font-family:'Anton',sans-serif;font-weight:400;font-size:min(6.6cqw,1.8rem);line-height:.95;text-transform:uppercase;color:#14181d;hyphens:manual}
-.note span{font-family:'IBM Plex Mono',monospace;font-size:min(2.6cqw,.6rem);letter-spacing:.2em;color:#fff;background:var(--red);align-self:flex-start;padding:.15rem .4rem;margin-bottom:.35rem}
-.note em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:min(2.6cqw,.6rem);letter-spacing:.14em;color:#6d6457;margin-top:.35rem}
+.note span{font-family:'IBM Plex Sans',sans-serif;font-size:min(2.6cqw,.6rem);letter-spacing:0;color:#fff;background:var(--red);align-self:flex-start;padding:.15rem .4rem;margin-bottom:.35rem}
+.note em{font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:min(2.6cqw,.6rem);letter-spacing:0;color:#6d6457;margin-top:.35rem}
 .n0{left:0;top:2%;--r:-5deg}.n1{right:2%;top:0;--r:4deg}.n2{left:6%;bottom:0;--r:3deg}.n3{right:0;bottom:4%;--r:-4deg}
 .n1 .note-in,.n3 .note-in{background:linear-gradient(170deg,#e0412f,#c92d1d)}.n1 b,.n3 b{color:#fff}
 .punaise{position:absolute;left:50%;top:6%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa6b3 40%,#4b5561);box-shadow:0 4px 5px rgba(0,0,0,.5);z-index:2}
@@ -1992,9 +1992,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .pn-face{position:relative;width:100%;height:100%;display:grid;grid-template-columns:44% 56%;overflow:hidden;background:#f3f1ec}
 .pn-g{display:flex;flex-direction:column;justify-content:space-between;padding:8% 8%;color:#0b0e13}
 .pn-g b{font-family:'Anton',sans-serif;font-weight:400;font-size:min(7.5rem,7vw);line-height:.82;letter-spacing:-.02em}
-.pn-g span,.pn-d span{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase}
+.pn-g span,.pn-d span{font-family:'IBM Plex Sans',sans-serif;font-size:.55rem;letter-spacing:0;}
 .pn-d{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:8%}
-.pn-d em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.pn-d em{font-style:normal;font-family:'IBM Plex Sans',sans-serif;font-size:.6rem;letter-spacing:0;opacity:.85}
 .pn-d strong{font-family:'Anton',sans-serif;font-weight:400;font-size:min(2.2rem,2.1vw);line-height:.95;text-transform:uppercase;margin:.3rem 0 .7rem}
 /* les les : trois bandes du panneau nu qui se retirent quand l'affiche est collee */
 .le{position:absolute;top:0;bottom:0;width:33.4%;background:#262d37;transform-origin:50% 100%;
@@ -2062,7 +2062,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .globe{width:78%;height:auto}
 .stv-leg{text-align:center;margin-top:.6rem}
 .stv-leg b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.6rem);line-height:.9;color:#fff}
-.stv-leg span{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red2)}
+.stv-leg span{font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:var(--red2)}
 .lanyard{position:absolute;left:50%;top:-40vh;width:22px;height:calc(40vh + 18%);margin-left:-11px;background:repeating-linear-gradient(180deg,var(--red) 0 30px,#b8261a 30px 32px)}
 .badge{position:relative;margin-top:16%;width:62%;background:#f4f5f7;color:#0b0e13;padding:16% 8% 8%;text-align:center;box-shadow:0 40px 60px -24px rgba(0,0,0,.95);transform-origin:50% -40%;display:flex;flex-direction:column;align-items:center;gap:.45rem}
 .badge::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:var(--red)}
@@ -2080,14 +2080,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 .recit.vivant .ch[data-i="2"].on.b2 .stv-tred{opacity:1;transform:none;transition:opacity .2s,transform .9s cubic-bezier(.3,1.35,.5,1)}
 .recit.vivant .ch[data-i="2"].on.b2 .badge{animation:pendule 3.8s ease-in-out 1s infinite}
 /* le nom de l'entreprise, en grand dans le texte */
-.st-ou{display:block;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red2)}
+.st-ou{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:var(--red2)}
 .st-nom{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1;color:#fff;margin:.15rem 0 .35rem;text-transform:uppercase}
 @media(max-width:860px){.recit.vivant .stv{width:52vw;justify-self:start}.stv-leg b{font-size:1.8rem}.st-nom{font-size:2rem}.badge b{font-size:1rem}}
 
 /* ═══ Clins d'oeil, partout, discrets ═══ */
 .clin{position:relative}
 .clin::after{content:attr(data-clin);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate3d(-50%,6px,0);white-space:nowrap;pointer-events:none;
-  font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:none;font-weight:500;color:#fff;background:var(--red);padding:.3rem .55rem;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1);z-index:20}
+  font-family:'IBM Plex Sans',sans-serif;font-size:.55rem;letter-spacing:0;text-transform:none;font-weight:500;color:#fff;background:var(--red);padding:.3rem .55rem;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1);z-index:20}
 .clin:hover::after{opacity:1;transform:translate3d(-50%,0,0);transition-delay:.6s}
 .sel-lbl.clin{pointer-events:auto}
 .hstat.clin::after,.ft-copy.clin::after{left:auto;right:0;transform:translate3d(0,6px,0)}
@@ -2106,7 +2106,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 @keyframes point{0%{transform:translate3d(0,-1.2em,0)}100%{transform:none}}
 
 /* toujours visible : il cherche une alternance */
-.nav-dispo{display:inline-flex;align-items:center;gap:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)!important;
+.nav-dispo{display:inline-flex;align-items:center;gap:.5rem;font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:var(--cream)!important;
   border:1px solid rgba(255,68,51,.55);padding:.45rem .75rem;text-decoration:none;transition:background .2s}
 .nav-dispo:hover{background:rgba(212,42,27,.2)}
 .nav-dispo i{width:7px;height:7px;border-radius:50%;background:var(--red2);animation:pouls 1.8s ease-out infinite}
@@ -2114,7 +2114,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--red) #06070a}
 @media(max-width:860px){.nav-dispo{display:none}}
 .dispo-mob{display:none}
 @media(max-width:860px){.dispo-mob{display:flex;position:fixed;left:50%;transform:translateX(-50%);top:21px;z-index:501;align-items:center;gap:.4rem;white-space:nowrap;
-  font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--red);padding:.32rem .55rem;text-decoration:none}
+  font-family:'IBM Plex Sans',sans-serif;font-size:.48rem;letter-spacing:0;color:#fff;background:var(--red);padding:.32rem .55rem;text-decoration:none}
   .dispo-mob i{width:5px;height:5px;border-radius:50%;background:#fff;animation:pouls 1.8s ease-out infinite}}
 
 /* ═══ Transition « le trait » : la 3D se referme sur un filet rouge, l'histoire est deja dessous ═══ */
@@ -2185,7 +2185,7 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 }
 
 /* ═══ Ecran de chargement : seulement pour les appareils lents ═══ */
-#chargement{position:fixed;inset:0;z-index:9000;background:#06070a;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s}
+#chargement{position:fixed;inset:0;z-index:9000;background:#0e0e0e;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s}
 #chargement.vu{opacity:1;visibility:visible}
 #chargement.part{opacity:0;transition:opacity .6s ease}
 .chg-in{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
@@ -2194,7 +2194,7 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 @keyframes chgPt{50%{transform:translateY(-.3em)}}
 .chg-barre{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.12);overflow:hidden}
 .chg-barre i{display:block;height:100%;background:var(--red2);transform:scaleX(.05);transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.chg-in p{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#8d9aa8;margin:0}
+.chg-in p{font-family:'IBM Plex Sans',sans-serif;font-size:.58rem;letter-spacing:0;color:#8d9aa8;margin:0}
 
 @media(max-width:860px){.recit.vivant .ch[data-i="5"] .ch-vis{margin-bottom:1.4rem}.recit.vivant .ch[data-i="5"] .ch-tag{margin-top:.4rem}}
 
@@ -2202,12 +2202,12 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
 @media(max-width:860px){
   /* une sortie visible de l'histoire */
   .rc-tete{display:flex;justify-content:space-between;align-items:center}
-  .rc-passer{display:inline-flex!important;align-items:center;min-height:36px;padding:0 .75rem;margin:0;background:rgba(6,7,10,.9);border:1px solid var(--red2);color:#fff;font-size:.52rem;letter-spacing:.14em;opacity:1;white-space:nowrap}
+  .rc-passer{display:inline-flex!important;align-items:center;min-height:36px;padding:0 .75rem;margin:0;background:rgba(14,14,14,.9);border:1px solid var(--red2);color:#fff;font-size:.52rem;letter-spacing:0;opacity:1;white-space:nowrap}
   .rc-lbl{display:flex;justify-content:space-between;align-items:center;width:100%}
   .recit.vivant:not(.arrive) .rc-passer{opacity:0;pointer-events:none}
   /* l'aide de l'arc, aussi au doigt */
   .sel-aide{display:block!important;font-size:.6rem;max-width:none;text-align:left}
-  .sel-aide::before{content:'Faites défiler · touchez une image';}
+  .sel-aide::before{content:'Faites défiler, touchez une image';}
   .sel-aide{font-size:0}.sel-aide::before{font-size:.6rem}
   /* textes et cibles plus confortables */
   .dispo-mob{font-size:.56rem;min-height:28px;padding:0 .7rem}
@@ -2225,7 +2225,7 @@ body.avec-3d #histoire{margin-top:-156vh;z-index:1}
   .recit.vivant .ch-p{font-size:.82rem;line-height:1.5}
 }
 
-@media(max-width:380px){.dispo-mob{left:68px!important;transform:none!important;font-size:.5rem;letter-spacing:.1em;padding:0 .5rem}}
+@media(max-width:380px){.dispo-mob{left:68px!important;transform:none!important;font-size:.5rem;letter-spacing:0;padding:0 .5rem}}
 @media(max-width:860px) and (max-height:700px){.recit.vivant .stv{width:40vw}.recit.vivant .ch[data-i="2"] .stv-tred .badge{width:56%}}
 
 /* ═══ Textes de l'histoire : chiffre par chiffre, lettre par lettre, mot par mot (jamais coupes) ═══ */
@@ -2288,9 +2288,9 @@ body.avec-3d #ouverture .hero{pointer-events:auto}
 /* ═══ Audit general : accessibilite et lisibilite ═══ */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .nav-mob:not(.open){visibility:hidden;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
-.ci label{color:rgba(226,236,246,.72)!important;font-size:.7rem}
-.hero-topbar span{color:rgba(226,236,246,.6)}
-.hero-sub{color:rgba(226,236,246,.62)}
+.ci label{color:rgba(244,244,240,.72)!important;font-size:.7rem}
+.hero-topbar span{color:rgba(244,244,240,.6)}
+.hero-sub{color:rgba(244,244,240,.62)}
 h2.c-big{margin:0 0 1.5rem;font-weight:400}
 
 /* ═══ iPhone : l'en-tete de l'histoire ne recouvre plus rien ═══ */
@@ -2356,7 +2356,7 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .ig-av b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#fff;color:#111;border:2px solid #000;font-weight:700;font-size:.78rem;letter-spacing:.04em}
 .ig-nom{display:flex;flex-direction:column;line-height:1.15;flex:1}
 .ig-nom b{font-size:.86rem;font-weight:600}.ig-nom i{font-style:normal;font-size:.72rem;color:#a8a8a8}
-.ig-plus{font-weight:700;letter-spacing:.06em;color:#f5f5f5}
+.ig-plus{font-weight:700;letter-spacing:0;color:#f5f5f5}
 .ig-cadre{position:relative;aspect-ratio:3/4;background:#0b0b0b}
 .ig-piste{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;outline:none}
 .ig-piste::-webkit-scrollbar{display:none}
@@ -2428,14 +2428,14 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .recit:not(.vivant) .pn3d .pn-allume,.recit:not(.vivant) .pn3d .pn-lum{opacity:1}
 .recit:not(.vivant) .pn3d .pn-face::after{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.pn3d .pn-allume,.pn3d .pn-lum{opacity:1!important;animation:none!important}.pn3d .pn-face::after{opacity:0!important}}
-@media(max-width:860px){.panneau.pn3d{width:min(62vw,40vh)}.pn3d .pn-g b{font-size:min(10vw,6.5vh)!important}.pn3d .pn-d strong{font-size:min(3.3vw,2.2vh)!important;margin:.15rem 0 .3rem}.pn3d .pn-g span,.pn3d .pn-d span,.pn3d .pn-d em{font-size:.36rem;letter-spacing:.12em}.pn3d .pn-d,.pn3d .pn-g{padding-left:6%;padding-right:6%}}
+@media(max-width:860px){.panneau.pn3d{width:min(62vw,40vh)}.pn3d .pn-g b{font-size:min(10vw,6.5vh)!important}.pn3d .pn-d strong{font-size:min(3.3vw,2.2vh)!important;margin:.15rem 0 .3rem}.pn3d .pn-g span,.pn3d .pn-d span,.pn3d .pn-d em{font-size:.36rem;letter-spacing:0}.pn3d .pn-d,.pn3d .pn-g{padding-left:6%;padding-right:6%}}
 /* le tirage photo : rendu 3D (papier qui gondole, satin), punaise en plastique */
 .tirage.tirage3d{background:none!important;padding:0!important;box-shadow:none!important}
 .tirage.tirage3d::after{display:none}
 .tirage.tirage3d .ti-3d{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(0,0,0,.8)) drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .tirage.tirage3d .ti-punaise{width:13%;height:auto;aspect-ratio:1;top:-1.5%;margin-left:-6.5%;border-radius:0;background:url(images/punaise-3d.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(3px 7px 4px rgba(0,0,0,.55))}
 /* le contrat : vrai carton grainé, stylo plume en 3D pose sur la ligne de signature */
-.contrat.contrat3d{background:#0b1016 url(images/contrat-papier.jpg) center/100% 100%;border-color:rgba(190,210,230,.1);box-shadow:0 40px 70px -28px rgba(0,0,0,.95),0 2px 3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.contrat.contrat3d{background:#0b1016 url(images/contrat-papier.jpg) center/100% 100%;border-color:rgba(255,255,255,.1);box-shadow:0 40px 70px -28px rgba(0,0,0,.95),0 2px 3px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
 .ct-stylo{position:absolute;left:-17.31%;top:81.49%;width:50.48%;aspect-ratio:525/326;background:url(images/stylo-plume.webp) center/100% 100% no-repeat;z-index:3;pointer-events:none;
   filter:drop-shadow(9px 12px 7px rgba(0,0,0,.7)) drop-shadow(2px 3px 2px rgba(0,0,0,.6))}
 .recit.vivant .ch[data-i="5"] .ct-stylo{opacity:0;transform:translate3d(-40px,40px,0) rotate(-8deg);transition:opacity .5s,transform .9s cubic-bezier(.16,1,.3,1)}
@@ -2449,10 +2449,10 @@ h2.c-big{margin:0 0 1.5rem;font-weight:400}
 .recit:not(.vivant) .ct-sig path{stroke-dashoffset:0}
 .ct-stylo.ecrit{transition:none!important}
 /* lisibilite : aucun libelle sous 11 px (mesure sur ordinateur et telephone) */
-.hs-lbl,.fam-c,.fam-c b,.hstat-l,.brand-count,.ft-copy,.gal-cat,.gal-num,.fam-n,.hr-txt,.rc-lbl,.rc-passer,.ft,.sel-aide,.skip,.vm-x,.dispo-mob,.hero-topbar,.hero-topbar span{font-size:max(11px,.7rem)!important;letter-spacing:.12em}
+.hs-lbl,.fam-c,.fam-c b,.hstat-l,.brand-count,.ft-copy,.gal-cat,.gal-num,.fam-n,.hr-txt,.rc-lbl,.rc-passer,.ft,.sel-aide,.skip,.vm-x,.dispo-mob,.hero-topbar,.hero-topbar span{font-size:max(11px,.7rem)!important;letter-spacing:0}
 .avail-pill,.hero-sub{font-size:max(11.5px,.72rem)!important}
 .avail-pill{white-space:nowrap;width:max-content;max-width:100%}
-.sel-fams button{font-size:11px!important;letter-spacing:.1em}
+.sel-fams button{font-size:11px!important;letter-spacing:0}
 /* typographie : pas de mot orphelin en fin de paragraphe, titres equilibres */
 p,.hero-desc,.ch-p,.pp-brief-txt{text-wrap:pretty}
 h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
@@ -2491,14 +2491,14 @@ h1,h2,h3,.ch-t,.sel-t{text-wrap:balance}
 body.avec-3d #ouverture{height:145vh}
 .sel-lbl{white-space:nowrap}
 @media(min-width:861px) and (max-width:1340px){.sel-aide{display:none}}
-body.avec-3d #ouverture .colle{background:#06070a}
+body.avec-3d #ouverture .colle{background:#0e0e0e}
 .hero-title-block{align-items:flex-start;text-align:left;gap:.1em}
 .hero-rule{margin:1.6rem 0 0;transform-origin:0 50%}
 .hero-rule .hr-txt{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.15rem,1.9vw,1.8rem)!important;letter-spacing:.03em!important;color:var(--cream);line-height:1.1}
 .hero-rule .hr-line{background:linear-gradient(to right,var(--red),transparent)}
 .hero-title-block .hero-col-l{gap:1rem;margin-top:1.2rem}
-.hero-sub{color:rgba(226,236,246,.78)}
-.hero-desc{color:rgba(226,236,246,.8)}
+.hero-sub{color:rgba(244,244,240,.78)}
+.hero-desc{color:rgba(244,244,240,.8)}
 .hero-col-r{flex-direction:row;align-items:flex-end;gap:2rem}
 .hero-stats{display:flex;flex-direction:column;gap:1.6rem}
 .hero-stats .hstat{text-align:left}
@@ -2522,19 +2522,19 @@ body.avec-3d #ouverture .colle{background:#06070a}
   .hero-stats{gap:.9rem}
 }
 /* les projets choisis */
-#phares{position:relative;z-index:1;background:#06070a;padding:calc(var(--nav-h,70px) + 4vh) 6vw 14vh;scroll-margin-top:0}
+#phares{position:relative;z-index:1;background:#0e0e0e;padding:calc(var(--nav-h,70px) + 4vh) 6vw 14vh;scroll-margin-top:0}
 body.avec-3d #phares{margin-top:-100vh}
 .ph-titre{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1;text-transform:uppercase;color:var(--cream);margin:0 0 4vh}
 .ph a{color:inherit;text-decoration:none;display:block}
 .ph img{display:block;width:100%;height:auto}
 .ph h3{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(3rem,7.5vw,7.5rem);line-height:.92;text-transform:uppercase;color:var(--cream);margin:0}
 .ph-quoi{font-size:1.05rem;font-weight:600;color:var(--cream);margin:1.1rem 0 .5rem}
-.ph-p{font-size:1.05rem;line-height:1.6;color:rgba(226,236,246,.78);max-width:44ch;margin:0}
+.ph-p{font-size:1.05rem;line-height:1.6;color:rgba(244,244,240,.78);max-width:44ch;margin:0}
 .ph-voir{display:inline-block;margin-top:1.5rem;font-weight:600;font-size:1.05rem;color:var(--cream);padding-bottom:.25rem;background:linear-gradient(var(--red2),var(--red2)) 0 100%/2.2rem 2px no-repeat;transition:background-size .3s cubic-bezier(.16,1,.3,1)}
 .ph a:hover .ph-voir,.ph a:focus-visible .ph-voir{background-size:100% 2px}
 .ph a:focus-visible{outline:2px solid var(--red2);outline-offset:10px}
 .ph+.ph,.ph-duo{margin-top:16vh}
-.ph-tout{display:inline-flex;align-items:center;min-height:52px;margin-top:12vh;padding:0 1.8rem;border:1px solid rgba(226,236,246,.35);font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cream);text-decoration:none;transition:border-color .2s,background .2s}
+.ph-tout{display:inline-flex;align-items:center;min-height:52px;margin-top:12vh;padding:0 1.8rem;border:1px solid rgba(244,244,240,.35);font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cream);text-decoration:none;transition:border-color .2s,background .2s}
 .ph-tout:hover,.ph-tout:focus-visible{border-color:var(--red2);background:rgba(212,42,27,.15)}
 @media(min-width:861px){
   .ph-fiveguys a{display:grid;grid-template-columns:min(54vw,76vh) minmax(0,1fr);gap:4vw;align-items:end}
@@ -2555,32 +2555,32 @@ body.avec-3d #phares{margin-top:-100vh}
   .ph-tout{margin-top:8vh;width:100%;justify-content:center;box-sizing:border-box}
 }
 /* l'histoire vient apres : elle ne passe plus sous la 3D */
-body.avec-3d #histoire{margin-top:0;background:#06070a}
+body.avec-3d #histoire{margin-top:0;background:#0e0e0e}
 /* textes secondaires plus grands et plus clairs */
-.ch-p,.recit.vivant .ch-p{color:rgba(226,236,246,.8)}
+.ch-p,.recit.vivant .ch-p{color:rgba(244,244,240,.8)}
 .ch-tag{font-size:.78rem}
-.sel-fam{font-size:.8rem;letter-spacing:.12em;margin-bottom:.7rem}
-.sel-c{font-size:.85rem;letter-spacing:.06em;color:rgba(226,236,246,.78);margin-top:.9rem}
-.sel-tot{font-size:.8rem;letter-spacing:.1em;color:rgba(226,236,246,.78);margin-top:.4rem}
+.sel-fam{font-size:.8rem;letter-spacing:0;margin-bottom:.7rem}
+.sel-c{font-size:.85rem;letter-spacing:0;color:rgba(244,244,240,.78);margin-top:.9rem}
+.sel-tot{font-size:.8rem;letter-spacing:0;color:rgba(244,244,240,.78);margin-top:.4rem}
 /* au doigt, une seule consigne (les deux versions s'affichaient l'une apres l'autre) */
 @media(max-width:860px){.sel-aide{font-size:0!important}.sel-aide::before{font-size:11px}}
 @media(max-width:860px){.recit.vivant .ch-p{font-size:.92rem}.sel-fam{font-size:.72rem}.sel-c{font-size:.75rem}}
 /* ═══ Le grand format : fiches projet, projets choisis, contact ═══ */
 /* legendes et etiquettes : une seule voix, lisible, sans capitales espacees */
-.pp-visual-cap{font-family:'IBM Plex Sans',sans-serif!important;font-size:.92rem!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4;color:rgba(226,236,246,.72)!important;padding-top:.75rem!important}
+.pp-visual-cap{font-family:'IBM Plex Sans',sans-serif!important;font-size:.92rem!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4;color:rgba(244,244,240,.72)!important;padding-top:.75rem!important}
 .pp-vis-label{font-family:'Anton',sans-serif!important;font-weight:400!important;font-size:clamp(1.3rem,2vw,1.8rem)!important;letter-spacing:.01em!important;text-transform:none;color:var(--cream)!important;margin-bottom:1.4rem}
 .pp-vis-label::after{display:none}
 .pp-mk-note{font-family:'IBM Plex Sans',sans-serif;font-size:.95rem;letter-spacing:0;margin-left:.2rem}
-.pp-meta-i label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.85rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(226,236,246,.62)!important}
+.pp-meta-i label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.85rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(244,244,240,.62)!important}
 .pp-meta-i span{font-size:1.02rem;font-weight:400}
 .pp-cat{font-family:'IBM Plex Sans',sans-serif!important;font-size:.85rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;padding:.35rem .7rem}
 .pp-brief-label{display:none}
 .pp-brief{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;padding:0!important}
 .pp-brief::before,.pp-brief::after{display:none!important}
 .pp-brief-title{color:var(--cream)}
-.pp-brief-txt{font-size:1.06rem!important;line-height:1.7!important;color:rgba(226,236,246,.84)!important;max-width:60ch}
+.pp-brief-txt{font-size:1.06rem!important;line-height:1.7!important;color:rgba(244,244,240,.84)!important;max-width:60ch}
 .pp-next-lbl,.pp-next-cat,.pp-foot-a{font-family:'IBM Plex Sans',sans-serif!important;font-size:.95rem!important;letter-spacing:0!important;text-transform:none!important}
-.pp-foot-a{min-height:44px;color:rgba(226,236,246,.8)!important}
+.pp-foot-a{min-height:44px;color:rgba(244,244,240,.8)!important}
 .pp-corps>.pp-vis-label:not(:first-child){margin-top:4.5rem}
 .pp-corps .ig{margin-bottom:0}
 @media(min-width:1000px){
@@ -2628,22 +2628,213 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 }
 .ph-voir{min-height:1.6rem}
 /* navigation et reperes */
-.nav-links a:not(.nav-cta):not(.nav-dispo){font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(226,236,246,.82)}
+.nav-links a:not(.nav-cta):not(.nav-dispo){font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(244,244,240,.82)}
 .nav-links .nav-dispo,.nav-links .nav-cta{font-family:'IBM Plex Sans',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none}
-@media(min-width:861px){.sel-aide{font-family:'IBM Plex Sans',sans-serif;font-size:.9rem!important;letter-spacing:0!important;text-transform:none;line-height:1.35;max-width:17rem!important;min-width:0!important;color:rgba(226,236,246,.72)}}
+@media(min-width:861px){.sel-aide{font-family:'IBM Plex Sans',sans-serif;font-size:.9rem!important;letter-spacing:0!important;text-transform:none;line-height:1.35;max-width:17rem!important;min-width:0!important;color:rgba(244,244,240,.72)}}
 .sel-fams button{letter-spacing:.04em}
 /* contact : la phrase d'abord, en tres grand */
 .cl{display:flex;flex-direction:column;justify-content:center}
 .c-paper{border:0!important;background:none!important;box-shadow:none!important;transform:none!important}
 .c-paper.torn .sec-num{display:none}
 .c-big{font-size:clamp(2.7rem,5.6vw,6rem)}
-.c-sub{font-size:1.08rem;color:rgba(226,236,246,.84)!important}
-.c-sub-note{color:rgba(226,236,246,.66)!important;font-size:.98rem!important}
+.c-sub{font-size:1.08rem;color:rgba(244,244,240,.84)!important}
+.c-sub-note{color:rgba(244,244,240,.66)!important;font-size:.98rem!important}
 .c-mail{font-size:clamp(1.15rem,2vw,1.7rem)}
 .c-mail::before{display:none}
-.ci label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.9rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(226,236,246,.62)!important}
+.ci label{font-family:'IBM Plex Sans',sans-serif!important;font-size:.9rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:rgba(244,244,240,.62)!important}
 .ci p,.ci a{font-size:1.12rem;font-weight:400}
 @media(max-width:860px){.c-paper{padding-left:0!important;padding-right:0!important}}
+/* ═══ Refonte : une affiche, un mur blanc, une nuit, une affiche ═══
+   Rouge en aplat pour l'arrivee et le contact, blanc pour les projets choisis,
+   noir neutre pour l'histoire et la galerie. Deux polices, un seul bouton. */
+:root{--rouge:#d42a1b;--noir:#0e0e0e;--mur:#f1f1ee;--corps:'IBM Plex Sans',sans-serif}
+.bouton,.ph-tout{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.7rem;box-sizing:border-box;background:var(--rouge);color:#fff;border:0;font-family:var(--corps);font-size:1.05rem;font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none;transition:background-color .2s,color .2s}
+.bouton:hover{background:#fff;color:var(--noir)}
+.lien{display:inline-flex;align-items:center;min-height:52px;color:#fff;font-family:var(--corps);font-size:1.05rem;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.lien:hover{text-decoration-thickness:4px}
+.bouton:focus-visible,.lien:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* barre du haut : un aplat, sans flou ni filet */
+#nav{background:var(--noir);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none}
+.nav-logo span{color:inherit}
+.nav-links .nav-cta{box-shadow:none;padding:.65rem 1.2rem}
+.nav-links .nav-cta:hover{background:#fff!important;color:var(--noir)!important}
+.dispo-mob{font-family:var(--corps)!important;font-size:.95rem!important;font-weight:600;letter-spacing:0!important}
+
+/* l'arrivee */
+body #ouverture.une{position:sticky;top:0;z-index:0;height:auto;min-height:100vh;min-height:100svh;pointer-events:auto;box-sizing:border-box;background:var(--rouge);color:#fff;
+  padding:calc(var(--nav-h,70px) + 3.5vh) 3rem 5vh;display:grid;grid-template-columns:auto minmax(17rem,25rem);justify-content:space-between;align-items:end;gap:3rem}
+.une-nom{margin:0;align-self:end;font-family:'Anton',sans-serif;font-size:min(39vh,21.5vw);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+.une-nom span{display:block;overflow:hidden;height:1.03em}
+.une-nom b{display:block;font-weight:400;line-height:1.03;transform:translate3d(0,105%,0);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.une-nom span+span b{transition-delay:.08s}
+body.loaded .une-nom b,body.sans-3d .une-nom b{transform:none}
+.une-quoi{font-family:'Anton',sans-serif;font-size:clamp(1.7rem,2.5vw,2.7rem);line-height:1.05;margin:0 0 1rem}
+.une-p{font-size:1.12rem;line-height:1.55;margin:0 0 1.8rem;color:#fff}
+.une-act{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.une .bouton{background:var(--noir)}
+.une .bouton:hover{background:#fff;color:var(--noir)}
+@media(max-height:560px){body #ouverture.une{position:relative}}
+@media(max-width:860px){
+  body #ouverture.une{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:2rem;padding:calc(var(--nav-h,64px) + 1.2rem) 5vw calc(1.6rem + env(safe-area-inset-bottom,0px))}
+  .une-nom{align-self:start;font-size:min(29.5vw,27svh)}
+  .une-p{font-size:1.06rem;margin-bottom:1.3rem}
+}
+@media(prefers-reduced-motion:reduce){.une-nom b{transform:none;transition:none}}
+
+/* les projets choisis : un mur clair, le travail dessus */
+body #phares,body.avec-3d #phares{margin-top:0;background:var(--mur);color:var(--noir)}
+.ph-titre,.ph h3,.ph-quoi,.ph-voir{color:var(--noir)}
+.ph-p{color:#3a3a38}
+.ph-voir{background-image:linear-gradient(var(--rouge),var(--rouge))}
+.ph a:focus-visible{outline-color:var(--rouge)}
+.ph-tout{background:var(--rouge);color:#fff}
+.ph-tout:hover,.ph-tout:focus-visible{background:var(--noir);color:#fff}
+
+/* mon histoire : des objets a leur vraie echelle, le texte en regard */
+.recit{border:0}
+.rc-barre,.recit.vivant .rc-barre,.sel-barre,.rc-trait,.recit.vivant .rc-trait{display:none!important}
+.rc-lbl{color:#fff;font-size:1rem!important;font-weight:600}
+.rc-passer{font-size:1rem!important;font-weight:400}
+.rc-rail button{font-size:.95rem;color:rgba(244,244,240,.62)}
+.rc-rail button.on{color:#fff}
+.rc-rail button::after{height:2px}
+.ch-t{font-family:var(--corps);font-weight:600;font-size:clamp(1.25rem,1.75vw,1.7rem);line-height:1.25;text-transform:none;color:#fff;margin:1.1rem 0 .8rem}
+.ch-p,.recit.vivant .ch-p{font-size:1.1rem;line-height:1.6;color:rgba(244,244,240,.82)}
+.ch-mini,.recit.vivant .ch-mini{font-size:.98rem;line-height:1.6}
+.ch-an-t,.recit.vivant .ch-an-t{font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.98}
+.ch-cta{align-items:center;gap:.6rem 1.6rem}
+.recit .bouton:hover{background:#fff}
+
+/* tous les projets */
+.sel-tete{align-items:center}
+.sel-fams{gap:1.6rem}
+.sel-fams button,.sel-fams button:hover,.sel-fams button.on{background:none;border:0;padding:.5rem 0;font-size:1rem!important;min-height:44px}
+.sel-fams button{color:rgba(244,244,240,.62)}
+.sel-fams button:hover{color:#fff}
+.sel-fams button.on{color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 var(--red2)}
+.sel-fam{display:none}
+.sel-c{font-size:1.05rem;color:rgba(244,244,240,.82);margin-top:.6rem}
+.sel-cpt{display:flex;align-items:baseline;gap:.35rem;white-space:nowrap;font-size:1.05rem}
+.sel-x,.sel-tot{font-family:var(--corps);font-size:1.05rem;line-height:1.4;margin:0;color:rgba(244,244,240,.82)}
+.sel-t{overflow-wrap:normal;hyphens:none}
+@media(max-width:600px){.sel-t{overflow-wrap:normal;font-size:clamp(1.6rem,8.4vw,2.3rem)}}
+
+/* contact : la seconde affiche */
+.contact-grid{background:var(--rouge);border:0}
+.cl,.cr{background:none!important;border:0!important;box-shadow:none!important}
+.c-big,.c-big span{color:#fff!important}
+.c-sub,.ci label{color:#fff!important}
+.c-mail{color:#fff!important;border-color:#fff!important}
+.ci{border-color:rgba(255,255,255,.45)!important}
+.ci p,.ci a{color:#fff!important}
+.ci a:hover,.c-mail:hover{text-decoration:underline;text-underline-offset:.25em}
+footer{background:var(--noir)!important;border:0!important}
+.ft-copy{font-size:.95rem!important;color:rgba(244,244,240,.75)!important;text-decoration:none}
+a.ft-copy{display:inline-flex;align-items:center;min-height:44px}
+a.ft-copy:hover{color:#fff!important;text-decoration:underline}
+/* mise en page des chapitres : pleine largeur, objets a grande echelle */
+@media(min-width:861px){
+  .recit.vivant .ch,.recit.vivant .ch[data-i]{padding:calc(var(--nav-h,70px) + 4.2rem) 6vw 4vh!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:5vw!important;align-content:stretch!important;align-items:center!important}
+  .recit.vivant .ch .ch-txt{margin-top:0!important;margin-bottom:0;align-self:center}
+  .recit.vivant .ch .ch-vis{margin:0!important;align-self:center;min-height:0}
+  .recit.vivant .ch-an:not(.ch-an-t){font-size:min(15vw,27vh)!important;line-height:.95}
+  .recit.vivant .ch-an-t{font-size:min(7.2vw,14vh)!important}
+  .recit.vivant .tirage{width:min(33vw,50vh)!important}
+  .recit.vivant .tableau{width:min(40vw,66vh)!important}
+  .recit.vivant .panneau.pn3d{width:min(42vw,62vh)!important}
+  .recit.vivant .stv{width:min(36vw,56vh)!important}
+  .recit.vivant .contrat{width:min(43vw,82vh)!important;max-width:none}
+  .recit.vivant .ch-route{width:46vw!important}
+}
+@media(max-width:860px){
+  .recit.vivant .ch:not([data-i="4"]):not([data-i="5"]) .ch-vis{max-height:none!important;width:100%!important;margin:0 0 .4rem!important;justify-content:flex-start!important}
+  .recit.vivant .ch-an:not(.ch-an-t){font-size:min(23vw,11svh)!important;line-height:.95}
+  .recit.vivant .ch-an-t{font-size:min(14.5vw,8svh)!important}
+  .recit.vivant .tirage{width:min(48vw,24svh)!important}
+  .recit.vivant .tableau{width:min(66vw,29svh)!important}
+  .recit.vivant .panneau.pn3d{width:min(60vw,27svh)!important}
+}
+@media(max-width:860px) and (max-height:620px){.recit.vivant .ch-p{font-size:.92rem!important;line-height:1.45!important}.recit.vivant .tirage{width:20svh!important}.recit.vivant .tableau{width:23svh!important}.recit.vivant .panneau.pn3d{width:21svh!important}}
+.recit.vivant .ch-an-t .tc{--pas:16ms}
+.st-ou{font-size:1rem;color:rgba(244,244,240,.7)}
+.ct-tete span,.ct-l span{font-size:.78rem}
+.sel-fams button{letter-spacing:0}
+.sel-bas::before{border:0!important;box-shadow:none!important}
+.c-big{font-size:clamp(3rem,7vw,7.6rem);line-height:1}
+.ci p,.ci a{font-size:1.25rem}
+@media(max-width:860px){.une-nom{font-size:min(28vw,26svh)}}
+@media(min-width:861px){.contact-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.c-big span{white-space:nowrap}
+.c-big{font-size:clamp(2.9rem,6.4vw,7.4rem)}
+@media(max-width:860px){.c-big{font-size:min(14vw,5.6rem)}}
+.contact-grid::before,.contact-grid::after{display:none!important}
+.sel-bas{border:0!important}
+body{background:var(--noir)}
+.recit.vivant .ch-an-t{line-height:1.1!important}
+.ch-an-t+.ch-p{margin-top:1.2rem}
+@media(min-width:861px){.recit.vivant .tirage{width:min(32vw,45vh)!important;margin-top:3vh}}
+@media(max-width:860px){
+  .recit.vivant .tirage{width:min(42vw,19svh)!important;margin-left:.6rem}
+  .recit.vivant .ch[data-i="4"] .ch-txt{margin-top:1.4rem}
+}
+@media(max-width:860px){body #ouverture.une{padding-top:calc(var(--nav-h,64px) + 2.4rem)}}
+@media(max-width:860px) and (max-height:700px){.recit.vivant .ch[data-i="4"] .ch-txt{margin-top:2.1rem}}
+@media(max-width:860px) and (max-height:620px){
+  body #ouverture.une{padding-top:calc(var(--nav-h,64px) + 1.2rem);padding-bottom:1.2rem;gap:1rem}
+  .une-nom{font-size:min(28vw,19svh)}
+  .une-p{font-size:1rem;line-height:1.45}
+  .recit.vivant .ch-an:not(.ch-an-t){font-size:8.5svh!important}
+  .recit.vivant .tirage{width:15svh!important}
+  .recit.vivant .ch-t{font-size:1.1rem;margin:.5rem 0 .4rem}
+  .recit.vivant .stv{width:34vw!important}
+  .recit.vivant .st-nom{font-size:1.5rem}
+  .recit.vivant .ch-mini{display:none}
+  .recit.vivant .ch[data-i="5"] .ch-txt{margin-top:1.6rem}
+}
+/* la pile de tirages : des photos entieres, posees sur l'affiche ; on les lance */
+body #ouverture.une{overflow:hidden;overflow:clip}
+.pile{position:absolute;right:3rem;top:calc(var(--nav-h,70px) + 3.5vh);width:min(32vw,31rem);height:calc(100% - var(--nav-h,70px) - 7vh - 21.5rem);max-height:27rem;min-height:12rem;container-type:size;
+  background:none;border:0;padding:0;margin:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pile:active{cursor:grabbing}
+.pile:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.pile img{position:absolute;inset:0;margin:auto;width:min(94cqw,138cqh);height:auto;box-sizing:border-box;border:.5rem solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.35),0 14px 26px -10px rgba(0,0,0,.5);z-index:calc(10 - var(--r,0));
+  transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--a,0deg));transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+.pile img.haute{width:auto;height:min(98cqh,94cqw)}
+.pile img.haut{transform:translate3d(20vw,-110vh,0) rotate(24deg);transition:none}
+.pile img.lance{z-index:20;transition:transform .34s cubic-bezier(.4,0,.9,.6)}
+.pile img.tenu{transition:none}
+@media(max-width:860px){
+  body #ouverture.une{grid-template-rows:auto minmax(7.5rem,1fr) auto;align-content:stretch;gap:1rem;padding-top:calc(var(--nav-h,64px) + 1.5rem)}
+  .pile{position:relative;right:auto;top:auto;width:100%;height:auto;max-height:none;min-height:0}
+  .pile img{border-width:.35rem;margin-right:0}
+  .une-nom{font-size:min(28vw,15svh)}
+}
+@media(max-width:860px) and (max-height:620px){.pile{display:none}body #ouverture.une{grid-template-rows:auto auto;align-content:space-between}}
+@media(prefers-reduced-motion:reduce){.pile img,.pile img.haut{transition:none}}
+.pile img{width:min(94cqw,122cqh)}
+.pile img.haute{height:min(88cqh,94cqw)}
+@media(min-width:861px){.pile{width:min(33vw,38rem);max-height:32rem}}
+@media(min-width:861px) and (max-width:1240px){.une-nom{font-size:min(39vh,18.4vw)}body #ouverture.une{gap:2rem}}
+@media(max-width:860px){.pile{align-self:stretch;justify-self:stretch}.pile img{width:min(88cqw,132cqh);margin:auto}.pile img.haute{height:min(96cqh,88cqw)}}
+@media(max-width:860px) and (max-height:700px){.une-p{font-size:1rem;line-height:1.45;margin-bottom:1rem}.une-quoi{font-size:1.45rem;margin-bottom:.5rem}body #ouverture.une{padding-bottom:1.1rem;padding-top:calc(var(--nav-h,64px) + 1.1rem)}.une-nom{font-size:min(28vw,14svh)}}
+@media(max-width:400px){.dispo-mob{left:50%!important;right:auto!important;transform:translateX(-50%)!important}}
+/* les ombres des objets ne grisent jamais le texte */
+.pile{z-index:0;isolation:isolate}.une-txt{position:relative;z-index:1}
+.recit.vivant .ch .ch-txt{position:relative;z-index:2}
+.stv-leg{display:none}
+@media(min-width:861px) and (max-height:660px){.pile{min-height:8rem;height:calc(100% - var(--nav-h,70px) - 7vh - 18.5rem)}.une-p{font-size:1rem;line-height:1.45;margin-bottom:1rem}.une-quoi{font-size:1.5rem;margin-bottom:.5rem}}
+@media(max-width:860px) and (max-height:700px){.recit.vivant .ch[data-i="4"] .ch-vis{margin-top:1.5rem!important}.recit.vivant .ch[data-i="4"] .ch-txt{margin-top:1.6rem}}
+@media(max-width:860px) and (max-height:620px){.recit.vivant .ch[data-i="5"] .ch-vis{margin-top:1.3rem!important}.recit.vivant .ch[data-i="5"] .ch-txt{margin-top:.8rem}.recit.vivant .ch[data-i="5"] .bouton{min-height:44px}.recit.vivant .ch[data-i="5"] .lien{min-height:44px}}
+/* la galerie de secours (sans 3D) suit la meme regle : ni quadrillage, ni numeros, ni lettres creuses */
+#portfolio{background:var(--noir)!important;background-image:none!important}
+#portfolio .sec-title em{color:inherit;-webkit-text-stroke:0;font-style:normal}
+#portfolio .fam-n{display:none}
+#portfolio .pf-desc,#portfolio .fam-p,#portfolio .fam-c,#portfolio .ft{font-size:1rem!important}
+#portfolio::before{display:none}
+.c-big.leve .l.point{animation:none}
+.recit.vivant .ch-an-t{line-height:1.2!important}
+@media(max-width:860px){.c-big{font-size:min(12.6vw,5.6rem)}}
 </style>
 </head>
 <body>
@@ -2654,7 +2845,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 
 
 
-<div id="chargement" aria-hidden="true"><div class="chg-in"><b>J<span>.</span>M</b><div class="chg-barre"><i></i></div><p>Pr&eacute;paration de l’exp&eacute;rience</p></div></div>
+<div id="chargement" aria-hidden="true"><div class="chg-in"><b>J<span>.</span>M</b><div class="chg-barre"><i></i></div><p>Chargement</p></div></div>
 <div id="loader">
   <div class="lo-sh lo-sh-t"></div>
   <div class="lo-sh lo-sh-b"></div>
@@ -2675,7 +2866,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <div class="cmod-bg" onclick="closeContact()"></div>
   <div class="cmod-box">
     <div class="cmod-top">
-      <h2>ME CONTACTER</h2>
+      <h2>Me contacter</h2>
       <button class="cmod-x" onclick="closeContact()" aria-label="Fermer">✕</button>
     </div>
     <div class="cmod-body">
@@ -2696,7 +2887,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="cmod-row"><a class="cmod-main cmod-link" href="CV-Jaurys-Maigret.pdf" download>
         <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></div>
         <div class="cmod-info">
-          <span class="cmod-label">CV · PDF</span>
+          <span class="cmod-label">CV</span>
           <span class="cmod-val">Télécharger mon CV</span>
         </div>
       </a></div>
@@ -2704,14 +2895,14 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
         <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg></div>
         <div class="cmod-info">
           <span class="cmod-label">LinkedIn</span>
-          <span class="cmod-val">Jaurys Maigret →</span>
+          <span class="cmod-val">Jaurys Maigret</span>
         </div>
       </a>
       <div class="cmod-row">
         <div class="cmod-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div>
         <div class="cmod-info">
           <span class="cmod-label">Disponibilité</span>
-          <span class="cmod-val" style="color:var(--red2)">Disponible dès maintenant · Paris &amp; Île-de-France</span>
+          <span class="cmod-val" style="color:var(--red2)">Disponible dès maintenant, Paris &amp; Île-de-France</span>
         </div>
       </div>
     </div>
@@ -2770,66 +2961,42 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <div class="nav-links">
     <a href="#phares">Projets</a>
     <a href="#histoire">Mon histoire</a>
-    <a href="#contact" class="nav-dispo" onclick="openContact(event)"><i></i>Recherche alternance</a>
-    <a href="#contact" class="nav-cta" onclick="openContact(event)">Contact</a>
+    <a href="CV-Jaurys-Maigret.pdf" download>CV</a>
+    <a href="#contact" class="nav-cta" onclick="openContact(event)">Me contacter</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMob"><span></span><span></span><span></span></button>
 </nav>
-<a href="#contact" class="dispo-mob" onclick="openContact(event)"><i></i>Recherche alternance</a>
+<a href="#contact" class="dispo-mob" onclick="openContact(event)">Me contacter</a>
 <div class="nav-mob" id="navMob">
   <a href="#phares" class="nm">Projets</a>
   <a href="#histoire" class="nm">Mon histoire</a>
   <a href="#contact" class="nm" onclick="openContact(event)">Contact</a>
-  <a href="CV-Jaurys-Maigret.pdf" class="nm" download>CV · PDF</a>
+  <a href="CV-Jaurys-Maigret.pdf" class="nm" download>Télécharger mon CV</a>
   <a href="https://www.linkedin.com/in/jaurys-maigret" class="nm" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
 <!-- HERO -->
 <div id="scene" role="main">
 <h1 class="sr-only">Jaurys Maigret, direction artistique, en recherche d’alternance</h1>
-<div id="ouverture" class="piste-3d"><div class="colle"><i class="trait-ouv" aria-hidden="true"></i>
-<canvas class="cv-3d" aria-hidden="true"></canvas>
-<section class="hero">
-  <div class="hero-grid-bg"></div>
-  
-  <div class="hero-ghost">DA</div>
-  <div class="hero-topbar">
-    <span>Paris · France</span>
-    <span>Portfolio 2026</span>
-    <span>ESP Paris · Master DA</span>
-  </div>
-  <div class="hero-body">
-    <div class="hero-title-block">
-      <div class="hn hn1"><span>JAURYS</span></div>
-      <div class="hn hn2"><span>MAIGRET</span></div>
-      <div class="hero-rule"><div class="hr-txt">Direction artistique</div><div class="hr-line"></div></div>
-      <div class="hero-col-l">
-        <div class="hero-sub">Publicité · Graphisme · Création visuelle</div>
-        <div class="avail-pill"><span class="avail-dot"></span>4 jours en entreprise · 1 à l’école</div>
-      </div>
-    </div>
-    <div class="hero-col-r">
-      <a class="hero-visuel" href="#p-fiveguys" data-projet="fiveguys" aria-label="Ouvrir le projet Five Guys">
-        <img src="images/five-guys-produit.jpg" alt="Affiche Five Guys « Pas besoin d’en faire trop »" width="1600" height="2263" fetchpriority="high" decoding="async">
-      </a>
-      <div class="hero-stats">
-        <div class="hstat"><span class="hstat-n">22</span><span class="hstat-l">Ans</span></div>
-        <div class="hstat"><span class="hstat-n">3</span><span class="hstat-l">Expériences</span></div>
-        <div class="hstat"><span class="hstat-n">10+</span><span class="hstat-l">Projets</span></div>
-      </div>
+<div class="levee">
+<section id="ouverture" class="une">
+  <p class="une-nom" aria-hidden="true"><span><b>Jaurys</b></span><span><b>Maigret</b></span></p>
+  <button type="button" class="pile" id="pile" aria-label="Voir la photo suivante">
+    <img src="images/pile/voss-ciel.webp" alt="" width="1000" height="667" draggable="false" decoding="async" fetchpriority="high">
+    <img src="images/pile/bmw-m-cockpit.webp" alt="" width="1000" height="667" draggable="false" decoding="async">
+    <img src="images/pile/voss-gorgee.webp" alt="" width="1000" height="563" draggable="false" decoding="async">
+    <img class="haute" src="images/pile/halloween-talon-pointe.webp" alt="" width="450" height="800" draggable="false" decoding="async">
+    <img src="images/pile/porsche-jante-carrera.webp" alt="" width="1000" height="667" draggable="false" decoding="async">
+  </button>
+  <div class="une-txt">
+    <p class="une-quoi">Direction artistique</p>
+    <p class="une-p">J’ai 22 ans et je suis en Master à l’ESP Paris. Je cherche une alternance en publicité, graphisme ou création visuelle : 4 jours en entreprise, 1&nbsp;à&nbsp;l’école.</p>
+    <div class="une-act">
+      <a href="#contact" class="bouton" id="ctaContact" onclick="openContact(event)">Me contacter</a>
+      <a href="CV-Jaurys-Maigret.pdf" class="lien" download>Télécharger mon CV</a>
     </div>
   </div>
-  <div class="hero-bottom">
-    <p class="hero-desc">De l’affiche au montage vidéo, j’aime tout faire. Mon truc : trouver l’idée simple qui accroche, et la soigner jusqu’au bout.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="hero-btn" id="ctaContact" onclick="openContact(event)">Me contacter →</a>
-      <a href="#phares" class="hero-btn2">Voir les projets ↓</a>
-      <a href="CV-Jaurys-Maigret.pdf" class="hero-btn2" download>CV · PDF</a>
-    </div>
-  </div>
-  <div class="hero-scroll"><span class="hs-lbl">Scroll</span><div class="hs-line"></div></div>
 </section>
-</div></div>
 
 <!-- PROJETS PHARES : quatre projets en grand, juste apres l'accueil -->
 <section id="phares" aria-labelledby="phT">
@@ -2839,8 +3006,8 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <img src="images/mockups/five-guys-grille.jpg" alt="Les trois affiches Five Guys côte à côte" width="1600" height="1600" loading="lazy" decoding="async">
       <div class="ph-txt">
         <h3>Five Guys</h3>
-        <p class="ph-quoi">Campagne d’affichage · 2026</p>
-        <p class="ph-p">Trois affiches, une même composition : le burger seul, l’offre d’hiver et le moment à partager.</p>
+        <p class="ph-quoi">Campagne d’affichage, 2026</p>
+        <p class="ph-p">Trois affiches, une même composition : le burger seul, l’offre d’hiver et le moment à partager.</p>
         <span class="ph-voir">Voir le projet</span>
       </div>
     </a>
@@ -2850,7 +3017,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <img src="images/voss-silhouette.jpg" alt="VOSS, silhouette à contre-jour" width="1600" height="1067" loading="lazy" decoding="async">
       <div class="ph-txt">
         <h3>VOSS</h3>
-        <p class="ph-quoi">Campagne de marque · 2026</p>
+        <p class="ph-quoi">Campagne de marque, 2026</p>
         <p class="ph-p">Sortir l’eau premium de la table dressée pour la poser dans la rue. Photos, double page magazine, carrousel et deux films.</p>
         <span class="ph-voir">Voir le projet</span>
       </div>
@@ -2862,7 +3029,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <img src="images/atol-chloe.jpg" alt="Affiche de recrutement Atol, Chloé" width="770" height="1200" loading="lazy" decoding="async">
       <div class="ph-txt">
         <h3>Atol</h3>
-        <p class="ph-quoi">Campagne de recrutement · 2025</p>
+        <p class="ph-quoi">Campagne de recrutement, 2025</p>
         <p class="ph-p">Un brief réel d’Atol Les Opticiens, traité en une semaine de compétition à l’ESP Paris.</p>
         <span class="ph-voir">Voir le projet</span>
       </div>
@@ -2873,7 +3040,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <img src="images/halloween-talon-pointe.jpg" alt="Coulisses du tournage Halloween chez Talon Pointe" width="675" height="1200" loading="lazy" decoding="async">
       <div class="ph-txt">
         <h3>Halloween</h3>
-        <p class="ph-quoi">Campagne vidéo · Talon Pointe · 2025</p>
+        <p class="ph-quoi">Campagne vidéo pour Talon Pointe, 2025</p>
         <p class="ph-p">Storyboard, direction artistique du shooting et montage, réalisés en alternance.</p>
         <span class="ph-voir">Voir le projet</span>
       </div>
@@ -2883,27 +3050,26 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <a class="ph-tout" href="#portfolio">Voir tous les projets</a>
 </section>
 
+</div><!-- /levee -->
+
 <!-- MON HISTOIRE : le parcours raconte en chapitres, au fil du defilement -->
 <section id="histoire" class="recit" aria-label="Mon histoire">
 <h2 class="sr-only">Mon histoire</h2>
  <div class="colle">
   <div class="rc-fond" aria-hidden="true"><span class="rc-num">00</span></div>
-  <div class="rc-tete"><span class="rc-lbl">Mon histoire <a href="#selection" class="rc-passer">Tous les projets &darr;</a></span><ol class="rc-rail"><li><button type="button" data-i="0">Prologue</button></li><li><button type="button" data-i="1">2023 · BTS</button></li><li><button type="button" data-i="2">2024 · Stages</button></li><li><button type="button" data-i="3">2025 · Bachelor</button></li><li><button type="button" data-i="4">2025 · Talon Pointe</button></li><li><button type="button" data-i="5">2026 · Master</button></li></ol></div>
+  <div class="rc-tete"><span class="rc-lbl">Mon histoire <a href="#selection" class="rc-passer">Tous les projets</a></span><ol class="rc-rail"><li><button type="button" data-i="0">D’abord</button></li><li><button type="button" data-i="1">2023, BTS</button></li><li><button type="button" data-i="2">2024, stages</button></li><li><button type="button" data-i="3">2025, Bachelor</button></li><li><button type="button" data-i="4">2025, Talon Pointe</button></li><li><button type="button" data-i="5">2026, Master</button></li></ol></div>
   <article class="ch" data-i="0" data-poids="1">
     <div class="ch-txt">
-      <span class="ch-tag ln">Prologue</span>
-      <h3 class="ch-an ln"><span>D’abord</span></h3>
-      <p class="ch-t ln">Le gars derri&egrave;re les visuels</p>
-      <p class="ch-p ln">Cr&eacute;er, imaginer, donner vie : c’est ce qui fait battre mon quotidien. J’aborde la publicit&eacute; comme un terrain de jeu o&ugrave; le concept prime autant que l’esth&eacute;tique.</p>
+      <h3 class="ch-an ch-an-t ln"><span>Le gars derri&egrave;re les visuels</span></h3>
+      <p class="ch-p ln">De l’affiche au montage vid&eacute;o, j’aime tout faire. Mon truc&nbsp;: trouver l’id&eacute;e simple qui accroche, et la soigner jusqu’au bout.</p>
     </div>
     <div class="ch-vis" aria-hidden="true"><figure class="tirage tirage3d"><i class="ti-punaise"></i><img class="ti-3d" src="images/tirage-3d.webp" alt="" loading="lazy" decoding="async"></figure></div>
   </article>
   <article class="ch" data-i="1" data-poids="1.4">
     <div class="ch-txt">
-      <span class="ch-tag ln">Amiens</span>
       <h3 class="ch-an ln"><span>2023</span></h3>
-      <p class="ch-t ln">BTS Communication</p>
-      <p class="ch-p ln">Le socle : communication, strat&eacute;gie de contenu et production visuelle.</p>
+      <p class="ch-t ln">BTS Communication, &agrave; Amiens</p>
+      <p class="ch-p ln">Le socle : communication, strat&eacute;gie de contenu et production visuelle.</p>
       <ul class="ch-tags ln"><li>Communication</li><li>Strat&eacute;gie digitale</li><li>Production de contenu</li></ul>
     </div>
     <div class="ch-vis" aria-hidden="true"><div class="tableau">
@@ -2919,21 +3085,19 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="stv-tred"><i class="lanyard"></i><div class="badge badge3d"><img src="images/badge-tredelec.webp" alt="" width="540" height="952" loading="lazy" decoding="async"></div></div>
     </div>
     <div class="ch-txt">
-      <span class="ch-tag ln">Premiers terrains</span>
       <h3 class="ch-an ln"><span>2024</span></h3>
-      <p class="ch-t ln">Deux stages, un mois chacun</p>
+      <p class="ch-t ln">Premiers terrains : deux stages d’un mois</p>
       <div class="ln st-pile">
-        <p class="ch-p st st1"><span class="st-ou">Stage 1 &middot; chez</span><strong class="st-nom">AGCO</strong>Groupe international &middot; 1 mois<br>Contenu social media, newsletters BtoC, retouche visuelle, analyse de performance.</p>
-        <p class="ch-p st st2"><span class="st-ou">Stage 2 &middot; chez</span><strong class="st-nom">Tredelec</strong>Contenu publicitaire &middot; 1 mois<br>R&eacute;seaux sociaux, animation des comptes, id&eacute;es cr&eacute;atives, benchmarks concurrentiels.</p>
+        <p class="ch-p st st1"><span class="st-ou">Premier stage</span><strong class="st-nom">AGCO</strong>Groupe international.<br>Contenu social media, newsletters BtoC, retouche visuelle, analyse de performance.</p>
+        <p class="ch-p st st2"><span class="st-ou">Second stage</span><strong class="st-nom">Tredelec</strong>Contenu publicitaire.<br>R&eacute;seaux sociaux, animation des comptes, id&eacute;es cr&eacute;atives, benchmarks concurrentiels.</p>
       </div>
     </div>
     <div class="ch-vis" aria-hidden="true"><div class="ch-duo"><span class="ch-nom">AGCO<em class="tampon">1 mois</em></span><span class="ch-et">&amp;</span><span class="ch-nom ch-nom-c">Tredelec<em class="tampon t2">1 mois</em></span></div></div>
   </article>
   <article class="ch" data-i="3" data-poids="1.1">
     <div class="ch-txt">
-      <span class="ch-tag ln">ESP Paris</span>
       <h3 class="ch-an ln"><span>2025</span></h3>
-      <p class="ch-t ln">Bachelor Cr&eacute;ation Publicitaire</p>
+      <p class="ch-t ln">Bachelor Cr&eacute;ation Publicitaire, &agrave; l’ESP Paris</p>
       <p class="ch-p ln">Les codes de la publicit&eacute;, le graphisme et la conception de campagnes.</p>
       <ul class="ch-tags ln"><li>Cr&eacute;ation publicitaire</li><li>Graphisme</li><li>Suite Adobe</li></ul>
     </div>
@@ -2952,10 +3116,9 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <article class="ch" data-i="4" data-poids="1.3">
     <canvas class="fumee-cv" aria-hidden="true"></canvas>
     <div class="ch-txt">
-      <span class="ch-tag ln">Talon Pointe &middot; en parall&egrave;le du Bachelor</span>
       <h3 class="ch-an ln"><span>2025</span></h3>
-      <p class="ch-t ln">Alternance, v&eacute;hicules de luxe</p>
-      <p class="ch-p ln">Charg&eacute; de communication dans une concession de v&eacute;hicules de luxe : cr&eacute;ation de contenu photo et vid&eacute;o, montage et post-production aux standards haut de gamme.</p>
+      <p class="ch-t ln">Alternance chez Talon Pointe, en parall&egrave;le du Bachelor</p>
+      <p class="ch-p ln">Charg&eacute; de communication dans une concession de v&eacute;hicules de luxe : cr&eacute;ation de contenu photo et vid&eacute;o, montage et post-production aux standards haut de gamme.</p>
       <p class="ch-p ln">Storyboards, r&eacute;seaux sociaux, calendrier &eacute;ditorial, storytelling visuel et image de marque.</p>
     </div>
     <div class="ch-vis" aria-hidden="true"><div class="ch-logo ch-logo-tp"><img src="images/logo-talon-pointe.svg" alt="" loading="lazy" decoding="async"></div>
@@ -2984,7 +3147,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <ellipse cx="76" cy="120" rx="18" ry="8" fill="url(#vLampe)"/>
   <ellipse cx="44" cy="147" rx="14" ry="2.6" fill="url(#vLampe)"/>
 </g>
-<g class="caisse"><title>Cliquez : appel de phares</title>
+<g class="caisse"><title>Cliquez : appel de phares</title>
   <image href="images/991-caisse.webp" x="16.95" y="39.07" width="601.38" height="158.76" preserveAspectRatio="none"/>
   <ellipse class="v-feu" cx="571" cy="125" rx="26" ry="8" fill="url(#vFeu)"/>
 </g>
@@ -2994,19 +3157,18 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   </article>
   <article class="ch" data-i="5" data-poids="1.1">
     <div class="ch-txt">
-      <span class="ch-tag ln">La suite</span>
       <h3 class="ch-an ln"><span>2026</span></h3>
       <p class="ch-t ln">Master Direction Artistique</p>
       <p class="ch-p ln">En M1 &agrave; l’ESP Paris depuis septembre 2026, disponible d&egrave;s maintenant. Je recherche une entreprise partenaire dans la <strong>publicit&eacute;, le graphisme ou la cr&eacute;ation visuelle</strong>, &agrave; Paris et alentours.</p>
-      <p class="ch-p ch-mini ln">Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom &middot; Fran&ccedil;ais natif, anglais B2 &middot; Permis B</p>
-      <div class="ch-cta ln"><a href="#contact" class="hero-btn" onclick="openContact(event)">&Eacute;crivons la suite &rarr;</a><a href="CV-Jaurys-Maigret.pdf" class="hero-btn2" download>CV &middot; PDF</a></div>
+      <p class="ch-p ch-mini ln">Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom. Fran&ccedil;ais natif, anglais B2. Permis B.</p>
+      <div class="ch-cta ln"><a href="#contact" class="bouton" onclick="openContact(event)">&Eacute;crivons la suite</a><a href="CV-Jaurys-Maigret.pdf" class="lien" download>T&eacute;l&eacute;charger mon CV</a></div>
     </div>
     <div class="ch-vis" aria-hidden="true"><div class="contrat contrat3d"><i class="ct-stylo"></i>
-        <div class="ct-tete"><b>Contrat d’alternance</b><span>M1 en cours &middot; 2026-2027</span></div>
+        <div class="ct-tete"><b>Contrat d’alternance</b><span>M1 en cours, 2026-2027</span></div>
         <div class="ct-l"><span>Alternant</span><em>Jaurys Maigret</em></div>
-        <div class="ct-l"><span>Formation</span><em>Master Direction Artistique &middot; ESP Paris</em></div>
+        <div class="ct-l"><span>Formation</span><em>Master Direction Artistique, ESP Paris</em></div>
         <div class="ct-l"><span>Domaine</span><em>Publicit&eacute;, graphisme, cr&eacute;ation visuelle</em></div>
-        <div class="ct-l ct-vide"><span>Entreprise</span><em><button type="button" class="ct-ici" onclick="openContact(event)" aria-label="Me contacter"><i class="ct-curseur"></i><span class="ct-bulle">Votre nom ici ?</span></button></em></div>
+        <div class="ct-l ct-vide"><span>Entreprise</span><em><button type="button" class="ct-ici" onclick="openContact(event)" aria-label="Me contacter"><i class="ct-curseur"></i><span class="ct-bulle">Votre nom ici ?</span></button></em></div>
         <div class="ct-l ct-sign"><span>Signature</span><em><svg class="ct-sig" viewBox="0 0 220 44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M6 33 C9 22 15 8 21 7 C26 6 24 20 19 30 C15 38 7 40 6 34 C5 29 14 25 22 27 C27 28 27 21 31 20 C35 19 34 29 37 29 C40 29 41 17 44 17 C47 17 45 29 48 29 C51 29 53 18 56 18 C59 18 57 30 61 29 C66 28 64 19 69 19 C74 19 72 29 67 28 C63 27 66 21 72 23 C76 25 74 31 79 30 C83 29 84 20 88 20 C91 20 89 29 93 28 C97 27 99 12 101 11 C103 10 100 26 103 29 C106 32 110 22 115 22 C119 22 116 30 121 30 C127 30 128 24 133 24 C140 24 145 27 160 25 C172 23 182 20 196 19"/></svg></em></div>
         <div class="ct-tampon">&Agrave; compl&eacute;ter</div>
       </div></div>
@@ -3023,7 +3185,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
   <div class="colle">
     <canvas class="cv-3d" aria-hidden="true"></canvas>
     <div class="sel-couche">
-      <div class="sel-tete"><h2 class="sel-lbl">Tous les projets</h2><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez pour parcourir &middot; cliquez sur l’image centrale pour l’ouvrir</span></div>
+      <div class="sel-tete"><h2 class="sel-lbl">Tous les projets</h2><div class="sel-fams" role="group" aria-label="Familles de projets"></div><span class="sel-aide">D&eacute;filez, puis cliquez sur l’image centrale pour l’ouvrir</span></div>
       <div class="sel-bas">
         <div class="sel-info" aria-live="polite"><div class="sel-fam"></div><div class="sel-num"></div><div class="sel-t"></div><div class="sel-c"></div></div>
         <div class="sel-cpt"><div class="sel-x"></div><div class="sel-tot"></div></div>
@@ -3055,35 +3217,35 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
     <span class="fam-c"><b>20</b> pi&egrave;ces</span>
   </header>
   <div class="gal-grille">
-<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="atol" data-brand="Atol" data-title="Atol, Chloé" data-cat="Affiche · Recrutement" data-desc="Campagne de recrutement Atol Les Opticiens. Direction artistique complète, menée en une semaine."><img src="images/atol-chloe.jpg" alt="Atol" width="770" height="1200" loading="lazy" decoding="async"><div class="brand-card" style="background:#0a4d8c"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48bGluZSB4MT0iMTUiIHkxPSI1OCIgeDI9IjE4NSIgeTI9IjU4IiBzdHJva2U9IiNjODI4MWEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="atol logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48L3N2Zz4=" alt="Atol logo" class="brand-logo"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Atol</div><span class="gal-cat">Campagne · Recrutement</span></div></div><span class="gal-num">02</span></div>
-<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, Pas besoin d’en faire trop" data-cat="Campagne d’affichage &middot; Burger" data-desc="Key visual : le burger seul, d&eacute;tour&eacute; sur blanc pur, pour la qualit&eacute; des ingr&eacute;dients."><img src="images/five-guys-produit.jpg" alt="Five Guys, affiche « Pas besoin d’en faire trop »" width="1600" height="2263" loading="lazy" decoding="async"><div class="brand-card" style="background:#d52027"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-logo"></div><div class="brand-count"><span>3</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Five Guys</div><span class="gal-cat">Campagne d’affichage &middot; Burger</span></div></div><span class="gal-num">F</span></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, L’hiver a du go&ucirc;t" data-cat="Campagne d’affichage &middot; Burger" data-desc="D&eacute;clinaison promotionnelle : l’offre saisonni&egrave;re, tenue par des gants d’hiver."><img src="images/five-guys-hiver.jpg" alt="Five Guys, affiche « L’hiver a du goût »" width="1600" height="2263" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, &Agrave; deux, c’est meilleur" data-cat="Campagne d’affichage &middot; Burger" data-desc="D&eacute;clinaison ambiance : deux mains qui trinquent, pour partager le moment."><img src="images/five-guys-partage.jpg" alt="Five Guys, affiche « À deux, c’est meilleur »" width="1600" height="2263" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="halloween" data-brand="Talon Pointe" data-title="Halloween chez Talon Pointe" data-cat="Campagne vidéo · Halloween">
+<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="atol" data-brand="Atol" data-title="Atol, Chloé" data-cat="Affiche, recrutement" data-desc="Campagne de recrutement Atol Les Opticiens. Direction artistique complète, menée en une semaine."><img src="images/atol-chloe.jpg" alt="Atol" width="770" height="1200" loading="lazy" decoding="async"><div class="brand-card" style="background:#0a4d8c"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48bGluZSB4MT0iMTUiIHkxPSI1OCIgeDI9IjE4NSIgeTI9IjU4IiBzdHJva2U9IiNjODI4MWEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="atol logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXRvbDwvdGV4dD48L3N2Zz4=" alt="Atol logo" class="brand-logo"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Atol</div><span class="gal-cat">Campagne · Recrutement</span></div></div><span class="gal-num">02</span></div>
+<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, Pas besoin d’en faire trop" data-cat="Campagne d’affichage, burger" data-desc="Key visual : le burger seul, d&eacute;tour&eacute; sur blanc pur, pour la qualit&eacute; des ingr&eacute;dients."><img src="images/five-guys-produit.jpg" alt="Five Guys, affiche « Pas besoin d’en faire trop »" width="1600" height="2263" loading="lazy" decoding="async"><div class="brand-card" style="background:#d52027"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDgiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=" alt="Five Guys logo" class="brand-logo"></div><div class="brand-count"><span>3</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Five Guys</div><span class="gal-cat">Campagne d’affichage &middot; Burger</span></div></div><span class="gal-num">F</span></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, L’hiver a du go&ucirc;t" data-cat="Campagne d’affichage, burger" data-desc="D&eacute;clinaison promotionnelle : l’offre saisonni&egrave;re, tenue par des gants d’hiver."><img src="images/five-guys-hiver.jpg" alt="Five Guys, affiche « L’hiver a du goût »" width="1600" height="2263" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="fiveguys" data-brand="Five Guys" data-title="Five Guys, &Agrave; deux, c’est meilleur" data-cat="Campagne d’affichage, burger" data-desc="D&eacute;clinaison ambiance : deux mains qui trinquent, pour partager le moment."><img src="images/five-guys-partage.jpg" alt="Five Guys, affiche « À deux, c’est meilleur »" width="1600" height="2263" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-thumb has-card" data-c="affiche" data-group="halloween" data-brand="Talon Pointe" data-title="Halloween chez Talon Pointe" data-cat="Campagne vidéo, Halloween">
       <img src="images/halloween-talon-pointe.jpg" alt="Halloween" width="675" height="1200" loading="lazy" decoding="async">
       <div class="brand-card" style="background:#0d0d0b"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-card-logo" loading="lazy" decoding="async"></div>
       <div class="brand-badge"><img src="images/logo-talon-pointe.svg" alt="Talon Pointe logo" class="brand-logo" loading="lazy" decoding="async"></div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Halloween</div><span class="gal-cat">Campagne vidéo · Talon Pointe</span></div></div>
       <span class="gal-num">H</span>
     </div>
-<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Rio de Janeiro" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Rio de Janeiro."><img src="images/uber-rio-de-janeiro.jpg" alt="Uber Rio" width="1200" height="799" decoding="async"><div class="brand-card" style="background:#000000"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VYmVyPC90ZXh0Pjwvc3ZnPg==" alt="uber logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlViZXI8L3RleHQ+PC9zdmc+" alt="Uber logo" class="brand-logo"></div><div class="brand-count"><span>2</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">03</span></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Mexico City" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Mexico City."><img src="images/uber-mexico-city.jpg" alt="Uber Mexico" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber, Mexico City</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">04</span></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Monaco F1" data-cat="Campagne · Transport" data-desc="Campagne de marque Uber, déclinaison Nice Airport — Monaco F1."><img src="https://i.ibb.co/TBW7srL5/Campagne-Monaco-uber.jpg" alt="Uber Monaco F1"></div>
+<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Rio de Janeiro" data-cat="Campagne, transport" data-desc="Campagne de marque Uber, déclinaison Rio de Janeiro."><img src="images/uber-rio-de-janeiro.jpg" alt="Uber Rio" width="1200" height="799" decoding="async"><div class="brand-card" style="background:#000000"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VYmVyPC90ZXh0Pjwvc3ZnPg==" alt="uber logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlViZXI8L3RleHQ+PC9zdmc+" alt="Uber logo" class="brand-logo"></div><div class="brand-count"><span>2</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">03</span></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Mexico City" data-cat="Campagne, transport" data-desc="Campagne de marque Uber, déclinaison Mexico City."><img src="images/uber-mexico-city.jpg" alt="Uber Mexico" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Uber, Mexico City</div><span class="gal-cat">Campagne · Transport</span></div></div><span class="gal-num">04</span></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="uber" data-brand="Uber" data-title="Uber, Monaco F1" data-cat="Campagne, transport" data-desc="Campagne de marque Uber, déclinaison Nice Airport — Monaco F1."><img src="https://i.ibb.co/TBW7srL5/Campagne-Monaco-uber.jpg" alt="Uber Monaco F1"></div>
 <div class="gal-item" data-c="affiche" data-href="monde.html"
-     data-title="L’Appartement" data-cat="Exp&eacute;rience 3D &middot; Direction artistique &amp; d&eacute;veloppement"
+     data-title="L’Appartement" data-cat="Exp&eacute;rience 3D, direction artistique &amp; d&eacute;veloppement"
      data-desc="Un duplex en bois, en plein jour, en 3D : mes campagnes au mur, le bureau de montage et ses trois &eacute;crans, le studio photo sous la double hauteur, mes tirages devant la baie, la 991 de Talon Pointe en miniature. Con&ccedil;u et d&eacute;velopp&eacute; en WebGL : espace, lumi&egrave;re, son, navigation.">
   <img src="images/appartement-duplex.jpg?v=2" alt="L’Appartement, exp&eacute;rience 3D" width="1200" height="750" loading="lazy" decoding="async">
   <div class="gal-ov"><div class="gal-paper"><div class="gal-title">L’Appartement</div><span class="gal-cat">Exp&eacute;rience 3D</span></div></div>
 </div>
-<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, silhouette" data-cat="Campagne &middot; Eau premium" data-desc="Packshot &agrave; contre-jour : le verre et le geste, rien d’autre."><img src="images/voss-silhouette.jpg" alt="VOSS, silhouette" width="1600" height="1067" loading="lazy" decoding="async"><div class="brand-card" style="background:#e9ebec"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE2IiBmaWxsPSIjMjMyNzJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="voss logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzMiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="VOSS logo" class="brand-logo"></div><div class="brand-count"><span>10</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">VOSS</div><span class="gal-cat">Campagne &middot; Eau premium</span></div></div><span class="gal-num">V</span></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, double page" data-cat="Campagne &middot; Eau premium" data-desc="Double page magazine : packshot &agrave; gauche, silhouette &agrave; droite."><img src="images/voss-magazine.jpg" alt="VOSS, double page" width="1600" height="1130" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, le magazine" data-cat="Campagne &middot; Eau premium" data-desc="Le magazine en volume, pages ouvertes."><img src="images/voss-magazine-volume.jpg" alt="VOSS, le magazine" width="1600" height="1164" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, dans la rue" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille sort de la table dress&eacute;e : trottoir, pose longue sur le passant."><img src="images/voss-rue.jpg" alt="VOSS, dans la rue" width="1080" height="1440" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, de main en main" data-cat="Campagne &middot; Eau premium" data-desc="Le passage d’une main &agrave; l’autre, fond neutre."><img src="images/voss-passage.jpg" alt="VOSS, de main en main" width="1600" height="901" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, en poche" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille rang&eacute;e dans la parka : un objet qu’on emporte."><img src="images/voss-parka.jpg" alt="VOSS, en poche" width="1600" height="901" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, contre-plong&eacute;e" data-cat="Campagne &middot; Eau premium" data-desc="Contre-plong&eacute;e sur ciel bleu, le verre tenu &agrave; bout de bras."><img src="images/voss-ciel.jpg" alt="VOSS, contre-plong&eacute;e" width="1600" height="1067" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, packshot studio" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille seule, verre fum&eacute; sous un halo de lumi&egrave;re."><img src="images/voss-studio.jpg" alt="VOSS, packshot studio" width="1600" height="901" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, la gorg&eacute;e" data-cat="Campagne &middot; Eau premium" data-desc="Plan serr&eacute; sur la gorg&eacute;e, les passants fil&eacute;s autour."><img src="images/voss-gorgee.jpg" alt="VOSS, la gorg&eacute;e" width="1600" height="901" loading="lazy" decoding="async"></div>
-<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, gliss&eacute;e dans la poche" data-cat="Campagne &middot; Eau premium" data-desc="La bouteille sort de la poche de la parka."><img src="images/voss-poche.jpg" alt="VOSS, gliss&eacute;e dans la poche" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-thumb brand-primary has-card" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, silhouette" data-cat="Campagne, eau premium" data-desc="Packshot &agrave; contre-jour : le verre et le geste, rien d’autre."><img src="images/voss-silhouette.jpg" alt="VOSS, silhouette" width="1600" height="1067" loading="lazy" decoding="async"><div class="brand-card" style="background:#e9ebec"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjE1MCIgeT0iNDYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE2IiBmaWxsPSIjMjMyNzJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="voss logo" class="brand-card-logo"></div><div class="brand-badge"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDUwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwMCIgeT0iMzMiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==" alt="VOSS logo" class="brand-logo"></div><div class="brand-count"><span>10</span> visuels</div><div class="gal-ov"><div class="gal-paper"><div class="gal-title">VOSS</div><span class="gal-cat">Campagne &middot; Eau premium</span></div></div><span class="gal-num">V</span></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, double page" data-cat="Campagne, eau premium" data-desc="Double page magazine : packshot &agrave; gauche, silhouette &agrave; droite."><img src="images/voss-magazine.jpg" alt="VOSS, double page" width="1600" height="1130" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, le magazine" data-cat="Campagne, eau premium" data-desc="Le magazine en volume, pages ouvertes."><img src="images/voss-magazine-volume.jpg" alt="VOSS, le magazine" width="1600" height="1164" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, dans la rue" data-cat="Campagne, eau premium" data-desc="La bouteille sort de la table dress&eacute;e : trottoir, pose longue sur le passant."><img src="images/voss-rue.jpg" alt="VOSS, dans la rue" width="1080" height="1440" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, de main en main" data-cat="Campagne, eau premium" data-desc="Le passage d’une main &agrave; l’autre, fond neutre."><img src="images/voss-passage.jpg" alt="VOSS, de main en main" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, en poche" data-cat="Campagne, eau premium" data-desc="La bouteille rang&eacute;e dans la parka : un objet qu’on emporte."><img src="images/voss-parka.jpg" alt="VOSS, en poche" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, contre-plong&eacute;e" data-cat="Campagne, eau premium" data-desc="Contre-plong&eacute;e sur ciel bleu, le verre tenu &agrave; bout de bras."><img src="images/voss-ciel.jpg" alt="VOSS, contre-plong&eacute;e" width="1600" height="1067" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, packshot studio" data-cat="Campagne, eau premium" data-desc="La bouteille seule, verre fum&eacute; sous un halo de lumi&egrave;re."><img src="images/voss-studio.jpg" alt="VOSS, packshot studio" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, la gorg&eacute;e" data-cat="Campagne, eau premium" data-desc="Plan serr&eacute; sur la gorg&eacute;e, les passants fil&eacute;s autour."><img src="images/voss-gorgee.jpg" alt="VOSS, la gorg&eacute;e" width="1600" height="901" loading="lazy" decoding="async"></div>
+<div class="gal-item brand-secondary" data-c="affiche" data-group="voss" data-brand="VOSS" data-title="VOSS, gliss&eacute;e dans la poche" data-cat="Campagne, eau premium" data-desc="La bouteille sort de la poche de la parka."><img src="images/voss-poche.jpg" alt="VOSS, gliss&eacute;e dans la poche" width="1600" height="901" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -3095,12 +3257,12 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
     <span class="fam-c"><b>6</b> pi&egrave;ces</span>
   </header>
   <div class="gal-grille">
-<div class="gal-item" data-c="auto photo" data-title="BMW M, Cockpit" data-cat="Photo · Intérieur · Luxe" data-desc="Photo intérieure BMW M, focus sur le tableau de bord. Shooting Talon Pointe."><img src="images/bmw-m-cockpit.jpg" alt="BMW M" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW M, Cockpit</div><span class="gal-cat">Photo · Intérieur · Luxe</span></div></div><span class="gal-num">05</span></div>
-<div class="gal-item" data-c="auto photo" data-title="Porsche 911, Showroom" data-cat="Photo · Luxe · Talon Pointe" data-desc="Porsche 911 en concession, mise en scène showroom premium. Shooting Talon Pointe."><img src="images/porsche-911-showroom.jpg" alt="Porsche 911" width="800" height="1200" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche 911, Showroom</div><span class="gal-cat">Photo · Luxe · Talon Pointe</span></div></div><span class="gal-num">07</span></div>
-<div class="gal-item" data-c="auto photo" data-title="BMW M4CS, Drive Select" data-cat="Photo · Détail · Talon Pointe" data-desc="Détail Drive Select BMW M4CS, macro sur la commande de sélection. Shooting Talon Pointe."><img src="images/bmw-m4cs-drive-select.jpg" alt="BMW M4CS, commande Drive Select" width="1200" height="798" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW M4CS, Drive Select</div><span class="gal-cat">Photo · Détail · Talon Pointe</span></div></div><span class="gal-num">06</span></div>
-<div class="gal-item" data-c="auto photo" data-title="Porsche, Blason" data-cat="Photo · Macro · Détail" data-desc="Macro du blason Porsche, lumière rasante. Shooting Talon Pointe."><img src="images/porsche-blason.jpg" alt="Porsche badge" width="800" height="1200" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche, Blason</div><span class="gal-cat">Photo · Macro · Détail</span></div></div><span class="gal-num">08</span></div>
-<div class="gal-item" data-c="auto photo" data-title="Porsche, Jante Carrera" data-cat="Photo · Détail · Talon Pointe" data-desc="Jante Carrera Porsche, composition graphique. Shooting Talon Pointe."><img src="images/porsche-jante-carrera.jpg" alt="Porsche jante" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche, Jante Carrera</div><span class="gal-cat">Photo · Détail · Talon Pointe</span></div></div><span class="gal-num">09</span></div>
-<div class="gal-item" data-c="auto photo" data-title="Jeep Wrangler Rubicon" data-cat="Photo · Outdoor · Talon Pointe" data-desc="Jeep Wrangler Rubicon en extérieur, terrain et caractère. Shooting Talon Pointe."><img src="images/jeep-wrangler-rubicon.jpg" alt="Jeep" width="800" height="1200" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Jeep Wrangler Rubicon</div><span class="gal-cat">Photo · Outdoor · Talon Pointe</span></div></div><span class="gal-num">10</span></div>
+<div class="gal-item" data-c="auto photo" data-title="BMW M, Cockpit" data-cat="Photo, intérieur, luxe" data-desc="Photo intérieure BMW M, focus sur le tableau de bord. Shooting Talon Pointe."><img src="images/bmw-m-cockpit.jpg" alt="BMW M" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW M, Cockpit</div><span class="gal-cat">Photo · Intérieur · Luxe</span></div></div><span class="gal-num">05</span></div>
+<div class="gal-item" data-c="auto photo" data-title="Porsche 911, Showroom" data-cat="Photo, luxe, Talon Pointe" data-desc="Porsche 911 en concession, mise en scène showroom premium. Shooting Talon Pointe."><img src="images/porsche-911-showroom.jpg" alt="Porsche 911" width="800" height="1200" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche 911, Showroom</div><span class="gal-cat">Photo · Luxe · Talon Pointe</span></div></div><span class="gal-num">07</span></div>
+<div class="gal-item" data-c="auto photo" data-title="BMW M4CS, Drive Select" data-cat="Photo, détail, Talon Pointe" data-desc="Détail Drive Select BMW M4CS, macro sur la commande de sélection. Shooting Talon Pointe."><img src="images/bmw-m4cs-drive-select.jpg" alt="BMW M4CS, commande Drive Select" width="1200" height="798" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW M4CS, Drive Select</div><span class="gal-cat">Photo · Détail · Talon Pointe</span></div></div><span class="gal-num">06</span></div>
+<div class="gal-item" data-c="auto photo" data-title="Porsche, Blason" data-cat="Photo, macro, détail" data-desc="Macro du blason Porsche, lumière rasante. Shooting Talon Pointe."><img src="images/porsche-blason.jpg" alt="Porsche badge" width="800" height="1200" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche, Blason</div><span class="gal-cat">Photo · Macro · Détail</span></div></div><span class="gal-num">08</span></div>
+<div class="gal-item" data-c="auto photo" data-title="Porsche, Jante Carrera" data-cat="Photo, détail, Talon Pointe" data-desc="Jante Carrera Porsche, composition graphique. Shooting Talon Pointe."><img src="images/porsche-jante-carrera.jpg" alt="Porsche jante" width="1200" height="800" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Porsche, Jante Carrera</div><span class="gal-cat">Photo · Détail · Talon Pointe</span></div></div><span class="gal-num">09</span></div>
+<div class="gal-item" data-c="auto photo" data-title="Jeep Wrangler Rubicon" data-cat="Photo, outdoor, Talon Pointe" data-desc="Jeep Wrangler Rubicon en extérieur, terrain et caractère. Shooting Talon Pointe."><img src="images/jeep-wrangler-rubicon.jpg" alt="Jeep" width="800" height="1200" loading="lazy" decoding="async"><div class="gal-ov"><div class="gal-paper"><div class="gal-title">Jeep Wrangler Rubicon</div><span class="gal-cat">Photo · Outdoor · Talon Pointe</span></div></div><span class="gal-num">10</span></div>
   </div>
 </section>
 
@@ -3112,7 +3274,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
     <span class="fam-c"><b>5</b> pi&egrave;ces</span>
   </header>
   <div class="gal-grille">
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/zON4zQJtES4" data-poster="images/videos/zON4zQJtES4.webp" data-title="M6 chez Talon Pointe" data-cat="Montage · Automobile" data-desc="Vidéo de présentation d’une BMW M6 mise en vente chez Talon Pointe.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/zON4zQJtES4" data-poster="images/videos/zON4zQJtES4.webp" data-title="M6 chez Talon Pointe" data-cat="Montage, automobile" data-desc="Vidéo de présentation d’une BMW M6 mise en vente chez Talon Pointe.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/zON4zQJtES4.webp" alt="">
         
@@ -3121,7 +3283,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">M6 chez Talon Pointe</div><span class="gal-cat">Montage · Automobile</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/KzXvjpNioJA" data-poster="images/videos/KzXvjpNioJA.webp" data-title="BMW S1000RR, M1000RR et M4CS chez Talon Pointe" data-cat="Vidéo · Moto · Talon Pointe" data-desc="BMW S1000RR, M1000RR et M4CS présentées en concession Talon Pointe. Entre précision mécanique et caractère racing, une vidéo qui capture l’ADN de machines hors norme.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/KzXvjpNioJA" data-poster="images/videos/KzXvjpNioJA.webp" data-title="BMW S1000RR, M1000RR et M4CS chez Talon Pointe" data-cat="Vidéo, moto, Talon Pointe" data-desc="BMW S1000RR, M1000RR et M4CS présentées en concession Talon Pointe. Entre précision mécanique et caractère racing, une vidéo qui capture l’ADN de machines hors norme.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/KzXvjpNioJA.webp" alt="">
         
@@ -3130,7 +3292,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">BMW S1000RR, M1000RR & M4CS</div><span class="gal-cat">Vidéo · Moto · Talon Pointe</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/uSB3WaRY3vA" data-poster="images/videos/uSB3WaRY3vA.webp" data-title="Noël chez Talon Pointe" data-cat="Vidéo · Storytelling · Talon Pointe" data-desc="Vidéo de Noël pour Talon Pointe : univers cadeau, élégance et storytelling visuel pour habiller les fêtes d’une concession premium. Direction artistique et montage assurés en alternance.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/uSB3WaRY3vA" data-poster="images/videos/uSB3WaRY3vA.webp" data-title="Noël chez Talon Pointe" data-cat="Vidéo, storytelling, Talon Pointe" data-desc="Vidéo de Noël pour Talon Pointe : univers cadeau, élégance et storytelling visuel pour habiller les fêtes d’une concession premium. Direction artistique et montage assurés en alternance.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/uSB3WaRY3vA.webp" alt="">
         
@@ -3139,7 +3301,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">Noël chez Talon Pointe</div><span class="gal-cat">Vidéo · Storytelling · Talon Pointe</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/3gD1juJ4q24" data-poster="images/poster-talon-pointe-motion.jpg" data-pw="337" data-ph="600" data-title="Talon Pointe, motion design" data-cat="Montage · Vidéo" data-desc="Vidéo motion Talon Pointe, montage et post-production.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/3gD1juJ4q24" data-poster="images/poster-talon-pointe-motion.jpg" data-pw="337" data-ph="600" data-title="Talon Pointe, motion design" data-cat="Montage, vidéo" data-desc="Vidéo motion Talon Pointe, montage et post-production.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/3gD1juJ4q24.webp" alt="">
         
@@ -3148,7 +3310,7 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
       <div class="gal-ov"><div class="gal-paper"><div class="gal-title">Talon Pointe, motion design</div><span class="gal-cat">Montage · Vidéo</span></div></div>
       <span class="gal-num">▶</span>
     </div>
-<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/WfOoewW3jts" data-poster="images/videos/WfOoewW3jts.webp" data-title="Les Deux Marmottes" data-cat="Publicité · Projet École" data-desc="Film publicitaire : direction artistique et montage, écrit et produit en semaine intensive.">
+<div class="gal-item gal-video gv-h" data-c="video" data-vsrc="https://youtu.be/WfOoewW3jts" data-poster="images/videos/WfOoewW3jts.webp" data-title="Les Deux Marmottes" data-cat="Publicité, projet d’école" data-desc="Film publicitaire : direction artistique et montage, écrit et produit en semaine intensive.">
       <div class="gv-frame">
         <img class="gv-poster" src="images/videos/WfOoewW3jts.webp" alt="">
         
@@ -3182,26 +3344,24 @@ body.avec-3d #histoire{margin-top:0;background:#06070a}
 <div class="contact-grid" id="contact">
   <div class="cl rvl">
     <div class="c-paper torn">
-      <div class="tape l"></div><div class="tape r"></div>
-      <div class="sec-num" style="background:var(--ink);color:var(--paper);margin-bottom:1.5rem">05 / Contact</div>
-      <h2 class="c-big">PRENEZ-MOI<span>EN ALTERNANCE.</span></h2><span class="sr-only">Prenez-moi en alternance.</span>
-      <p class="c-sub">Disponible dès maintenant en alternance, à Paris et en Île-de-France.<span class="c-sub-note">En recherche d’alternance · Master Direction Artistique, ESP Paris.</span></p>
+            <h2 class="c-big">PRENEZ-MOI<span>EN ALTERNANCE.</span></h2><span class="sr-only">Prenez-moi en alternance.</span>
+      <p class="c-sub">Disponible dès maintenant en alternance, à Paris et en Île-de-France.</p>
       <a href="mailto:maigretjaurys8@gmail.com" class="c-mail">maigretjaurys8@gmail.com</a>
     </div>
   </div>
   <div class="cr rvr">
     <div class="ci"><label>Téléphone</label><a href="tel:+33609977401">06 09 97 74 01</a></div>
     <div class="ci"><label>Localisation</label><p>Paris &amp; Île-de-France</p></div>
-    <div class="ci"><label>LinkedIn</label><a href="https://www.linkedin.com/in/jaurys-maigret" target="_blank" rel="noopener">Jaurys Maigret →</a></div>
-    <div class="ci"><label><i class="pouls" aria-hidden="true"></i>Disponibilité</label><p>Dès maintenant · Paris &amp; Île-de-France</p></div>
-    <div class="ci"><label>Mobilité</label><p>Permis B · Véhiculé</p></div>
-    <div class="ci"><label>CV</label><a href="CV-Jaurys-Maigret.pdf" download>Télécharger le CV (PDF) ↓</a></div>
+    <div class="ci"><label>LinkedIn</label><a href="https://www.linkedin.com/in/jaurys-maigret" target="_blank" rel="noopener">Jaurys Maigret</a></div>
+    <div class="ci"><label>Disponibilité</label><p>Dès maintenant</p></div>
+    <div class="ci"><label>Mobilité</label><p>Permis B, véhiculé</p></div>
+    <div class="ci"><label>CV</label><a href="CV-Jaurys-Maigret.pdf" download>Télécharger mon CV</a></div>
   </div>
 </div>
 
 <footer>
-  <span class="ft-logo">J.M.</span>
-  <span class="ft-copy">© 2026 · Jaurys Maigret</span>
+  <span class="ft-copy">© 2026 Jaurys Maigret</span>
+  <a class="ft-copy" href="#ouverture">Haut de page</a>
 </footer>
 </div><!-- /scene -->
 
@@ -3476,7 +3636,7 @@ function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
 var CAMPAIGNS = {
   atol: {
     name: "Atol, Chloé",
-    cat: "Campagne · Recrutement",
+    cat: "Campagne, recrutement",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYwIDQ4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjgwIiB5PSIzOCIgZm9udC1mYW1pbHk9IkFyaWFsIFJvdW5kZWQgTVQgQm9sZCxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hdG9sPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne", "Secteur": "Optique / Recrutement", "Année": "2025" },
     brief: "Brief réel d’Atol Les Opticiens sur le recrutement, traité en une semaine de compétition à l’ESP Paris. En équipe et sous contrainte de temps, j’ai pris la direction artistique : concept, visuels, déclinaisons. L’enjeu — incarner des valeurs humaines et accessibles dans un format immédiatement livrable.",
@@ -3486,9 +3646,9 @@ var CAMPAIGNS = {
   },
   fiveguys: {
     name: "Five Guys, campagne d’affichage",
-    cat: "Campagne d’affichage · Burger",
+    cat: "Campagne d’affichage, burger",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjYwIDYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEzMCIgeT0iNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJVkUgR1VZUzwvdGV4dD48L3N2Zz4=",
-    meta: { "Type": "Campagne d’affichage · 3 affiches A4", "Secteur": "Restauration / Burger", "Année": "2026 · M1 ESP Paris" },
+    meta: { "Type": "Campagne d’affichage, 3 affiches A4", "Secteur": "Restauration / Burger", "Année": "2026, m1 ESP Paris" },
     // mises en situation (mockups) : ses affiches entieres, posees dans des photos de rue
     mockups: [
       { src: "images/mockups/five-guys-grille.jpg", titre: "Les trois affiches côte à côte", large: true },
@@ -3504,7 +3664,7 @@ var CAMPAIGNS = {
   },
   voss: {
     name: "VOSS, campagne",
-    cat: "Campagne · Eau premium",
+    cat: "Campagne, eau premium",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTQiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjE4IiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1NTPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne de marque", "Secteur": "Eau premium / Boisson", "Année": "2026" },
     brief: "Campagne de marque VOSS : sortir l’eau premium de la table dressée pour la poser dans la rue. Même bouteille, même logo, aucun autre élément graphique — c’est le verre, la lumière et le geste qui portent la marque. Le dispositif court du studio à l’extérieur : packshot à contre-jour, double page magazine, carrousel social et deux films. Projet d’équipe mené à l’ESP Paris, sur un brief donné en début de semaine.",
@@ -3519,7 +3679,7 @@ var CAMPAIGNS = {
   },
   uber: {
     name: "Uber, campagne",
-    cat: "Campagne · Transport",
+    cat: "Campagne, transport",
     logo: "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQwIDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEyMCIgeT0iNTYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1MiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VYmVyPC90ZXh0Pjwvc3ZnPg==",
     meta: { "Type": "Campagne", "Secteur": "Mobilité / Transport", "Année": "2025" },
     brief: "Campagne de marque Uber : traduire en image une promesse de trajet plutôt qu’un service. Le principe — une destination vue du ciel, la signature « You’re almost there » posée en bas de cadre — se décline sur Rio, Mexico et Monaco sans jamais rejouer le même plan. J’ai tenu le concept, la direction graphique et les déclinaisons, en restant dans l’identité d’Uber avec un regard personnel. Projet mené à l’ESP Paris.",
@@ -3528,9 +3688,9 @@ var CAMPAIGNS = {
   },
   halloween: {
     name: "Halloween chez Talon Pointe",
-    cat: "Campagne vidéo · Automobile · Halloween",
+    cat: "Campagne vidéo, automobile, Halloween",
     logo: "images/logo-talon-pointe.svg",
-    meta: { "Type": "Campagne vidéo · photo des coulisses", "Secteur": "Automobile / Luxe", "Année": "2025" },
+    meta: { "Type": "Campagne vidéo, photo des coulisses", "Secteur": "Automobile / Luxe", "Année": "2025" },
     brief: "Shooting photo et vidéo réalisé en alternance pour Talon Pointe autour d’une thématique Halloween. L’enjeu : créer des contenus percutants qui marient l’univers automobile premium de la marque avec une ambiance sombre et décalée. J’ai pris en charge le storyboard, la direction artistique du shooting (scénographie, ambiance visuelle, cadrage) et le montage des vidéos livrées pour les réseaux sociaux.",
     videos: [{src:"https://youtu.be/IUhv1eEnk74",poster:"images/videos/IUhv1eEnk74.webp",label:"Campagne",w:16,h:9}],
     posterSlots: 0,
@@ -4421,29 +4581,48 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
       if(i===cur) chs[i].classList.toggle('b2',t>=.5);
       chs[i].style.setProperty('--t',t.toFixed(3));
       sec.style.setProperty('--t',t.toFixed(3));
-      if(barre) barre.style.width=(p*100).toFixed(2)+'%';
     }
     requestAnimationFrame(image);
   }
   requestAnimationFrame(image);
 })();
 
-// Le nom du hero, lettre par lettre (le mot entier reste lu par les lecteurs d'ecran)
+// La pile de tirages de l'accueil : ils tombent un a un, puis on les lance (clic, clavier, souris ou doigt)
 (function(){
-  var k=0;
-  document.querySelectorAll('.hero .hn > span').forEach(function(sp,ligne){
-    var mot=sp.textContent; sp.setAttribute('role','img'); sp.setAttribute('aria-label',mot); sp.textContent='';
-    mot.split('').forEach(function(ch,j){
-      var l=document.createElement('span'); l.className='lt'; l.setAttribute('aria-hidden','true'); l.textContent=ch;
-      l.style.setProperty('--i',k++);
-      // chaque lettre a sa trajectoire d'eclatement
-      var a=(j-(mot.length-1)/2)/mot.length;
-      l.style.setProperty('--dx',(a*70+(Math.random()-.5)*20).toFixed(1)+'vw');
-      l.style.setProperty('--dy',((ligne?1:-1)*(25+Math.random()*40)).toFixed(1)+'vh');
-      l.style.setProperty('--dr',((Math.random()-.5)*140).toFixed(0)+'deg');
-      sp.appendChild(l);
-    });
-  });
+  var pile=document.getElementById('pile'); if(!pile) return;
+  var sobre=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ordre=[].slice.call(pile.querySelectorAll('img')), angles=[-3,4,-6,6,-1], minuteur=0, vu=true, occupe=false, dep=null, tire=false;
+  function poser(){ ordre.forEach(function(im,r){ im.style.setProperty('--r',r); im.style.setProperty('--x',(r?(r%2?1:-1)*r*3:0)+'px'); im.style.setProperty('--y',(r*2)+'px'); }); }
+  ordre.forEach(function(im,k){ im.style.setProperty('--a',angles[k]+'deg'); if(!sobre) im.classList.add('haut'); });
+  poser();
+  function relancer(){ clearTimeout(minuteur); if(!sobre) minuteur=setTimeout(function(){ if(vu&&!document.hidden&&!dep) lancer(1,-.12); relancer(); },3400); }
+  function lancer(sx,sy){
+    if(occupe) return; occupe=true;
+    var im=ordre[0], d=pile.offsetWidth*1.15;
+    im.classList.remove('tenu'); im.classList.add('lance');
+    im.style.setProperty('--x',(sx*d)+'px'); im.style.setProperty('--y',(sy*d)+'px');
+    setTimeout(function(){ im.classList.remove('lance'); ordre.push(ordre.shift()); poser(); occupe=false; }, sobre?0:330);
+  }
+  // l'arrivee : la derniere photo de la pile tombe d'abord, la plus belle finit dessus
+  (function tomber(){
+    if(!document.body.classList.contains('loaded')) return setTimeout(tomber,80);
+    ordre.slice().reverse().forEach(function(im,k){ setTimeout(function(){ im.offsetWidth; im.classList.remove('haut'); },sobre?0:350+k*170); });
+    relancer();
+  })();
+  pile.addEventListener('pointerdown',function(e){ if(e.button||occupe) return; dep={x:e.clientX,y:e.clientY,id:e.pointerId}; tire=false; });
+  addEventListener('pointermove',function(e){
+    if(!dep||e.pointerId!==dep.id) return; var dx=e.clientX-dep.x, dy=e.clientY-dep.y;
+    if(!tire&&Math.hypot(dx,dy)<6) return; tire=true;
+    var im=ordre[0]; im.classList.add('tenu'); im.style.setProperty('--x',dx+'px'); im.style.setProperty('--y',dy+'px');
+  },{passive:true});
+  function lacher(e){
+    if(!dep||e.pointerId!==dep.id) return; var dx=e.clientX-dep.x, dy=e.clientY-dep.y, n=Math.hypot(dx,dy); dep=null;
+    if(tire){ ordre[0].classList.remove('tenu'); if(e.type==='pointerup'&&n>70) lancer(dx/n,dy/n); else poser(); }
+    relancer();
+  }
+  addEventListener('pointerup',lacher); addEventListener('pointercancel',lacher);
+  pile.addEventListener('click',function(){ if(tire){ tire=false; return; } lancer(1,-.12); relancer(); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(l){ vu=l[0].isIntersecting; }).observe(pile);
 })();
 
 // Avec la 3D, « Projets » mene a l'arc ; sans, a la grille.
@@ -4639,12 +4818,6 @@ document.querySelectorAll('#gallery .fam').forEach(function(f){
   var n3=document.querySelector('#histoire .n3');
   if(n3){ var lache=function(){ if(n3.classList.contains('lache')) return; n3.classList.add('lache'); S('chute'); setTimeout(function(){ n3.classList.remove('lache'); S('punaise'); },1800); };
     n3.addEventListener('pointerenter',lache); n3.addEventListener('click',lache); }
-  // l'ouverture : la traversee du tunnel
-  var ouv=document.getElementById('ouverture'), passe=false;
-  if(ouv) window.addEventListener('scroll',function(){
-    var r=ouv.getBoundingClientRect(), p=-r.top/Math.max(1,r.height-innerHeight);
-    if(p>.82 && !passe){ passe=true; S('tunnel'); } else if(p<.6) passe=false;
-  },{passive:true});
   // l'arc : chaque piece qui passe au centre, chaque famille, chaque ouverture
   var sel=document.getElementById('selection');
   if(sel){ var tt=sel.querySelector('.sel-t'), dern=0, fam='';
@@ -4773,7 +4946,7 @@ setTimeout(function(){ var l=document.querySelectorAll('.c-big .l'); if(l.length
   }).observe(sec,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
-<script type="module" src="js/experiences.js?v=37" onerror="window.__pret3d&&window.__pret3d()"></script>
+<script type="module" src="js/experiences.js?v=38" onerror="window.__pret3d&&window.__pret3d()"></script>
 <script>
 /* le stylo signe : quand le chapitre Master s'ouvre, la plume vient sur la ligne,
    trace la signature (l'encre suit exactement la pointe), se leve, puis se repose */
