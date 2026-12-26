@@ -191,13 +191,13 @@ void main(){float s=uV*0.0035;
   function dessinerCarte(pr) {
     const cv = document.createElement('canvas'); cv.width = 800; cv.height = 1000;
     const g = cv.getContext('2d');
-    g.fillStyle = '#d42a1b'; g.fillRect(0, 0, 800, 1000);
-    let taille = 150;
-    g.font = '400 ' + taille + 'px Anton, Impact, sans-serif';
-    const plusLong = Math.max(...pr.famNom.toUpperCase().split(' ').map(m => g.measureText(m).width));
-    if (plusLong > 672) { taille = Math.floor(taille * 672 / plusLong); g.font = '400 ' + taille + 'px Anton, Impact, sans-serif'; }
+    g.fillStyle = '#1d1d1d'; g.fillRect(0, 0, 800, 1000);
+    let taille = 112;
+    g.font = '600 ' + taille + 'px "Schibsted Grotesk", sans-serif';
+    const plusLong = Math.max(...pr.famNom.split(' ').map(m => g.measureText(m).width));
+    if (plusLong > 672) { taille = Math.floor(taille * 672 / plusLong); g.font = '600 ' + taille + 'px "Schibsted Grotesk", sans-serif'; }
     g.fillStyle = '#ffffff';
-    let y = 200; const mots = pr.famNom.toUpperCase().split(' '); let ligne = '';
+    let y = 200; const mots = pr.famNom.split(' '); let ligne = '';
     mots.forEach(m => { const t = ligne ? ligne + ' ' + m : m; if (g.measureText(t).width > 672 && ligne) { g.fillText(ligne, 64, y); y += taille; ligne = m; } else ligne = t; });
     g.fillText(ligne, 64, y);
     g.font = '400 38px "IBM Plex Sans", sans-serif';
@@ -212,7 +212,7 @@ void main(){float s=uV*0.0035;
   if (!econome) setTimeout(() => { if ('requestIdleCallback' in window) requestIdleCallback(() => charger(), { timeout: 4000 }); else charger(); }, 2500);
   function charger() {
     if (charge) return; charge = true;
-    const polices = document.fonts ? Promise.all(['400 112px Anton', '600 38px "IBM Plex Sans"', '400 30px "IBM Plex Sans"'].map(f => document.fonts.load(f).catch(() => 0))) : Promise.resolve();
+    const polices = document.fonts ? Promise.all(['600 112px "Schibsted Grotesk"', '600 38px "IBM Plex Sans"', '400 30px "IBM Plex Sans"'].map(f => document.fonts.load(f).catch(() => 0))) : Promise.resolve();
     polices.then(() => plans.forEach(pl => { if (pl.pr.carte) { pl.u.uMap.value = dessinerCarte(pl.pr); pl.u.uOk.value = 1; } }));
     plans.forEach(pl => !pl.pr.carte && chargeur.load(pl.pr.src, tex => {
       tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -225,7 +225,7 @@ void main(){float s=uV*0.0035;
       g.fillStyle = gr; g.fillRect(0, 0, 1280, 720);
       g.fillStyle = '#d42a1b'; g.beginPath(); g.arc(640, 300, 74, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.moveTo(618, 262); g.lineTo(618, 338); g.lineTo(680, 300); g.closePath(); g.fill();
-      g.font = '400 64px Anton, Impact, sans-serif'; g.textAlign = 'center';
+      g.font = '600 64px "Schibsted Grotesk", sans-serif'; g.textAlign = 'center';
       g.fillText(pl.pr.titre.toUpperCase().slice(0, 34), 640, 500);
       g.fillStyle = '#a9b7c6'; g.font = '500 26px "IBM Plex Mono", monospace'; g.fillText(pl.pr.cat.toUpperCase().slice(0, 60), 640, 560);
       const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
