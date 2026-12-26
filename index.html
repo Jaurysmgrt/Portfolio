@@ -2894,6 +2894,20 @@ footer{border-top:1px solid rgba(255,255,255,.2)!important}
 .pp-cat{background:none!important;color:rgba(244,244,240,.8)!important;padding:0!important;font-size:1rem!important}
 #portfolio .ft.on{background:#fff!important;border-color:#fff!important;color:var(--noir)!important}
 #portfolio .fam-head,#portfolio .fam-tete{border-color:rgba(255,255,255,.2)!important}
+/* ═══ Trois couleurs : noir (le fond), rouge (ce qui se clique ou est actif), --trois (le nom, les annees, le contact) ═══ */
+:root{--rouge:#d42a1b;--trois:#b4d2e7}
+.bouton,.ph-tout,.nav-links .nav-cta,.une .bouton,.recit .bouton,.dispo-mob{background:var(--rouge)!important;color:#fff!important}
+.bouton:hover,.ph-tout:hover,.ph-tout:focus-visible,.nav-links .nav-cta:hover,.une .bouton:hover,.recit .bouton:hover{background:#b02013!important;color:#fff!important}
+.une-nom,.recit.vivant .ch-an{color:var(--trois)!important}
+.rc-rail button::after{background:var(--rouge)}.sel-fams button.on{box-shadow:inset 0 -2px 0 var(--rouge)}
+.une-liste a:hover,.une-liste a:focus-visible{text-decoration-color:var(--rouge);text-decoration-thickness:2px}
+.ph-voir{background-image:linear-gradient(var(--rouge),var(--rouge))}
+#portfolio .ft.on{background:var(--rouge)!important;border-color:var(--rouge)!important;color:#fff!important}
+.contact-grid{background:var(--trois)}
+.c-big,.c-big span,.contact-grid p,.contact-grid a,.contact-grid .ci label{color:var(--noir)!important}
+.c-mail{background-image:linear-gradient(var(--noir),var(--noir))!important}
+.contact-grid .ci{border-color:rgba(14,14,14,.35)!important}
+.contact-grid :focus-visible{outline-color:var(--noir)!important}
 </style>
 </head>
 <body>
