@@ -395,6 +395,14 @@ void main(){float s=uV*0.0035;
     if (hit) { const k = plans.findIndex(p => p.m === hit.object); if (k >= 0 && k !== courant) { allerA(plans[k]); return; } }
     const pr = projets[courant];
     if (pr.carte) { const pl = plans[courant + 1]; if (pl) allerA(pl); return; }
+    // l'image part de l'endroit exact ou on la voit dans l'arc
+    if (window.Vol) {
+      const m = plans[courant].m, v = new THREE.Vector3(), xs = [], ys = [];
+      m.updateWorldMatrix(true, false);
+      [[-.5, -H / 2], [.5, -H / 2], [-.5, H / 2], [.5, H / 2]].forEach(([x, y]) => { v.set(x, y, 0).applyMatrix4(m.matrixWorld).project(cam); xs.push(rc.left + (v.x + 1) / 2 * rc.width); ys.push(rc.top + (1 - v.y) / 2 * rc.height); });
+      const w = (Math.max(...xs) - Math.min(...xs)), cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2, h = w * pr.h / pr.w;
+      window.Vol.de(new URL(pr.src, location.href).href, null, { left: cx - w / 2, top: cy - h / 2, width: w, height: h });
+    }
     pr.tuile.click();
   });
 
